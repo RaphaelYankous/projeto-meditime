@@ -1,23 +1,27 @@
-# TÍTULO DO PROJETO
+# MediTime
 
-`CURSO`
+`Analise e Desenvolvimento de Sistema`
 
 `DISCIPLINA`
 
-`SEMESTRE`
+`3° Semnestre`
 
 Descrever resumidamente, em um ou dois parágrafos, o projeto que está sendo desenvolvido.
 
 ## Integrantes
 
-* Nome completo do aluno 1
-* Nome completo do aluno 2
-* Nome completo do aluno 3
-* Nome completo do aluno 4
+* João Pedro Lopes da Silva
+* Julio de Oliveira Nascimento
+* Kelven Rodrigues da Silva
+* Leticia Beatriz da Silva
+* Pedro Ivo Dias Ferreira da Silva
+* Raphael Yankous Machado Clemente
+* Vinícius Claret Nunes
 
 ## Orientador
 
-* Nome completo do professor 1
+* Will Ricardo dos Santos Machado
+
 
 ## Instruções de utilização
 
