@@ -29,7 +29,7 @@ Por fim, o projeto também se justificou pelo seu impacto social e técnico: soc
 
 ## Público-Alvo
 
-O público-alvo do CuidarMais é composto por um ecossistema de três perfis principais que interagem entre si para garantir a saúde e o bem-estar do idoso. O projeto foca em acessibilidade e confiabilidade, atendendo desde usuários com pouca familiaridade tecnológica até profissionais da saúde.
+O público-alvo do MedTime é composto por um ecossistema de três perfis principais que interagem entre si para garantir a saúde e o bem-estar do idoso. O projeto foca em acessibilidade e confiabilidade, atendendo desde usuários com pouca familiaridade tecnológica até profissionais da saúde.
 
 Perfis de Usuários:
 
