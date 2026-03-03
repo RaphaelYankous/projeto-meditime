@@ -17,12 +17,15 @@ Apresente também alguns (pelo menos 2) objetivos específicos dependendo de ond
 
 ## Justificativa
 
-Descreva a importância ou a motivação para trabalhar com esta aplicação que você escolheu. Indique as razões pelas quais você escolheu seus objetivos específicos ou as razões para aprofundar em certos aspectos do software.
+O MediTime foi desenvolvido porque, no dia a dia, muitos idosos precisam seguir rotinas com diversos medicamentos, em horários diferentes, o que aumenta a chance de esquecimentos, confusões entre remédios e erros de dose. Situações assim, mesmo parecendo pequenas, podem causar agravamento do quadro de saúde, visitas a serviços de emergência e preocupação constante para a família.
 
-O grupo de trabalho pode fazer uso de questionários, entrevistas e dados estatísticos, que podem ser apresentados, com o objetivo de esclarecer detalhes do problema que será abordado pelo grupo.
+Outro ponto importante é que nem sempre existe acompanhamento contínuo. Muitas famílias não conseguem estar presentes o tempo todo e, mesmo quando há um cuidador, pode faltar uma forma simples e confiável de confirmar se a medicação foi tomada no horário correto. Com isso, surge um “vazio” entre o alerta e a certeza de que o procedimento foi realizado.
 
-> **Links Úteis**:
-> - [Como montar a justificativa](https://guiadamonografia.com.br/como-montar-justificativa-do-tcc/)
+Diante desse cenário, o MediTime busca tornar o processo mais seguro e organizado, ajudando a garantir que o remédio certo seja utilizado na dose adequada e no momento indicado. A proposta central é oferecer alarmes persistentes, com opção de soneca, e um sistema de confirmação, permitindo registrar a adesão ao tratamento de maneira prática.
+
+O diferencial do aplicativo está na rastreabilidade e no suporte ao cuidado: caso o usuário não confirme a dose, o sistema pode notificar um familiar ou cuidador, reduzindo o risco de falhas passarem despercebidas. Além disso, a aplicação pode contribuir com o acompanhamento por meio de histórico e relatórios, apoiando decisões e ajustes quando necessário.
+
+Por fim, o projeto também se justificou pelo seu impacto social e técnico: socialmente, favorece a autonomia do idoso e traz mais tranquilidade para quem acompanha; tecnicamente, exige uma solução com foco em simplicidade, acessibilidade e confiabilidade, atendendo diferentes níveis de familiaridade com tecnologia.
 
 ## Público-Alvo
 
