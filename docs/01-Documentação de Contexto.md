@@ -29,13 +29,15 @@ Por fim, o projeto também se justificou pelo seu impacto social e técnico: soc
 
 ## Público-Alvo
 
-Descreva quem serão as pessoas que usarão a sua aplicação indicando os diferentes perfis. O objetivo aqui não é definir quem serão os clientes ou quais serão os papéis dos usuários na aplicação. A ideia é, dentro do possível, conhecer um pouco mais sobre o perfil dos usuários: conhecimentos prévios, relação com a tecnologia, relações
-hierárquicas, etc.
+O público-alvo do MedTime é composto por um ecossistema de três perfis principais que interagem entre si para garantir a saúde e o bem-estar do idoso. O projeto foca em acessibilidade e confiabilidade, atendendo desde usuários com pouca familiaridade tecnológica até profissionais da saúde.
 
-Adicione informações sobre o público-alvo por meio de uma descrição textual, diagramas de personas e mapa de stakeholders.
+Perfis de Usuários:
 
-> **Links Úteis**:
-> - [Público-alvo](https://blog.hotmart.com/pt-br/publico-alvo/)
-> - [Como definir o público alvo](https://exame.com/pme/5-dicas-essenciais-para-definir-o-publico-alvo-do-seu-negocio/)
-> - [Público-alvo: o que é, tipos, como definir seu público e exemplos](https://klickpages.com.br/blog/publico-alvo-o-que-e/)
-> - [Qual a diferença entre público-alvo e persona?](https://rockcontent.com/blog/diferenca-publico-alvo-e-persona/)
+Idosos e Pessoas com Necessidades Especiais:
+São os usuários centrais da aplicação. Possuem, em geral, baixa familiaridade com tecnologias complexas, o que exige uma interface intuitiva, com fontes grandes e alertas sonoros claros. Dependem do sistema para manter a autonomia na gestão de seus medicamentos e compromissos médicos.
+
+Familiares e Responsáveis: 
+Atuam como os gestores do cuidado. Possuem nível intermediário de conhecimento tecnológico e utilizam a plataforma para monitorar a adesão medicamentosa à distância, receber alertas de omissão e contratar cuidadores profissionais.
+
+Cuidadores Profissionais e Técnicos de Saúde: 
+Enfermeiros, técnicos de enfermagem e cuidadores esporádicos que utilizam o aplicativo como ferramenta de trabalho. Buscam uma forma organizada de registrar ocorrências diárias e comprovar a realização de seus serviços para as famílias.
