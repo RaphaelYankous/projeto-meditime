@@ -8,12 +8,12 @@ A gestão da saúde de idosos no ambiente doméstico ainda é marcada por lacuna
 
 ## Objetivos
 
-Aqui você deve descrever os objetivos do trabalho indicando que o objetivo geral é desenvolver um software para solucionar o problema apresentado acima. 
+O objetivo principal deste projeto é desenvolver um aplicativo que facilite o gerenciamento de saúde e a rotina de cuidados de pessoas que necessitam de acompanhamento contínuo, como idosos e pessoas com deficiência, integrando pacientes, familiares e cuidadores em um único ambiente. A meta é aumentar a adesão aos tratamentos médicos, promover a autonomia do paciente e reduzir a sobrecarga física e mental dos responsáveis pelo cuidado. Para alcançar este objetivo geral, foram definidos os seguintes objetivos específicos:
+- Desenvolver uma plataforma digital acessível: Criar um aplicativo intuitivo e de fácil usabilidade, adaptado para o público idoso, que sirva como um ponto central de conexão entre a pessoa necessitada, seus familiares e cuidadores profissionais;
+- Gerenciar tratamentos e compromissos médicos: Implementar ferramentas para o registro e controle detalhado de consultas (horário, local, data) e o gerenciamento completo de medicamentos, incluindo controle de estoque, horários e dosagens;
+- Monitorar a adesão medicamentosa em tempo real: desenvolver um sistema de alertas interativos que notifique o paciente no horário do medicamento, exigindo uma confirmação, e que dispare avisos automáticos para familiares e cuidadores em caso de omissão, mitigando os riscos da polifarmácia e do esquecimento;
+- Facilitar a comunicação e a rastreabilidade da saúde: Permitir que cuidadores registrem ocorrências diárias na agenda do paciente (como variações de pressão ou emergências) e gerar relatórios automatizados de saúde (histórico de medicamentos e consultas) para auxiliar em futuras avaliações médicas.
 
-Apresente também alguns (pelo menos 2) objetivos específicos dependendo de onde você vai querer concentrar a sua prática investigativa, ou como você vai aprofundar no seu trabalho.
- 
-> **Links Úteis**:
-> - [Objetivo geral e objetivo específico: como fazer e quais verbos utilizar](https://blog.mettzer.com/diferenca-entre-objetivo-geral-e-objetivo-especifico/)
 
 ## Justificativa
 
