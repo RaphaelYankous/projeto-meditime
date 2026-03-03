@@ -1,14 +1,7 @@
 # Introdução
 
-O projeto tem como objetivo desenvolver uma aplicação móvel utilizando React Native e Expo, voltada para a gestão de medicamentos de idosos.
-O foco principal do aplicativo é auxiliar o idoso e seus cuidadores na manutenção do tratamento médico, oferecendo suporte para reduzir esquecimentos e minimizar erros no consumo de medicamentos.
-
-Além disso, o MediTime busca:
-- Facilitar o acompanhamento diário da medicação, com lembretes automáticos e notificações simples.
-- Promover maior segurança no uso dos medicamentos, evitando duplicidade ou falhas na administração.
-- Apoiar familiares e cuidadores, permitindo que acompanhem o histórico de uso e recebam alertas em tempo real.
-- Contribuir para a qualidade de vida dos idosos, reduzindo riscos de complicações médicas e internações desnecessárias.
-Com uma interface acessível e intuitiva, o MediTime pretende ser uma solução prática e confiável para o gerenciamento da saúde no ambiente doméstico.
+O MediTime é um aplicativo móvel desenvolvido em React Native e Expo, voltado para a gestão de medicamentos de idosos. Seu objetivo principal é auxiliar tanto os pacientes quanto seus cuidadores na manutenção do tratamento médico, oferecendo suporte para reduzir esquecimentos e minimizar erros no consumo de remédios.
+A proposta é tornar o acompanhamento diário mais simples e seguro, garantindo maior confiabilidade na administração dos medicamentos e promovendo tranquilidade para familiares e cuidadores. Com uma interface acessível e intuitiva, o MediTime busca contribuir para a qualidade de vida dos idosos, reduzindo riscos de complicações médicas e internações desnecessárias, além de oferecer relatórios e histórico de uso que apoiam decisões médicas e fortalecem o cuidado no ambiente doméstico.
 
 ## Problema
 A gestão da saúde de idosos no ambiente doméstico ainda é marcada por lacunas que custam caro — para a saúde, para as famílias e para o sistema. Erros e esquecimentos na administração de medicamentos são frequentes entre quem convive com múltiplas condições crônicas, e as consequências vão de crises evitáveis a internações desnecessárias. Encontrar um cuidador de confiança continua sendo um processo informal e sem critérios claros, enquanto o histórico de cuidados — quando existe — vive espalhado em papéis e memórias. As soluções tecnológicas disponíveis tratam esses problemas de forma isolada, nunca em conjunto. Essa fragmentação é, em si, o problema.
