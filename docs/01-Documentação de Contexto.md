@@ -1,7 +1,6 @@
 # Introdução
 
-Texto descritivo com a visão geral do projeto abordado. Inclui o contexto, o problema, os objetivos, a justificativa e o público-alvo do projeto.
-
+O projeto "MediTime" tem como objetivo desenvolvermos uma aplicação móvel utilizando React-native e expo, ele sera voltado para gestão de medicamentos para idosos. O foco do aplicativo é auxiliar o idoso ou cuidadores de idosos na manutenção do tratamento medico e minimizar os esquecimentos dos medicamentos ou até mesmo erros no consumo.
 
 ## Problema
 A gestão da saúde de idosos no ambiente doméstico ainda é marcada por lacunas que custam caro — para a saúde, para as famílias e para o sistema. Erros e esquecimentos na administração de medicamentos são frequentes entre quem convive com múltiplas condições crônicas, e as consequências vão de crises evitáveis a internações desnecessárias. Encontrar um cuidador de confiança continua sendo um processo informal e sem critérios claros, enquanto o histórico de cuidados — quando existe — vive espalhado em papéis e memórias. As soluções tecnológicas disponíveis tratam esses problemas de forma isolada, nunca em conjunto. Essa fragmentação é, em si, o problema.
