@@ -187,34 +187,25 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Diagrama de
 > - [Astah](https://astah.net/)
 > - [Diagrams](https://app.diagrams.net/)
 
-# Matriz de Rastreabilidade
+# Matriz de Rastreabilidade Técnica
 
-A matriz de rastreabilidade permite visualizar o alinhamento entre as especificações técnicas e as metas estratégicas do projeto **MediTime**. Ela garante que cada funcionalidade desenvolvida atenda a uma dor real identificada na pesquisa (OMS) ou nas necessidades das personas (Idoso, Raphael e Pedro Paulo).
+A matriz abaixo detalha o relacionamento entre os requisitos, os stakeholders e os artefatos de documentação, código e testes, garantindo a rastreabilidade total do sistema conforme as diretrizes de Gerência de Requisitos.
 
-| Ref. do Sistema | Segurança do Paciente (OMS) | Monitoramento Remoto (Familiar) | Acessibilidade (Idoso) | Gestão de Insumos e Negócio | Saúde Mental (TDAH/Foco) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **RF-002** (Cadastro Medicam.) | X | | | | |
-| **RF-003** (Alarmes/Soneca) | X | | X | | X |
-| **RF-005** (Notif. Omissão) | X | X | | | |
-| **RF-006** (Botão de Pânico) | X | X | | | |
-| **RF-007** (Histórico/Sinais) | | X | | | |
-| **RF-009** (Busca Cuidadores) | | | | X | |
-| **RF-011** (Relatório PDF) | | X | | | |
-| **RF-014** (Baixo Estoque) | | | | X | |
-| **RF-016** (Modelo Assinatura) | | | | X | |
-| **RNF-001** (Interface Adaptada) | | | X | | |
-| **RNF-002** (LGPD/Segurança) | | X | | | |
-| **RNF-003** (Funcionam. Offline) | X | | | | X |
-| **RNF-005** (Baixa Latência) | X | X | | | |
+| ID Requisito | Stakeholder (Origem) | Objetivo de Negócio (Contexto) | Caso de Teste (TC) | Módulo do Código (React Native) |
+| :--- | :--- | :--- | :--- | :--- |
+| **RF-002** | Familiar / Idoso | Gestão de Insumos | TC-01 | `screens/registroMedicacao.js` |
+| **RF-003** | Idoso / Raphael | Segurança / Foco (TDAH) | TC-02 | `services/alarme.js` |
+| **RF-005** | Familiar / Cuidador | Monitoramento Remoto | TC-03 | `services/notificacao.js` |
+| **RF-006** | Idoso / Familiar | Segurança do Paciente | TC-04 | `components/botaoPanico.js` |
+| **RF-011** | Médico / Pedro Paulo | Monitoramento Médico | TC-05 | `utils/relatorioMedico.js` |
+| **RF-014** | Cuidador | Gestão de Insumos | TC-06 | `hooks/relatorioMedicamentos.js` |
+| **RNF-001** | Idoso | Acessibilidade | TC-08 | `styles/temaAcessibilidade.js` |
 
-### Legenda dos Objetivos de Negócio:
+### Legenda dos Componentes:
 
-* **Segurança do Paciente (OMS):** Funcionalidades focadas na redução de erros graves e danos evitáveis na medicação.
-* **Monitoramento Remoto (Familiar):** Atende à necessidade de acompanhamento em tempo real por parte da rede de apoio do idoso.
-* **Acessibilidade (Idoso):** Foco em usabilidade para usuários com limitações sensoriais ou motoras (fontes grandes e alto contraste).
-* **Gestão de Insumos e Negócio:** Requisitos voltados para a sustentabilidade financeira do app e controle de estoque de medicamentos.
-* **Saúde Mental (TDAH/Foco):** Atende usuários como o **Raphael**, garantindo que alarmes sejam persistentes mesmo em ambientes de distração (como oficinas).
-
+* **Stakeholder:** Indica o papel do usuário ou entidade que originou a necessidade do requisito.
+* **Caso de Teste (TC):** Referência ao roteiro de teste que valida se a funcionalidade está operando conforme o esperado.
+* **Módulo do Código:** Localização física do arquivo no projeto desenvolvido com React Native e Expo.
 
 # Gerenciamento de Projeto
 
