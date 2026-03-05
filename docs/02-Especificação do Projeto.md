@@ -93,14 +93,20 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 |RF-012| Permitir inserção de comentários diários sobre o status do idoso   | MÉDIA |
 |RF-013| Notificar o usuário sobre o baixo estoque de medicamentos | BAIXA | 
 |RF-014| Implementar sistema de assinatura mensal para prestadores   | BAIXA |
-|RF-015| Exibir mapa com localização de cuidadores próximos | BAIXA | 
-
+|RF-015| Exibir mapa com localização de cuidadores próximos | BAIXA |
+ 
 ### Requisitos não Funcionais
 
 |ID     | Descrição do Requisito  |Prioridade |
 |-------|-------------------------|----|
-|RNF-001| O sistema deve ser responsivo para rodar em um dispositivos móvel | MÉDIA | 
-|RNF-002| Deve processar requisições do usuário em no máximo 3s |  BAIXA | 
+|RNF-001| Interface com fontes ampliadas e alto contraste (Acessibilidade) | ALTA | 
+|RNF-002| Garantir a segurança dos dados de saúde conforme a LGPD |  ALTA |
+|RNF-003| Permitir o funcionamento de alarmes básicos em modo offline | ALTA | 
+|RNF-004| Ser compatível com dispositivos móveis iOS e Android (Expo) |  ALTA | 
+|RNF-005| Entregar notificações críticas em no máximo 1 minuto de atraso | ALTA | 
+|RNF-006| Processar requisições da interface em no máximo 3 segundos |  MÉDIA | 
+|RNF-007| O sistema deve suportar autenticação segura em dois fatores | MÉDIA | 
+|RNF-008| O código fonte deve seguir padrões de documentação técnica |  BAIXA | 
 
 Com base nas Histórias de Usuário, enumere os requisitos da sua solução. Classifique esses requisitos em dois grupos:
 
