@@ -161,18 +161,23 @@ todos os aspectos capturados nas Histórias de Usuário foram cobertos.
 
 ## Restrições
 
-O projeto está restrito pelos itens apresentados na tabela a seguir.
+O projeto está **restrito** pelos itens apresentados na tabela a seguir:
 
-|ID| Restrição                                             |
-|--|-------------------------------------------------------|
-|01| O projeto deverá ser entregue até o final do semestre |
-|02| Não pode ser desenvolvido um módulo de backend        |
+<div align="center">
 
-Enumere as restrições à sua solução. Lembre-se de que as restrições geralmente limitam a solução candidata.
+| ID  | Restrição |  
+|----|---------------------------------------------------------------|  
+| 01 | A entrega do projeto deverá ocorrer até o encerramento do semestre letivo. |  
+| 02 | O desenvolvimento do front-end deverá ser realizado utilizando React Native. |  
+| 03 | O back-end deverá ser construído com Node.js. |  
+| 04 | Devem ser utilizadas apenas ferramentas gratuitas ou disponibilizadas por licença acadêmica. |  
+| 05 | O código deverá manter padrões de qualidade, seguindo boas práticas e com documentação adequada. |  
+| 06 | A equipe deverá atuar de forma colaborativa, participando das etapas de planejamento, execução e validação. |  
+| 07 | A aplicação deverá atender aos requisitos de conformidade com a LGPD e proteção de dados. |  
+| 08 | Todo o código deve ser disponibilizado em um repositório no GitHub. |  
+| 09 | O aplicativo deverá permitir uso offline para consulta de informações, exigindo internet apenas para sincronização. |  
 
-> **Links Úteis**:
-> - [O que são Requisitos Funcionais e Requisitos Não Funcionais?](https://codificar.com.br/requisitos-funcionais-nao-funcionais/)
-> - [O que são requisitos funcionais e requisitos não funcionais?](https://analisederequisitos.com.br/requisitos-funcionais-e-requisitos-nao-funcionais-o-que-sao/)
+</div>
 
 ## Diagrama de Casos de Uso
 
