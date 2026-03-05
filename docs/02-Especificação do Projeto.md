@@ -79,8 +79,21 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 
 |ID    | Descrição do Requisito  | Prioridade |
 |------|-----------------------------------------|----|
-|RF-001| Permitir que o usuário cadastre tarefas | ALTA | 
-|RF-002| Emitir um relatório de tarefas no mês   | MÉDIA |
+|RF-001| Permitir o cadastro de perfis (Idoso, Familiar e Cuidador) | ALTA | 
+|RF-002| Permitir o cadastro de medicamentos (nome, dose, horário e foto)   | ALTA |
+|RF-003| Emitir alarmes persistentes com interface sonora e função soneca | ALTA | 
+|RF-004| Permitir a confirmação da ingestão do medicamento pelo idoso   | ALTA |
+|RF-005| Notificar automaticamente o familiar em caso de omissão da doses | ALTA | 
+|RF-006| Disponibilizar botão de pânico configurável para emergências   | ALTA |
+|RF-007| Registrar histórico de consumo e sinais vitais (pressão/glicemia) | MÉDIA | 
+|RF-008| Permitir a vinculação de múltiplos familiares ao perfil do idoso   | MÉDIA |
+|RF-009| Permitir a busca de cuidadores com filtros de local e especialidade | MÉDIA | 
+|RF-010| Exibir perfil do cuidador com qualificações e avaliações   | MÉDIA |
+|RF-011| Emitir relatório de adesão à medicação em PDF (semanal/mensal)| MÉDIA | 
+|RF-012| Permitir inserção de comentários diários sobre o status do idoso   | MÉDIA |
+|RF-013| Notificar o usuário sobre o baixo estoque de medicamentos | BAIXA | 
+|RF-014| Implementar sistema de assinatura mensal para prestadores   | BAIXA |
+|RF-015| Exibir mapa com localização de cuidadores próximos | BAIXA | 
 
 ### Requisitos não Funcionais
 
