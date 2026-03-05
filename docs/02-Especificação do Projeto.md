@@ -80,33 +80,69 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 |ID    | Descrição do Requisito  | Prioridade |
 |------|-----------------------------------------|----|
 |RF-001| Permitir o cadastro de perfis (Idoso, Familiar e Cuidador) | ALTA | 
-|RF-002| Permitir o cadastro de medicamentos (nome, dose, horário e foto)   | ALTA |
+|RF-002| Permitir o cadastro de medicamentos com nome, dosagem, horário e foto   | ALTA |
 |RF-003| Emitir alarmes persistentes com interface sonora e função soneca | ALTA | 
-|RF-004| Permitir a confirmação da ingestão do medicamento pelo idoso   | ALTA |
-|RF-005| Notificar automaticamente o familiar em caso de omissão da doses | ALTA | 
-|RF-006| Disponibilizar botão de pânico configurável para emergências   | ALTA |
-|RF-007| Registrar histórico de consumo e sinais vitais (pressão/glicemia) | MÉDIA | 
-|RF-008| Permitir a vinculação de múltiplos familiares ao perfil do idoso   | MÉDIA |
-|RF-009| Permitir a busca de cuidadores com filtros de local e especialidade | MÉDIA | 
+|RF-004| Permitir a confirmação simples da ingestão do medicamento pelo idoso   | ALTA |
+|RF-005| Notificar automaticamente o familiar em caso de omissão de doses | ALTA | 
+|RF-006| Disponibilizar botão de pânico configurável para emergências  | ALTA |
+|RF-007| Registrar histórico completo de ingestão e sinais vitais (pressão/glicemia) | MÉDIA | 
+|RF-008| Permitir a vinculação de múltiplos familiares à rede de apoio do idoso   | MÉDIA |
+|RF-009| Permitir a busca de cuidadores com filtros de localização e especialidade | MÉDIA | 
 |RF-010| Exibir perfil do cuidador com qualificações e avaliações   | MÉDIA |
-|RF-011| Emitir relatório de adesão à medicação em PDF (semanal/mensal)| MÉDIA | 
-|RF-012| Permitir inserção de comentários diários sobre o status do idoso   | MÉDIA |
-|RF-013| Notificar o usuário sobre o baixo estoque de medicamentos | BAIXA | 
-|RF-014| Implementar sistema de assinatura mensal para prestadores   | BAIXA |
-|RF-015| Exibir mapa com localização de cuidadores próximos | BAIXA |
+|RF-011| Emitir relatório de adesão à medicação em PDF para acompanhamento médico| MÉDIA | 
+|RF-012| Permitir inserção de comentários diários sobre o status geral do idoso   | MÉDIA |
+|RF-013| Permitir o registro de ocorrências críticas (quedas, febre, síncope) | MÉDIA |
+|RF-014| Notificar o usuário sobre o baixo estoque de medicamentos (Gestão de Insumos) | BAIXA |
+|RF-015| Permitir o registro de consultas médicas (Data, Local e Hora) | BAIXA |
+|RF-016| Implementar sistema de assinatura mensal para prestadores (Modelo de Negócio)   | BAIXA |
+|RF-017| Exibir mapa interativo com localização de cuidadores próximos | BAIXA |
  
 ### Requisitos não Funcionais
 
 |ID     | Descrição do Requisito  |Prioridade |
 |-------|-------------------------|----|
-|RNF-001| Interface com fontes ampliadas e alto contraste (Acessibilidade) | ALTA | 
-|RNF-002| Garantir a segurança dos dados de saúde conforme a LGPD |  ALTA |
-|RNF-003| Permitir o funcionamento de alarmes básicos em modo offline | ALTA | 
-|RNF-004| Ser compatível com dispositivos móveis iOS e Android (Expo) |  ALTA | 
-|RNF-005| Entregar notificações críticas em no máximo 1 minuto de atraso | ALTA | 
+|RNF-001| Interface de alto contraste e fontes grandes (Acessibilidade WCAG AA) | ALTA | 
+|RNF-002| Garantir a segurança e criptografia de dados em conformidade com a LGPD |  ALTA |
+|RNF-003| Permitir o funcionamento de alarmes e alertas básicos em modo offline | ALTA | 
+|RNF-004| Ser compatível com dispositivos móveis iOS e Android (Multiplataforma) |  ALTA | 
+|RNF-005| Entregar notificações críticas com latência máxima de 1 minuto | ALTA | 
 |RNF-006| Processar requisições da interface em no máximo 3 segundos |  MÉDIA | 
-|RNF-007| O sistema deve suportar autenticação segura em dois fatores | MÉDIA | 
-|RNF-008| O código fonte deve seguir padrões de documentação técnica |  BAIXA | 
+|RNF-007| Suportar autenticação segura em dois fatores para cuidadores e admin | MÉDIA | 
+|RNF-008| O código fonte deve seguir padrões de documentação técnica para manutenção |  BAIXA | 
+
+### Diagrama de Prioridade
+
+![alt text](img/Diagrama-prioridade-requisitos.png)
+
+A priorização dos requisitos do sistema MediTime foi estabelecida utilizando a técnica MoSCoW, estruturada em um modelo de camadas concêntricas para garantir a entrega de um Produto Mínimo Viável (MVP) focado em segurança e eficácia clínica.
+
+1. O Núcleo Crítico (Prioridade ALTA / Must Have)
+Base de Decisão: Foram selecionados para esta categoria os requisitos RF-001 a RF-006.
+
+Lógica: O foco exclusivo é a preservação da vida e mitigação de riscos imediatos. Sem o cadastro de medicamentos (RF-002), alarmes (RF-003) e a confirmação de dose (RF-004), o sistema perde sua função primária.
+
+Inovação de Segurança: O Botão de Pânico (RF-006) foi elevado a esta categoria para garantir que o dispositivo seja uma ferramenta de socorro completo, indo além de um simples lembrete.
+
+2. Camada de Gestão e Monitoramento (Prioridade MÉDIA / Should Have)
+Base de Decisão: Compreende os requisitos RF-007 a RF-013.
+
+Lógica: Uma vez que a segurança imediata está garantida, o sistema escala para o suporte ao tratamento a longo prazo. O Histórico de Sinais Vitais (RF-007) e os Relatórios PDF (RF-011) transformam dados brutos em informações úteis para médicos.
+
+Ecossistema de Cuidado: A funcionalidade de Busca e Visualização de Cuidadores (RF-009 e RF-010) entra nesta fase para estruturar a rede de apoio profissional, permitindo que a família delegue o cuidado com base em qualificações validadas.
+
+3. Camada de Logística e Sustentabilidade (Prioridade BAIXA / Could Have)
+Base de Decisão: Compreende os requisitos RF-014 a RF-017.
+
+Lógica: Estas funcionalidades representam o refinamento da experiência e o modelo de negócio.
+
+Otimização: Itens como Notificação de Estoque (RF-014) e Mapa de Cuidadores (RF-017) são classificados como "conveniência", pois otimizam o tempo do usuário, mas não impedem a execução do tratamento central caso não estejam presentes na primeira versão.
+
+4. Pilar de Sustentação (Requisitos Não Funcionais - RNF)
+Interdependência: A priorização define que os RNFs de ALTA prioridade (Acessibilidade, Segurança/LGPD e Modo Offline) são os pré-requisitos para os RFs de ALTA prioridade.
+
+Exemplo: O sistema não considera o RF-003 (Alarmes) como "concluído" se ele não respeitar o RNF-001 (Acessibilidade visual para o idoso) e o RNF-003 (Funcionamento sem internet), garantindo resiliência total em situações críticas.
+
+
 
 Com base nas Histórias de Usuário, enumere os requisitos da sua solução. Classifique esses requisitos em dois grupos:
 
