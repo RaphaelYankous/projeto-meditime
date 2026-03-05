@@ -187,25 +187,34 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Diagrama de
 > - [Astah](https://astah.net/)
 > - [Diagrams](https://app.diagrams.net/)
 
-# Matriz de Rastreabilidade Técnica
+# Matriz de Rastreabilidade de Interdependência (Versão Completa)
 
-A matriz abaixo detalha o relacionamento entre os requisitos, os stakeholders e os artefatos de documentação, código e testes, garantindo a rastreabilidade total do sistema conforme as diretrizes de Gerência de Requisitos.
+Esta matriz apresenta a relação de dependência entre todos os requisitos e artefatos do projeto **MediTime**. A repetição de todos os itens nos eixos vertical e horizontal permite uma análise de impacto completa: se um requisito na linha for alterado, os marcadores "X" nas colunas indicam quais outros requisitos ou artefatos serão afetados.
 
-| ID Requisito | Stakeholder (Origem) | Objetivo de Negócio (Contexto) | Caso de Teste (TC) | Módulo do Código (React Native) |
-| :--- | :--- | :--- | :--- | :--- |
-| **RF-002** | Familiar / Idoso | Gestão de Insumos | TC-01 | `screens/registroMedicacao.js` |
-| **RF-003** | Idoso / Raphael | Segurança / Foco (TDAH) | TC-02 | `services/alarme.js` |
-| **RF-005** | Familiar / Cuidador | Monitoramento Remoto | TC-03 | `services/notificacao.js` |
-| **RF-006** | Idoso / Familiar | Segurança do Paciente | TC-04 | `components/botaoPanico.js` |
-| **RF-011** | Médico / Pedro Paulo | Monitoramento Médico | TC-05 | `utils/relatorioMedico.js` |
-| **RF-014** | Cuidador | Gestão de Insumos | TC-06 | `hooks/relatorioMedicamentos.js` |
-| **RNF-001** | Idoso | Acessibilidade | TC-08 | `styles/temaAcessibilidade.js` |
+| | RF01 | RF02 | RF03 | RF04 | RF05 | RF06 | RF07 | RF08 | RF09 | RF10 | RF11 | RF12 | RF13 | RF14 | RF15 | RF16 | RF17 | RNF01 |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **RF-001** (Perfis) | | X | | | X | | | X | | | | | | | | | | | X | X |
+| **RF-002** (Medic.) | X | | X | | | | | | | | | | | X | | | | | X | X |
+| **RF-003** (Alarmes)| | X | | X | X | | | | | | | | | | | | | X | X | X |
+| **RF-004** (Confir.)| | | X | | X | | X | | | | | | | | | | | X | X | X |
+| **RF-005** (Notif.) | X | | X | X | | X | | X | | | | | | | | | | | X | X |
+| **RF-006** (Pânico) | X | | | | X | | | X | | | | | X | | | | | | X | X |
+| **RF-007** (Histór.)| | | | X | | | | | | | X | X | X | | | | | | X | X |
+| **RF-008** (Vinc. Fam)| X | | | | X | | | | | | | | | | | | | | X | X |
+| **RF-009** (Busca Cu.)| | | | | | | | | | X | | | | | | X | X | | X | X |
+| **RF-010** (Perfil Cu)| | | | | | | | | X | | | | | | | | | | X | X |
+| **RF-011** (Relat. PDF)| | | | | | | X | | | | | X | X | | | | | | X | X |
+| **RF-012** (Coment.)| | | | | | | X | | | | X | | X | | | | | | X | X |
+| **RF-013** (Ocorrên.)| | | | | | X | X | | | | X | X | | | | | | | X | X |
+| **RF-014** (Estoque) | | X | | X | | | | | | | | | | | | | | | X | X |
+| **RF-015** (Consult.)| X | | | | | | | | | | | | | | | | | | X | X |
+| **RF-016** (Assinat.)| | | | | | | | | X | | | | | | | | | | X | X |
+| **RF-017** (Mapa) | | | | | | | | | X | | | | | | | | | | X | X |
+| **RNF-001** (Acessib.)| | | X | X | | | | | | | | | | | | | | | X | X |
 
-### Legenda dos Componentes:
-
-* **Stakeholder:** Indica o papel do usuário ou entidade que originou a necessidade do requisito.
-* **Caso de Teste (TC):** Referência ao roteiro de teste que valida se a funcionalidade está operando conforme o esperado.
-* **Módulo do Código:** Localização física do arquivo no projeto desenvolvido com React Native e Expo.
+### Legenda:
+* **RF-001 a RF-017:** Requisitos Funcionais conforme especificado no projeto.
+* **RNF-001:** Requisito Não Funcional de Acessibilidade (Alto Contraste/Fontes Grandes).
 
 # Gerenciamento de Projeto
 
