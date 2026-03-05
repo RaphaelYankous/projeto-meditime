@@ -189,16 +189,31 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Diagrama de
 
 # Matriz de Rastreabilidade
 
-A matriz de rastreabilidade é uma ferramenta usada para facilitar a visualização dos relacionamento entre requisitos e outros artefatos ou objetos, permitindo a rastreabilidade entre os requisitos e os objetivos de negócio. 
+A matriz de rastreabilidade permite visualizar o alinhamento entre as especificações técnicas e as metas estratégicas do projeto **MediTime**. Ela garante que cada funcionalidade desenvolvida atenda a uma dor real identificada na pesquisa (OMS) ou nas necessidades das personas (Idoso, Raphael e Pedro Paulo).
 
-A matriz deve contemplar todos os elementos relevantes que fazem parte do sistema, conforme a figura meramente ilustrativa apresentada a seguir.
+| Ref. do Sistema | Segurança do Paciente (OMS) | Monitoramento Remoto (Familiar) | Acessibilidade (Idoso) | Gestão de Insumos e Negócio | Saúde Mental (TDAH/Foco) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **RF-002** (Cadastro Medicam.) | X | | | | |
+| **RF-003** (Alarmes/Soneca) | X | | X | | X |
+| **RF-005** (Notif. Omissão) | X | X | | | |
+| **RF-006** (Botão de Pânico) | X | X | | | |
+| **RF-007** (Histórico/Sinais) | | X | | | |
+| **RF-009** (Busca Cuidadores) | | | | X | |
+| **RF-011** (Relatório PDF) | | X | | | |
+| **RF-014** (Baixo Estoque) | | | | X | |
+| **RF-016** (Modelo Assinatura) | | | | X | |
+| **RNF-001** (Interface Adaptada) | | | X | | |
+| **RNF-002** (LGPD/Segurança) | | X | | | |
+| **RNF-003** (Funcionam. Offline) | X | | | | X |
+| **RNF-005** (Baixa Latência) | X | X | | | |
 
-![Exemplo de matriz de rastreabilidade](img/02-matriz-rastreabilidade.png)
+### Legenda dos Objetivos de Negócio:
 
-> **Links Úteis**:
-> - [Artigo Engenharia de Software 13 - Rastreabilidade](https://www.devmedia.com.br/artigo-engenharia-de-software-13-rastreabilidade/12822/)
-> - [Verificação da rastreabilidade de requisitos usando a integração do IBM Rational RequisitePro e do IBM ClearQuest Test Manager](https://developer.ibm.com/br/tutorials/requirementstraceabilityverificationusingrrpandcctm/)
-> - [IBM Engineering Lifecycle Optimization – Publishing](https://www.ibm.com/br-pt/products/engineering-lifecycle-optimization/publishing/)
+* **Segurança do Paciente (OMS):** Funcionalidades focadas na redução de erros graves e danos evitáveis na medicação.
+* **Monitoramento Remoto (Familiar):** Atende à necessidade de acompanhamento em tempo real por parte da rede de apoio do idoso.
+* **Acessibilidade (Idoso):** Foco em usabilidade para usuários com limitações sensoriais ou motoras (fontes grandes e alto contraste).
+* **Gestão de Insumos e Negócio:** Requisitos voltados para a sustentabilidade financeira do app e controle de estoque de medicamentos.
+* **Saúde Mental (TDAH/Foco):** Atende usuários como o **Raphael**, garantindo que alarmes sejam persistentes mesmo em ambientes de distração (como oficinas).
 
 
 # Gerenciamento de Projeto
