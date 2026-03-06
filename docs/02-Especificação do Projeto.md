@@ -163,7 +163,6 @@ todos os aspectos capturados nas Histórias de Usuário foram cobertos.
 
 O projeto está **restrito** pelos itens apresentados na tabela a seguir:
 
-<div align="center">
 
 | ID  | Restrição |  
 |----|---------------------------------------------------------------|  
@@ -177,7 +176,6 @@ O projeto está **restrito** pelos itens apresentados na tabela a seguir:
 | 08 | Todo o código deve ser disponibilizado em um repositório no GitHub. |  
 | 09 | O aplicativo deverá permitir uso offline para consulta de informações, exigindo internet apenas para sincronização. |  
 
-</div>
 
 ## Diagrama de Casos de Uso
 
