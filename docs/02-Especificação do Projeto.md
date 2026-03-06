@@ -265,3 +265,4 @@ O total estimado do orçamento para o desenvolvimento do MediTime é de aproxima
 
 <h4 align="center">FIGURA XX - Quadro de Gestão de Custos</h4>
 
+Personas: placeholder para PR #7
