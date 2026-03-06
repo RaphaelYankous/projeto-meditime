@@ -135,52 +135,53 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 
 ### Diagrama de Prioridade
 
-![alt text](img/Diagrama-prioridade-requisitos.png)
+![alt text](<img/Diagrama de Prioridade MediTime.png>)
 
-A priorização dos requisitos do sistema MediTime foi estabelecida utilizando a técnica MoSCoW, estruturada em um modelo de camadas concêntricas para garantir a entrega de um Produto Mínimo Viável (MVP) focado em segurança e eficácia clínica.
+Aqui está a justificativa detalhada para a distribuição de cada requisito no diagrama, cruzando a técnica MoSCoW com a Matriz de Eisenhower (Urgência vs. Importância).
 
-1. O Núcleo Crítico (Prioridade ALTA / Must Have)
-Base de Decisão: Foram selecionados para esta categoria os requisitos RF-001 a RF-006.
+1. Quadrante: FAZER (Importante & Urgente)
+Os requisitos "Must Have" que garantem a vida e o funcionamento básico do app.
 
-Lógica: O foco exclusivo é a preservação da vida e mitigação de riscos imediatos. Sem o cadastro de medicamentos (RF-002), alarmes (RF-003) e a confirmação de dose (RF-004), o sistema perde sua função primária.
+RF-001 a RF-005: Formam o ciclo de vida da medicação. Sem o cadastro (001/002) e o alerta (003/004/005), o app é inútil. É a urgência máxima para evitar erros de dosagem.
 
-Inovação de Segurança: O Botão de Pânico (RF-006) foi elevado a esta categoria para garantir que o dispositivo seja uma ferramenta de socorro completo, indo além de um simples lembrete.
+RF-006 (Botão de Pânico): É urgente porque uma queda ou mal-estar não espera. É o recurso de segurança "extremo".
 
-2. Camada de Gestão e Monitoramento (Prioridade MÉDIA / Should Have)
-Base de Decisão: Compreende os requisitos RF-007 a RF-013.
+RNF-003 (Modo Offline): Se o idoso estiver sem Wi-Fi, o alarme precisa tocar. É uma dependência técnica crítica para os RFs acima.
 
-Lógica: Uma vez que a segurança imediata está garantida, o sistema escala para o suporte ao tratamento a longo prazo. O Histórico de Sinais Vitais (RF-007) e os Relatórios PDF (RF-011) transformam dados brutos em informações úteis para médicos.
+RNF-005 (Latência de 1min): Notificações de emergência ou omissão de dose perdem o sentido se chegarem com atraso.
 
-Ecossistema de Cuidado: A funcionalidade de Busca e Visualização de Cuidadores (RF-009 e RF-010) entra nesta fase para estruturar a rede de apoio profissional, permitindo que a família delegue o cuidado com base em qualificações validadas.
+2. Quadrante: DECIDIR (Importante & Não Urgente)
+Requisitos "Should Have" que dão qualidade técnica e clínica, mas exigem planejamento.
 
-3. Camada de Logística e Sustentabilidade (Prioridade BAIXA / Could Have)
-Base de Decisão: Compreende os requisitos RF-014 a RF-017.
+RF-007, RF-011 e RF-013: São dados para acompanhamento médico (Histórico, PDF, Ocorrências). São importantes para o tratamento a longo prazo, mas não impedem o idoso de tomar o remédio hoje (não são "urgentes" para o MVP imediato).
 
-Lógica: Estas funcionalidades representam o refinamento da experiência e o modelo de negócio.
+RNF-001 (Acessibilidade): Fundamental para o público-alvo, mas deve ser decidido na fase de design da interface (UI/UX) antes da codificação pesada.
 
-Otimização: Itens como Notificação de Estoque (RF-014) e Mapa de Cuidadores (RF-017) são classificados como "conveniência", pois otimizam o tempo do usuário, mas não impedem a execução do tratamento central caso não estejam presentes na primeira versão.
+RNF-002 (LGPD): A segurança de dados é vital (importante), mas é uma camada estrutural que acompanha o desenvolvimento, não uma "tarefa de incêndio".
 
-4. Pilar de Sustentação (Requisitos Não Funcionais - RNF)
-Interdependência: A priorização define que os RNFs de ALTA prioridade (Acessibilidade, Segurança/LGPD e Modo Offline) são os pré-requisitos para os RFs de ALTA prioridade.
+RNF-004 (Multiplataforma): Decisão estratégica de arquitetura para alcançar todo o mercado.
 
-Exemplo: O sistema não considera o RF-003 (Alarmes) como "concluído" se ele não respeitar o RNF-001 (Acessibilidade visual para o idoso) e o RNF-003 (Funcionamento sem internet), garantindo resiliência total em situações críticas.
+3. Quadrante: DELEGAR (Não Importante & Urgente)
+Funcionalidades de suporte que mantêm o ecossistema girando, mas não são o "core" do app.
 
+RF-008 a RF-010: A busca e gestão de cuidadores externos. É "urgente" para quem precisa contratar, mas pode ser delegado a uma área de "Marketplace" ou parcerias, pois o foco principal do app é a gestão da saúde, não o RH.
 
+RF-012 (Comentários diários): Uma tarefa operacional do cuidador. É útil para o dia a dia, mas de baixa complexidade técnica.
 
-Com base nas Histórias de Usuário, enumere os requisitos da sua solução. Classifique esses requisitos em dois grupos:
+RNF-006 e RNF-007 (Performance e 2FA): São padrões de mercado que podem ser implementados via bibliotecas prontas (delegando a complexidade para ferramentas de terceiros como Firebase Auth ou AWS).
 
-- [Requisitos Funcionais
- (RF)](https://pt.wikipedia.org/wiki/Requisito_funcional):
- correspondem a uma funcionalidade que deve estar presente na
-  plataforma (ex: cadastro de usuário).
-- [Requisitos Não Funcionais
-  (RNF)](https://pt.wikipedia.org/wiki/Requisito_n%C3%A3o_funcional):
-  correspondem a uma característica técnica, seja de usabilidade,
-  desempenho, confiabilidade, segurança ou outro (ex: suporte a
-  dispositivos iOS e Android).
-Lembre-se que cada requisito deve corresponder à uma e somente uma
-característica alvo da sua solução. Além disso, certifique-se de que
-todos os aspectos capturados nas Histórias de Usuário foram cobertos.
+4. Quadrante: DELETE / ADIAR (Não Importante & Não Urgente)
+Requisitos "Could Have" (Desejáveis). Se não forem feitos agora, o sistema continua operando perfeitamente.
+
+RF-014 (Estoque): É uma conveniência logística. O usuário pode checar a caixa de remédios manualmente.
+
+RF-015 (Consultas): O app foca em medicação; o registro de consultas é uma funcionalidade secundária que um calendário comum já resolve.
+
+RF-016 (Assinatura): É modelo de negócio. Importante para o lucro, mas "Não Importante" para a saúde do idoso no momento do lançamento.
+
+RF-017 (Mapa Interativo): É um "luxo" visual. A lista de cuidadores (RF-009) já cumpre o papel funcional.
+
+RNF-008 (Documentação): Essencial para manutenção futura, mas no calor do desenvolvimento do MVP, muitas vezes é a última tarefa a ser refinada.
 
 ## Restrições
 
