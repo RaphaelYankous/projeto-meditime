@@ -8,19 +8,46 @@ Apresente uma visão geral do que será abordado nesta parte do documento, enume
 
 ## Personas
 
-Pedro Paulo tem 26 anos, é arquiteto recém-formado e autônomo. Pensa em se desenvolver profissionalmente através de um mestrado fora do país, pois adora viajar, é solteiro e sempre quis fazer um intercâmbio. Está buscando uma agência que o ajude a encontrar universidades na Europa que aceitem alunos estrangeiros.
+### Alice Silva (Familiar/Responsável)
+Resumo: Alice tem 46 anos, é Gerente de Projetos em uma multinacional e mora em São Paulo. Casada e mãe de dois adolescentes, ela vive a "geração sanduíche", equilibrando a carreira ascendente com o cuidado dos filhos e a saúde do pai, Sr. Waldemar, que mora em outra cidade. Extremamente organizada e usuária assídua de tecnologia para produtividade, Alice sente-se constantemente sobrecarregada e culpada pela distância física. Ela busca uma solução digital confiável que a ajude a monitorar o tratamento do pai em tempo real e encontrar cuidadores profissionais validados para garantir a segurança dele durante suas viagens de trabalho.
+Mapa de Empatia: Alice
+O que pensa e sente? "Preciso de paz de espírito para trabalhar; sinto culpa por não estar presente fisicamente."
+O que vê? O pai ficando mais frágil e anúncios de soluções de saúde digital.
+Dores: Receber uma ligação de emergência no meio de uma reunião; falta de suporte dos irmãos no cuidado.
+Necessidades: Notificações de omissão de dose e relatórios consolidados para apresentar ao médico nas consultas.
 
-Enumere e detalhe as personas da sua solução. Para tanto, baseie-se tanto nos documentos disponibilizados na disciplina e/ou nos seguintes links:
+### José Ribeiro (Idoso Independente)
+Resumo: José tem 78 anos, é professor universitário aposentado e viúvo, residente em Curitiba. Homem culto e orgulhoso de sua autonomia, ele insiste em morar sozinho, apesar de ter sido diagnosticado com hipertensão e diabetes. Faz uso de cinco medicamentos diários e, embora domine o WhatsApp para falar com os netos, irrita-se com interfaces complexas e ícones pequenos que não consegue enxergar sem óculos. Ele busca uma ferramenta simples que o ajude a organizar sua rotina de saúde sem que isso pareça uma vigilância invasiva da sua filha.
+Mapa de Empatia: Sr. José
+O que escuta? A filha cobrando horários por telefone e o médico alertando sobre os riscos de não seguir a receita.
+O que fala e faz? Afirma que "está tudo sob controle", mas ocasionalmente esquece se já tomou a dose da manhã.
+Dores: Frustração por lapsos de memória recente e medo de perder sua independência.
+Necessidades: Uma tela de confirmação de dose com um toque, clara, objetiva e sem distrações visuais.
 
-> **Links Úteis**:
-> - [Rock Content](https://rockcontent.com/blog/personas/)
-> - [Hotmart](https://blog.hotmart.com/pt-br/como-criar-persona-negocio/)
-> - [O que é persona?](https://resultadosdigitais.com.br/blog/persona-o-que-e/)
-> - [Persona x Público-alvo](https://flammo.com.br/blog/persona-e-publico-alvo-qual-a-diferenca/)
-> - [Mapa de Empatia](https://resultadosdigitais.com.br/blog/mapa-da-empatia/)
-> - [Mapa de Stalkeholders](https://www.racecomunicacao.com.br/blog/como-fazer-o-mapeamento-de-stakeholders/)
->
-Lembre-se que você deve ser enumerar e descrever precisamente e personalizada todos os clientes ideais que sua solução almeja.
+### Dirce Lopes (Idosa Assistida)
+Resumo: Dona Dirce tem 68 anos, é ex-costureira e mora com a filha e o neto. Recentemente diagnosticada com Parkinson em estágio inicial, ela lida com tremores leves e baixa acuidade visual. Devido à sua condição física e cognitiva, ela possui baixa familiaridade com tecnologia e depende totalmente de auxílio para gerenciar sua medicação. Ela sente-se intimidada por smartphones e busca um suporte visual e sonoro que seja compreensível para sua realidade, permitindo que ela participe do próprio cuidado de forma simples.
+Mapa de Empatia: Dona Dirce
+O que vê? Telas de celular que parecem "embaralhadas" devido à visão cansada e aos tremores.
+O que pensa e sente? "Não quero ser um peso; meus dedos não obedecem mais como antigamente."
+Dores: Incapacidade de clicar em botões pequenos e medo de errar a dosagem por confusão visual entre as caixas.
+Necessidades: Alertas sonoros altos e uma interface visual de alto contraste e fácil leitura.
+
+### Marcos Vinícius (Cuidador Profissional)
+Resumo: Marcos tem 31 anos, é Técnico de Enfermagem autônomo e presta cuidados domiciliares em turnos de 12h. Ele busca se desenvolver profissionalmente. Marcos é meticuloso com registros, mas sente que os cadernos de papel de plantão são ineficientes e geram desconfiança nas famílias. Ele busca um canal centralizado para gerenciar sua agenda, anunciar seu curriculo e registrar o status diário dos pacientes de forma profissional e rastreável.
+Mapa de Empatia: Marcos
+O que escuta? Famílias perguntando com desconfiança se o medicamento foi realmente administrado no horário.
+O que fala e faz? Registra pressão arterial e humor do paciente; busca cursos de especialização em geriatria.
+Dores: Falta de reconhecimento técnico e instabilidade financeira como profissional autônomo.
+Necessidades: Um perfil profissional visível para novas famílias e um diário de ocorrências digital e seguro.
+
+### Lucas Marques (Familiar de Apoio - Usuário Vinculado)
+Resumo: Lucas tem 20 anos, é estudante de Engenharia e neto do José. Como nativo digital, ele é o suporte tecnológico da família. Lucas é o braço direito de sua mãe, e assume o monitoramento do avô. Ele busca uma forma de estar conectado ao perfil do avô para receber alertas apenas em caso de emergência ou esquecimento, permitindo que ele ajude na gestão do cuidado enquanto foca em seus estudos.
+Mapa de Empatia: Lucas
+O que vê? A mãe sobrecarregada com o trabalho e o cuidado constante com a saúde do avô.
+O que pensa e sente? "Posso ajudar a monitorar o avô pelo celular enquanto estudo para as provas da faculdade."
+Dores: Não saber exatamente qual remédio o avô deve tomar em situações de urgência ou dúvidas de dosagem.
+Necessidades: Poder acessar o perfil do idoso de forma vinculada para compartilhar a responsabilidade das notificações.
+
 
 ## Histórias de Usuários
 
@@ -265,4 +292,3 @@ O total estimado do orçamento para o desenvolvimento do MediTime é de aproxima
 
 <h4 align="center">FIGURA XX - Quadro de Gestão de Custos</h4>
 
-Personas: placeholder para PR #7
