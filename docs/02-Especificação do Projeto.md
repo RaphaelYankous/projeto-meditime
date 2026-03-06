@@ -215,6 +215,11 @@ O gráfico de Gantt ou diagrama de Gantt também é uma ferramenta visual utiliz
 
 ![Gráfico de Gantt](img/02-grafico-gantt.png)
 
+<img width="776" height="602" alt="image" src="https://github.com/user-attachments/assets/3c90d462-7f46-4514-a54a-d66b6e23f288" />
+
+<img width="1843" height="515" alt="image" src="https://github.com/user-attachments/assets/cd1ded0e-7e9c-4249-8a25-f1d5aaaf9222" />
+
+
 ## Gerenciamento de Equipe
 
 O gerenciamento adequado de tarefas contribuirá para que o projeto alcance altos níveis de produtividade. Por isso, é fundamental que ocorra a gestão de tarefas e de pessoas, de modo que os times envolvidos no projeto possam ser facilmente gerenciados. 
