@@ -187,7 +187,7 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Diagrama de
 > - [Astah](https://astah.net/)
 > - [Diagrams](https://app.diagrams.net/)
 
-# Matriz de Rastreabilidade de Interdependência (Versão Completa)
+# Matriz de Rastreabilidade
 
 Esta matriz apresenta a relação de dependência entre todos os requisitos e artefatos do projeto **MediTime**. A repetição de todos os itens nos eixos vertical e horizontal permite uma análise de impacto completa: se um requisito na linha for alterado, os marcadores "X" nas colunas indicam quais outros requisitos ou artefatos serão afetados.
 
