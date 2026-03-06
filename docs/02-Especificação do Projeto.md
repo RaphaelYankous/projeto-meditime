@@ -28,17 +28,40 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 
 |EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`                 |
 |--------------------|------------------------------------|----------------------------------------|
-|Usuário do sistema  | Registrar minhas tarefas           | Não esquecer de fazê-las               |
-|Administrador       | Alterar permissões                 | Permitir que possam administrar contas |
+| Idoso | Me cadastrar sozinho na plataforma | Ter autonomia no gerenciamento da minha saúde |
+| Idoso | Ser cadastrado por um familiar | Ter acesso ao sistema mesmo sem familiaridade com tecnologia |
+| Idoso | Gerenciar meus remédios com nome, dosagem, horário e foto | Controlar minha rotina de medicação de forma independente |
+| Idoso | Receber alarmes sonoros persistentes com opção de soneca | Não perder o horário dos meus medicamentos mesmo que eu esteja distraído |
+| Idoso | Confirmar com um toque simples que tomei meu medicamento | Registrar a ingestão de forma rápida e sem dificuldade |
+| Idoso | Receber alerta quando meu estoque de medicamentos estiver baixo | Não ficar sem remédio por falta de reposição a tempo |
+| Idoso | Gerenciar minhas consultas médicas com data, local e hora | Organizar meus compromissos médicos em um só lugar |
+| Idoso | Registrar comentários sobre meu bem-estar diário | Informar minha família sobre como estou me sentindo |
+| Idoso | Acionar o botão pânico em situações de emergência | Alertar meus familiares rapidamente quando precisar de socorro |
+| Idoso | Visualizar meu relatório de adesão à medicação | Acompanhar meu histórico e levar informações precisas ao médico |
+| Idoso | Buscar cuidadores na plataforma | Encontrar profissionais qualificados quando precisar de apoio |
+| Familiar | Me cadastrar na plataforma e cadastrar idosos vinculados | Centralizar o cuidado da família em um só lugar |
+| Familiar | Vincular múltiplos familiares à rede de apoio do idoso | Compartilhar a responsabilidade do monitoramento com outros membros da família |
+| Familiar | Gerenciar os remédios do idoso com nome, dosagem, horário e foto | Garantir que a medicação seja seguida corretamente |
+| Familiar | Ser notificado automaticamente quando o idoso não confirmar uma dose | Agir rapidamente diante de um possível esquecimento |
+| Familiar | Ser alertado quando o estoque de medicamentos do idoso estiver baixo | Providenciar a reposição antes que o remédio acabe |
+| Familiar | Gerenciar as consultas médicas do idoso | Acompanhar a agenda médica mesmo à distância |
+| Familiar | Registrar comentários sobre o status geral do idoso | Comunicar intercorrências a outros membros da família |
+| Familiar | Configurar o botão pânico ao cadastrar a conta do idoso | Definir quem será acionado e como em situações de emergência |
+| Familiar | Visualizar o perfil completo do cuidador com qualificações e avaliações | Tomar uma decisão segura e informada na hora de contratar |
+| Familiar | Buscar cuidadores com filtros de localização e especialidade | Encontrar o profissional mais adequado para a necessidade do idoso |
+| Familiar | Visualizar o mapa de cuidadores disponíveis na região do idoso | Identificar rapidamente opções próximas sem precisar fazer buscas manuais |
+| Familiar | Gerar o relatório de adesão à medicação em PDF | Apresentar um histórico consolidado ao médico nas consultas |
+| Cuidador | Me cadastrar como prestador de serviço com perfil e currículo | Ser encontrado por famílias que precisam de cuidados profissionais |
+| Cuidador | Assinar um plano mensal na plataforma | Ter visibilidade ativa para novas famílias e ampliar minha carteira de clientes |
+| Cuidador | Cadastrar idosos sob meu cuidado | Centralizar o acompanhamento dos pacientes que atendo |
+| Cuidador | Gerenciar os remédios dos idosos sob minha responsabilidade | Registrar e controlar a administração de medicamentos de forma rastreável |
+| Cuidador | Registrar sinais vitais como pressão arterial e glicemia | Manter um histórico clínico confiável e demonstrar cuidado técnico às famílias |
+| Cuidador | Registrar ocorrências críticas como quedas, febre e síncope | Documentar intercorrências de forma segura e informar a família imediatamente |
+| Cuidador | Registrar comentários diários sobre o status geral do idoso | Manter a família informada sobre o estado do paciente de forma transparente |
+| Cuidador | Acionar o botão pânico em situações de emergência | Alertar a família rapidamente quando o idoso precisar de socorro |
+| Cuidador | Visualizar o relatório de adesão à medicação do idoso | Acompanhar o histórico de saúde do paciente para embasar meu cuidado |
 
-Apresente aqui as histórias de usuário que são relevantes para o projeto de sua solução. As Histórias de Usuário consistem em uma ferramenta poderosa para a compreensão e elicitação dos requisitos funcionais e não funcionais da sua aplicação. Se possível, agrupe as histórias de usuário por contexto, para facilitar consultas recorrentes à essa parte do documento.
 
-> **Links Úteis**:
-> - [Histórias de usuários com exemplos e template](https://www.atlassian.com/br/agile/project-management/user-stories)
-> - [Como escrever boas histórias de usuário (User Stories)](https://medium.com/vertice/como-escrever-boas-users-stories-hist%C3%B3rias-de-usu%C3%A1rios-b29c75043fac)
-> - [User Stories: requisitos que humanos entendem](https://www.luiztools.com.br/post/user-stories-descricao-de-requisitos-que-humanos-entendem/)
-> - [Histórias de Usuários: mais exemplos](https://www.reqview.com/doc/user-stories-example.html)
-> - [9 Common User Story Mistakes](https://airfocus.com/blog/user-story-mistakes/)
 
 ## Modelagem do Processo de Negócio 
 
