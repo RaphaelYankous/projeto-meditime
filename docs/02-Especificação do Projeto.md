@@ -30,10 +30,10 @@ José tem 78 anos, é professor universitário aposentado e viúvo, residente em
 Dona Dirce tem 68 anos, é ex-costureira e mora com a filha e o neto. Recentemente diagnosticada com Parkinson em estágio inicial, ela lida com tremores leves e baixa acuidade visual. Devido à sua condição física e cognitiva, ela possui baixa familiaridade com tecnologia e depende totalmente de auxílio para gerenciar sua medicação. Ela sente-se intimidada por smartphones e busca um suporte visual e sonoro que seja compreensível para sua realidade, permitindo que ela participe do próprio cuidado de forma simples.
 
 #### Mapa de Empatia: Dona Dirce
-O que vê? Telas de celular que parecem "embaralhadas" devido à visão cansada e aos tremores.
-O que pensa e sente? "Não quero ser um peso; meus dedos não obedecem mais como antigamente."
-Dores: Incapacidade de clicar em botões pequenos e medo de errar a dosagem por confusão visual entre as caixas.
-Necessidades: Alertas sonoros altos e uma interface visual de alto contraste e fácil leitura.
+- O que vê? Telas de celular que parecem "embaralhadas" devido à visão cansada e aos tremores.
+- O que pensa e sente? "Não quero ser um peso; meus dedos não obedecem mais como antigamente."
+- Dores: Incapacidade de clicar em botões pequenos e medo de errar a dosagem por confusão visual entre as caixas.
+- Necessidades: Alertas sonoros altos e uma interface visual de alto contraste e fácil leitura.
 
 ### Marcos Vinícius (Cuidador Profissional)
 Marcos tem 31 anos, é Técnico de Enfermagem autônomo e presta cuidados domiciliares em turnos de 12h. Ele busca se desenvolver profissionalmente. Marcos é meticuloso com registros, mas sente que os cadernos de papel de plantão são ineficientes e geram desconfiança nas famílias. Ele busca um canal centralizado para gerenciar sua agenda, anunciar seu curriculo e registrar o status diário dos pacientes de forma profissional e rastreável.
