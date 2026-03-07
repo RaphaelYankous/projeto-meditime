@@ -286,7 +286,8 @@ O gerenciamento adequado de tarefas e pessoas é essencial para alcançar nívei
 - **QA / Testes**: elabora planos de teste, executa e registra resultados, valida correções.
 - **Documentação**: mantém os artefatos atualizados.
 
-![Cronograma do Projeto](docs/Capturar.PNG)
+![Cronograma do Projeto](./docs/Capturar.PNG)
+
 
 ## Gestão de Orçamento
 
