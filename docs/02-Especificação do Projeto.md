@@ -1,4 +1,4 @@
-# Especificações do Projeto
+﻿# Especificações do Projeto
 
 <span style="color:red">Pré-requisitos: <a href="1-Documentação de Contexto.md"> Documentação de Contexto</a></span>
 
@@ -276,9 +276,18 @@ O gráfico de Gantt ou diagrama de Gantt também é uma ferramenta visual utiliz
 
 ## Gerenciamento de Equipe
 
-O gerenciamento adequado de tarefas contribuirá para que o projeto alcance altos níveis de produtividade. Por isso, é fundamental que ocorra a gestão de tarefas e de pessoas, de modo que os times envolvidos no projeto possam ser facilmente gerenciados. 
+O gerenciamento adequado de tarefas e pessoas é essencial para alcançar níveis elevados de produtividade. A coordenação eficaz das equipes garante entrega no prazo, qualidade e controle de riscos. Abaixo estão responsabilidades e práticas recomendadas:
 
-![Simple Project Timeline](img/02-project-timeline.png)
+- **Gerente de Projeto**: planeja, acompanha cronograma, gerencia riscos e comunica o progresso.
+- **Analista de Requisitos**: consolida requisitos, produz Documento de Contexto e Especificação do Problema.
+- **Designer / UX**: wireframes e protótipos; realiza testes de usabilidade.
+- **Arquitetura / Backend**: define a arquitetura, realiza integrações e garante a infraestrutura necessária.
+- **Desenvolvedores**: implementam funcionalidades, corrigem bugs e fazem integrações contínuas.
+- **QA / Testes**: elabora planos de teste, executa e registra resultados, valida correções.
+- **Documentação**: mantém os artefatos atualizados.
+
+Imagem de apoio:  
+![Cronograma](docs/Capturar.PNG)
 
 ## Gestão de Orçamento
 
@@ -296,4 +305,5 @@ O total estimado do orçamento para o desenvolvimento do MediTime é de aproxima
 </p>
 
 <h4 align="center">FIGURA XX - Quadro de Gestão de Custos</h4>
+
 
