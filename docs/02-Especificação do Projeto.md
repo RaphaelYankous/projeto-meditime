@@ -280,16 +280,6 @@ O gerenciamento adequado de tarefas contribuirá para que o projeto alcance alto
 
 ![Simple Project Timeline](img/02-project-timeline.png)
 
-Frente / Período	Feb 09/02	Feb 16/02	Feb 23/02	Mar 02/03	Mar 09/03	Mar 16/03	Mar 23/03	Mar 30/03	Apr 06/04	Apr 13/04	Apr 20/04	Apr 27/04	May 04/05	May 11/05	May 18/05	May 25/05	Jun 01/06	Jun 08/06	Jun 15/06
-Gerência de Projeto	Plan. & Kickoff	--------	--------	--------	Acompanhamento	--------	--------	--------	Revisões	--------	--------	--------	Coord. Testes	--------	--------	--------	Finalização	--------	Apresentação
-Analista / Requisitos	Estudo Requisitos	--------	--------	Entrega: Documento & Especificação	Coordenação Indicadores	--------	--------	--------	Revisões	--------	--------	--------	--------	--------	-	-	-	-	-
-Indicadores (Estatística)	-	-	-	-	Criar Indicadores	--------	--------	--------	-	-	-	-	-	-	-	-	-	-	-
-Arquitetura / Backend	Definição Arquitetura	--------	--------	--------	Implementação Backend	--------	--------	--------	Integração / Configuração	--------	--------	-	-	-	-	-	-	-	-
-Designer / UX	Research	--------	--------	Wireframes	Protótipo	--------	--------	--------	Teste de Usabilidade	Iteração de UI	Handoff p/ Dev	Apoio ao Dev	Refinar Docs	--------	--------	--------	Preparar Mock & Assets	--------	--------
-Desenvolvedores (Mobile/Front)	-	-	-	Protótipo	Implementação	--------	--------	--------	--------	--------	--------	Iteração / Ajustes	--------	Integração / Configuração	Correções	--------	Finalização	Apresentação	-
-QA / Testes	-	-	-	-	-	-	-	Plano de Testes	--------	Execução de Testes	--------	--------	--------	Registro de Testes	--------	--------	Execução Final	--------	-
-Documentação / Docs	Documentar Entregas	--------	--------	--------	--------	--------	--------	--------	--------	--------	--------	--------	Finalizar Docs	--------	--------	--------	Preparar PDF & Vídeo	--------	--------
-
 ## Gestão de Orçamento
 
 O orçamento do projeto MediTime foi elaborado considerando os principais recursos necessários para o desenvolvimento e implantação do aplicativo. Os custos foram divididos em recursos humanos, hardware, rede, software e serviços. Os principais pontos do orçamento incluem:
