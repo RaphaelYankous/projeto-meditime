@@ -311,8 +311,6 @@ O gerenciamento adequado de tarefas e pessoas é essencial para alcançar nívei
 
 <img width="1330" height="213" alt="Capturar" src="https://github.com/user-attachments/assets/b8b5f71c-e379-409e-91cb-5d6946e39cc3" />
 
-[![Cronograma do Projeto](./docs/Capturar.PNG)](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t1-meditime/blob/8f62201171ecf15acc416c09633bd6d4a141f690/docs/Capturar.PNG)
-
 
 ## Gestão de Orçamento
 
