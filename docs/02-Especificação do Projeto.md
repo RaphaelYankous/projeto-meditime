@@ -242,17 +242,32 @@ O diagrama de casos de uso é o próximo passo após a elicitação de requisito
 
 # Matriz de Rastreabilidade
 
-A matriz de rastreabilidade é uma ferramenta usada para facilitar a visualização dos relacionamento entre requisitos e outros artefatos ou objetos, permitindo a rastreabilidade entre os requisitos e os objetivos de negócio. 
+Esta matriz apresenta a relação de dependência entre todos os requisitos e artefatos do projeto **MediTime**. A repetição de todos os itens nos eixos vertical e horizontal permite uma análise de impacto completa: se um requisito na linha for alterado, os marcadores "X" nas colunas indicam quais outros requisitos ou artefatos serão afetados.
 
-A matriz deve contemplar todos os elementos relevantes que fazem parte do sistema, conforme a figura meramente ilustrativa apresentada a seguir.
+| | RF01 | RF02 | RF03 | RF04 | RF05 | RF06 | RF07 | RF08 | RF09 | RF10 | RF11 | RF12 | RF13 | RF14 | RF15 | RF16 | RF17 | RNF01 |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **RF-001** (Perfis) | | X | | | X | | | X | | | | | | | | | | | X | X |
+| **RF-002** (Medic.) | X | | X | | | | | | | | | | | X | | | | | X | X |
+| **RF-003** (Alarmes)| | X | | X | X | | | | | | | | | | | | | X | X | X |
+| **RF-004** (Confir.)| | | X | | X | | X | | | | | | | | | | | X | X | X |
+| **RF-005** (Notif.) | X | | X | X | | X | | X | | | | | | | | | | | X | X |
+| **RF-006** (Pânico) | X | | | | X | | | X | | | | | X | | | | | | X | X |
+| **RF-007** (Histór.)| | | | X | | | | | | | X | X | X | | | | | | X | X |
+| **RF-008** (Vinc. Fam)| X | | | | X | | | | | | | | | | | | | | X | X |
+| **RF-009** (Busca Cu.)| | | | | | | | | | X | | | | | | X | X | | X | X |
+| **RF-010** (Perfil Cu)| | | | | | | | | X | | | | | | | | | | X | X |
+| **RF-011** (Relat. PDF)| | | | | | | X | | | | | X | X | | | | | | X | X |
+| **RF-012** (Coment.)| | | | | | | X | | | | X | | X | | | | | | X | X |
+| **RF-013** (Ocorrên.)| | | | | | X | X | | | | X | X | | | | | | | X | X |
+| **RF-014** (Estoque) | | X | | X | | | | | | | | | | | | | | | X | X |
+| **RF-015** (Consult.)| X | | | | | | | | | | | | | | | | | | X | X |
+| **RF-016** (Assinat.)| | | | | | | | | X | | | | | | | | | | X | X |
+| **RF-017** (Mapa) | | | | | | | | | X | | | | | | | | | | X | X |
+| **RNF-001** (Acessib.)| | | X | X | | | | | | | | | | | | | | | X | X |
 
-![Exemplo de matriz de rastreabilidade](img/02-matriz-rastreabilidade.png)
-
-> **Links Úteis**:
-> - [Artigo Engenharia de Software 13 - Rastreabilidade](https://www.devmedia.com.br/artigo-engenharia-de-software-13-rastreabilidade/12822/)
-> - [Verificação da rastreabilidade de requisitos usando a integração do IBM Rational RequisitePro e do IBM ClearQuest Test Manager](https://developer.ibm.com/br/tutorials/requirementstraceabilityverificationusingrrpandcctm/)
-> - [IBM Engineering Lifecycle Optimization – Publishing](https://www.ibm.com/br-pt/products/engineering-lifecycle-optimization/publishing/)
-
+### Legenda:
+* **RF-001 a RF-017:** Requisitos Funcionais conforme especificado no projeto.
+* **RNF-001:** Requisito Não Funcional de Acessibilidade (Alto Contraste/Fontes Grandes).
 
 # Gerenciamento de Projeto
 
