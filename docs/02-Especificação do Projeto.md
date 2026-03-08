@@ -275,13 +275,27 @@ De acordo com o PMBoK v6 as dez áreas que constituem os pilares para gerenciar 
 
 ## Gerenciamento de Tempo
 
-Com diagramas bem organizados que permitem gerenciar o tempo nos projetos, o gerente de projetos agenda e coordena tarefas dentro de um projeto para estimar o tempo necessário de conclusão.
+O gerenciamento de tempo do projeto MediTime foi estruturado para garantir que a solução seja entregue dentro de um ciclo de seis meses (fevereiro a julho de 2026), respeitando a curva de aprendizado necessária para garantir acessibilidade ao público idoso.
 
-![Diagrama de rede simplificado notação francesa (método francês)](img/02-diagrama-rede-simplificado.png)
+- Diagrama de rede:
 
-O gráfico de Gantt ou diagrama de Gantt também é uma ferramenta visual utilizada para controlar e gerenciar o cronograma de atividades de um projeto. Com ele, é possível listar tudo que precisa ser feito para colocar o projeto em prática, dividir em atividades e estimar o tempo necessário para executá-las.
+O diagrama de rede a seguir estabelece a precedência das atividades. A Etapa 1 (Documentação) é o caminho crítico inicial, pois sua conclusão no início de março libera o refinamento da Arquitetura e Interface (Etapa 2). A Programação de Funcionalidades, que se estende pelas etapas 3 e 4, possui dependências diretas dos planos de testes para garantir ciclos de entrega contínuos.
 
-![Gráfico de Gantt](img/02-grafico-gantt.png)
+Diagrama de rede simplificado notação francesa (método francês):
+
+<img width="915" height="648" alt="image" src="https://github.com/user-attachments/assets/fa6b2a34-3ce0-4fef-bedd-2b560a7615fc" />
+
+
+- Gráfico de Gantt:
+
+O gráfico de Gantt detalha a distribuição das cinco etapas do projeto. Note-se que, em relação às entregas da Etapa 2, há uma sobreposição planejada entre o design de interface e o início da programação, otimizando o tempo de desenvolvimento. As etapas 3 e 4 funcionam em ciclos iterativos de desenvolvimento e registros de testes, culminando na Etapa 5 em julho, voltada para a consolidação dos resultados e apresentação final.
+
+Gráfico de Gantt:
+
+<img width="776" height="602" alt="image" src="https://github.com/user-attachments/assets/3c90d462-7f46-4514-a54a-d66b6e23f288" />
+
+<img width="1843" height="515" alt="image" src="https://github.com/user-attachments/assets/cd1ded0e-7e9c-4249-8a25-f1d5aaaf9222" />
+
 
 ## Gerenciamento de Equipe
 
