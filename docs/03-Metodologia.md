@@ -45,18 +45,33 @@ Discuta como a configuração do projeto foi feita na ferramenta de versionament
 
 ### Divisão de Papéis
 
-Apresente a divisão de papéis entre os membros do grupo.
+O projeto **MediTime** é conduzido sob a égide das **Metodologias Ágeis**, utilizando o framework **Scrum** como base para a definição do processo de desenvolvimento. Essa escolha visa garantir entregas incrementais, adaptabilidade a mudanças e uma comunicação fluida entre os membros.
 
-Exemplificação: A equipe utiliza metodologias ágeis, tendo escolhido o Scrum como base para definição do processo de desenvolvimento. A equipe está organizada da seguinte maneira:
-- Scrum Master: Felipe Domingos;
-- Product Owner: Rommel Carneiro;
-- Equipe de Desenvolvimento: Pedro Penna, Pedro Ivo, Rodrigo Richard;
-- Equipe de Design: Simone Nogueira.
+1. Divisão de Papéis (Scrum Roles)
 
-> **Links Úteis**:
-> - [11 Passos Essenciais para Implantar Scrum no seu Projeto](https://mindmaster.com.br/scrum-11-passos/)
-> - [Scrum em 9 minutos](https://www.youtube.com/watch?v=XfvQWnRgxG0)
-> - [Os papéis do Scrum e a verdade sobre cargos nessa técnica](https://www.atlassian.com/br/agile/scrum/roles)
+A equipe está organizada de forma a cobrir as frentes estratégicas e técnicas do projeto, com a seguinte distribuição de responsabilidades:
+
+| Papel | Responsável |
+| :--- | :--- |
+| **Scrum Master** | Pedro Ivo Dias Ferreira da Silva |
+| **Product Owner** | João Pedro Lopes da Silva |
+| **Equipe de Design** | João Pedro Lopes da Silva, Julio de Oliveira Nascimento, Raphael Yankous Machado Clemente |
+
+2. Equipe de Desenvolvimento (Development Team)
+
+A equipe de desenvolvimento é multidisciplinar, atuando na implementação técnica e na construção da solução:
+
+* João Pedro Lopes da Silva
+* Julio de Oliveira Nascimento
+* Kelven Rodrigues da Silva
+* Leticia Beatriz da Silva
+* Pedro Ivo Dias Ferreira da Silva
+* Raphael Yankous Machado Clemente
+* Vinícius Claret Nunes
+
+---
+
+> **Nota de Processo:** Conforme evidenciado no quadro Kanban do projeto, a **"Divisão de Papéis" (#53)** e a definição do **"Processo" (#56)** são atividades monitoradas continuamente para assegurar que a execução técnica esteja alinhada às expectativas do Product Owner e aos prazos estabelecidos pelo Scrum Master.
 
 ### Processo
 
