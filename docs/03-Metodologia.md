@@ -31,15 +31,25 @@ etiquetas:
 - `enhancement`: uma funcionalidade precisa ser melhorada
 - `feature`: uma nova funcionalidade precisa ser introduzida
 
-Discuta como a configuração do projeto foi feita na ferramenta de versionamento escolhida. Exponha como a gerência de tags, merges, commits e branchs é realizada. Discuta como a gerência de issues foi realizada.
+Gestão de Projeto e Configuração
 
-> **Links Úteis**:
-> - [Microfundamento: Gerência de Configuração](https://pucminas.instructure.com/courses/87878/)
-> - [Tutorial GitHub](https://guides.github.com/activities/hello-world/)
-> - [Git e Github](https://www.youtube.com/playlist?list=PLHz_AreHm4dm7ZULPAmadvNhH6vk9oNZA)
->  - [Comparando fluxos de trabalho](https://www.atlassian.com/br/git/tutorials/comparing-workflows)
-> - [Understanding the GitHub flow](https://guides.github.com/introduction/flow/)
-> - [The gitflow workflow - in less than 5 mins](https://www.youtube.com/watch?v=1SXpE08hvGs)
+A organização e o monitoramento das atividades são realizados de forma nativa e integrada através do GitHub Projects. Essa escolha estratégica permite que a gerência de demandas esteja diretamente conectada ao código-fonte e às discussões técnicas dentro do mesmo ecossistema.
+
+1. Fluxo de Trabalho e Versionamento:
+A configuração do projeto foi estabelecida em um repositório centralizado no GitHub, onde a gerência de ramificações (branches) segue um fluxo estruturado para garantir a integridade da branch main. Mudanças são integradas via Pull Requests, permitindo a revisão de código antes do merge final. Para o controle de versões, o grupo utiliza tags baseadas em marcos temporais que coincidem com as entregas das etapas do semestre letivo.
+
+2. Gerência de Issues e Kanban:
+As tarefas são gerenciadas através de issues integradas ao GitHub Projects, permitindo o rastreio desde a identificação da necessidade até sua conclusão. O quadro Kanban do projeto organiza as atividades em quatro colunas principais:
+
+Backlog: Repositório de itens planejados, como a "Programação de Funcionalidades" (#63), "Wireframes" (#47) e o "Diagrama de Classes" (#49).
+
+Sprint: Tarefas selecionadas para execução imediata, incluindo a "Modelagem do processo de negócio" (#9) e "Indicadores de desempenho" (#10).
+
+Em andamento: Itens em fase ativa de desenvolvimento, como "Tecnologias Utilizadas" (#58), "Divisão de Papéis" (#53) e "Processo" (#56).
+
+Concluído: Atividades finalizadas e validadas, como a definição do "Problema" (#2), "Objetivos" (#3) e "Introdução" (#6).
+
+Esta estrutura visual e integrada garante transparência total sobre o progresso do projeto e facilita a colaboração entre os membros da equipe.
 
 ## Gerenciamento de Projeto
 
