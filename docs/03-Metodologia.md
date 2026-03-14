@@ -60,15 +60,31 @@ Exemplificação: A equipe utiliza metodologias ágeis, tendo escolhido o Scrum 
 
 ### Processo
 
-Coloque  informações sobre detalhes da implementação do Scrum seguido pelo grupo. O grupo deverá fazer uso do recurso de gerenciamento de projeto oferecido pelo GitHub, que permite acompanhar o andamento do projeto, a execução das tarefas e o status de desenvolvimento da solução.
- 
-> **Links Úteis**:
-> - [Planejamento e Gestáo Ágil de Projetos](https://pucminas.instructure.com/courses/87878/pages/unidade-2-tema-2-utilizacao-de-ferramentas-para-controle-de-versoes-de-software)
-> - [Sobre quadros de projeto](https://docs.github.com/pt/issues/organizing-your-work-with-project-boards/managing-project-boards/about-project-boards)
-> - [Project management, made simple](https://github.com/features/project-management/)
-> - [Sobre quadros de projeto](https://docs.github.com/pt/github/managing-your-work-on-github/about-project-boards)
-> - [Como criar Backlogs no Github](https://www.youtube.com/watch?v=RXEy6CFu9Hk)
-> - [Tutorial Slack](https://slack.com/intl/en-br/)
+Processo de Trabalho e Gestão de Configuração
+
+A equipe utiliza o ecossistema nativo do **GitHub** para centralizar a gestão do ciclo de vida de desenvolvimento, garantindo rastreabilidade e integração direta entre o planejamento e o código-fonte.
+
+1. Gestão de Projeto (GitHub Projects)
+O monitoramento das atividades é realizado através de um quadro **Kanban** estruturado no **GitHub Projects**. Este fluxo permite uma visão clara do progresso das tarefas, divididas em quatro estágios principais:
+
+* **Backlog:** Lista de todos os artefatos e funcionalidades planejadas que aguardam o início do desenvolvimento, como o *Modelo Físico do Banco de Dados (#60)* e *Wireframes (#47)*.
+* **Sprint:** Tarefas prioritárias selecionadas para o ciclo de trabalho atual, focando no refinamento da metodologia (ex: *Modelagem do processo de negócio #9*).
+* **Em andamento:** Atividades em execução pelos membros da equipe, como a definição de *Tecnologias Utilizadas (#58)*, *Divisão de Papéis (#53)* e o detalhamento do *Processo (#56)*.
+* **Concluído:** Itens finalizados e revisados que atendem aos critérios de pronto, incluindo a *Introdução (#6)*, *Objetivos (#3)* e *Justificativa (#4)*.
+
+2. Gestão de Configuração e Versionamento
+Para garantir a integridade do projeto, seguimos um fluxo de trabalho estruturado:
+
+| Recurso | Descrição |
+| :--- | :--- |
+| **Repositório Central** | Hospedado no GitHub para controle de versão distribuído. |
+| **Branches** | Fluxo de trabalho com ramificações específicas, protegendo a branch `main`. |
+| **Pull Requests** | Todas as mudanças passam por revisão de código antes da integração final. |
+| **Tags / Milestones** | Utilização de marcos temporais vinculados às entregas das etapas do semestre letivo. |
+| **Issues** | Cada tarefa do Kanban está vinculada a uma *Issue* específica, com responsáveis e prazos definidos. |
+
+3. Ferramentas de Comunicação e Colaboração
+As decisões técnicas e discussões de requisitos ocorrem de forma integrada às *Issues* e *Pull Requests*, assegurando que todo o histórico de decisões do grupo esteja documentado no próprio repositório.
 
 ### Ferramentas
 
