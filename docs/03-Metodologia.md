@@ -83,6 +83,6 @@ As ferramentas que iremos utilizar no desenvolvimento do projeto MediTime foram 
 * **Microsoft Teams**  
   Destinado às reuniões formais e alinhamentos mais estruturados, garantindo registro e organização das discussões técnicas.  
 * **Expo Go:** Ferramenta fundamental para o teste da solução em tempo real. Foi selecionada por permitir que todos os membros da equipe visualizem as telas diretamente em dispositivos físicos Android e iOS sem a necessidade de emuladores pesados.
-* **Draw.io (diagrams.net)**  
-  Ferramenta gratuita e versátil para criação de fluxogramas, UML, ERD e outros diagramas técnicos.  
-  Destaca-se pela simplicidade de uso e integração com Google Drive, OneDrive e GitHub.  
+* **Excalidraw**  
+  Ferramenta online de desenho colaborativo, simples e intuitiva, que permite criar diagramas e esboços técnicos de forma visual.  
+  Destaca-se pela praticidade e pelo estilo de diagramas mais livres e criativos.  
