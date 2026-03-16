@@ -71,7 +71,7 @@ graph TD
     E -->|Dispara Alarme Sonoro| A
     C -->|Em caso de omissão| F[Serviço de Nuvem/Push]
     F -->|Notifica| G[Celular do Cuidador]
-
+```
 ## Hospedagem
 
 Explique como a hospedagem e o lançamento da plataforma foi feita.
