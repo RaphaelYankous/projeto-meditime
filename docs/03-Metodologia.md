@@ -78,7 +78,7 @@ As ferramentas que iremos utilizar no desenvolvimento do projeto MediTime foram 
 * **GitHub:** Utilizado como plataforma de hospedagem de código, organização kanbam e controle de versão. Sua escolha justifica-se pela facilidade de trabalho colaborativo em equipe e pela integração com ferramentas de automação e gerenciamento de tarefas (GitHub Projects).
 * **Figma:** Ferramenta de desenho de tela e prototipagem de alta fidelidade. Foi selecionada por captar com precisão as necessidades de acessibilidade da nossa solução, permitindo testes visuais de contraste e escala antes da codificação.
 - **WhatsApp**  
-  Utilizado para conversas rápidas e organização de tópicos relacionados ao projeto (Frontend, Backend, Documentação).  
+  Utilizado para conversas rápidas e organização de tópicos relacionados ao projeto (Frontend, Backend, Documentação e reuniões).  
   Também é o canal escolhido para chamadas de voz em atividades de pareamento de código.  
 * **Microsoft Teams**  
   Destinado às reuniões formais e alinhamentos mais estruturados, garantindo registro e organização das discussões técnicas.  
