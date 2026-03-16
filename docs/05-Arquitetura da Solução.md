@@ -59,7 +59,7 @@ Para a implementação da solução **MediTime**, foi selecionado um conjunto de
 
 ### Relação entre as Tecnologias e Fluxo de Interação
 
-O diagrama abaixo ilustra como as tecnologias se relacionam e o caminho que a interação do usuário percorre no sistema até que uma resposta seja retornada:
+O diagrama abaixo ilustra como as tecnologias se relacionam e qual o caminho que a interação do usuário percorre no sistema até que uma resposta seja retornada:
 
 ```mermaid
 graph TD
