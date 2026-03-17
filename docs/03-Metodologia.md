@@ -72,16 +72,17 @@ Coloque  informações sobre detalhes da implementação do Scrum seguido pelo g
 
 ### Ferramentas
 
-As ferramentas empregadas no projeto são:
+As ferramentas que iremos utilizar no desenvolvimento do projeto MediTime foram selecionadas para garantir a máxima integração entre o código, o design e a comunicação da equipe:
 
-- Editor de código.
-- Ferramentas de comunicação
-- Ferramentas de desenho de tela (_wireframing_)
-
-O editor de código foi escolhido porque ele possui uma integração com o sistema de versão. As ferramentas de comunicação utilizadas possuem integração semelhante e por isso foram selecionadas. Por fim, para criar diagramas utilizamos essa ferramenta por melhor captar as necessidades da nossa solução.
-
-Liste quais ferramentas foram empregadas no desenvolvimento do projeto, justificando a escolha delas, sempre que possível.
- 
-> **Possíveis Ferramentas que auxiliarão no gerenciamento**: 
-> - [Slack](https://slack.com/)
-> - [Github](https://github.com/)
+* **Visual Studio Code:** Escolhido como editor de código principal por possuir integração nativa com o sistema de versionamento Git e oferecer extensões indispensáveis para o desenvolvimento com React Native e Expo.
+* **GitHub:** Utilizado como plataforma de hospedagem de código, organização kanbam e controle de versão. Sua escolha justifica-se pela facilidade de trabalho colaborativo em equipe e pela integração com ferramentas de automação e gerenciamento de tarefas (GitHub Projects).
+* **Figma:** Ferramenta de desenho de tela e prototipagem de alta fidelidade. Foi selecionada por captar com precisão as necessidades de acessibilidade da nossa solução, permitindo testes visuais de contraste e escala antes da codificação.
+- **WhatsApp**  
+  Utilizado para conversas rápidas e organização de tópicos relacionados ao projeto (Frontend, Backend, Documentação e reuniões).  
+  Também é o canal escolhido para chamadas de voz em atividades de pareamento de código.  
+* **Microsoft Teams**  
+  Destinado às reuniões formais e alinhamentos mais estruturados, garantindo registro e organização das discussões técnicas.  
+* **Expo Go:** Ferramenta fundamental para o teste da solução em tempo real. Foi selecionada por permitir que todos os membros da equipe visualizem as telas diretamente em dispositivos físicos Android e iOS sem a necessidade de emuladores pesados.
+* **Excalidraw**  
+  Ferramenta online de desenho colaborativo, simples e intuitiva, que permite criar diagramas e esboços técnicos de forma visual.  
+  Destaca-se pela praticidade e pelo estilo de diagramas mais livres e criativos.  
