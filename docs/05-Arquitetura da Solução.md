@@ -37,10 +37,41 @@ Entregar um arquivo banco.sql contendo os scripts de criação das tabelas do ba
 
 ## Tecnologias Utilizadas
 
-Descreva aqui qual(is) tecnologias você vai usar para resolver o seu problema, ou seja, implementar a sua solução. Liste todas as tecnologias envolvidas, linguagens a serem utilizadas, serviços web, frameworks, bibliotecas, IDEs de desenvolvimento, e ferramentas.
+Para a implementação da solução **MediTime**, foi selecionado um conjunto de tecnologias modernas que permitem o desenvolvimento multiplataforma (iOS e Android) com foco em alta performance e uma experiência de usuário (UX) simplificada para o público idoso.
 
-Apresente também uma figura explicando como as tecnologias estão relacionadas ou como uma interação do usuário com o sistema vai ser conduzida, por onde ela passa até retornar uma resposta ao usuário.
+### 1. Linguagens, Frameworks e Bibliotecas
+* **React Native:** Framework principal para o desenvolvimento da aplicação, permitindo a criação de componentes nativos utilizando uma base de código única em JavaScript.
+* **Expo:** Frameworks para acelera o ciclo de desenvolvimento, facilitando o acesso a APIs nativas (como notificações em segundo plano) e simplificando o processo de compilação.
+* **JavaScript:** Linguagem de programação base utilizada para toda a lógica de negócio e interações do aplicativo.
+* **React Navigation:** Biblioteca para o gerenciamento de rotas e navegação fluida entre as diferentes telas da aplicação.
+* **Expo Notifications:** Biblioteca fundamental para a implementação dos alarmes persistentes e das notificações automáticas enviadas aos familiares.
 
+### 2. Persistência de Dados (Banco de Dados Local)
+* **SQLite (Expo SQLite):** Banco de dados relacional leve utilizado para armazenar os dados diretamente no dispositivo. Essa escolha garante que o sistema de alarmes e o histórico de medicação funcionem de forma autônoma, sem depender de conexão com a internet (RNF-003).
+* **AsyncStorage:** Utilizado para o armazenamento de dados simples, como preferências de interface (alto contraste e tamanho de fonte).
+
+### 3. Ferramentas de Desenvolvimento e Design
+* **Visual Studio Code:** Ambiente de desenvolvimento principal (IDE).
+* **Figma:** Ferramenta utilizada para a criação do protótipo de alta fidelidade e design de interface focada em acessibilidade.
+* **Expo Go:** Aplicativo utilizado para testes em tempo real em dispositivos físicos durante o desenvolvimento.
+
+---
+
+### Relação entre as Tecnologias e Fluxo de Interação
+
+O diagrama abaixo ilustra como as tecnologias se relacionam e qual o caminho que a interação do usuário percorre no sistema até que uma resposta seja retornada:
+
+```mermaid
+graph TD
+    A[Usuário/Idoso] -->|Confirma dose ou pede ajuda| B[Interface - React Native]
+    B -->|Processa comando| C[Lógica de Negócio - Expo]
+    C -->|Persiste dados| D[(Banco Local - SQLite)]
+    D -->|Retorna confirmação| C
+    C -->|Agenda alertas| E[Expo Notifications API]
+    E -->|Dispara Alarme Sonoro| A
+    C -->|Em caso de omissão| F[Serviço de Nuvem/Push]
+    F -->|Notifica| G[Celular do Cuidador]
+```
 ## Hospedagem
 
 Explique como a hospedagem e o lançamento da plataforma foi feita.
