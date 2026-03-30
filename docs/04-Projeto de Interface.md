@@ -10,7 +10,7 @@ Visão geral da interação do usuário pelas telas do sistema e protótipo inte
 ## Diagrama de Fluxo
 [Clique aqui](https://app.diagrams.net/#G1Mqj8nGATYJVSz0XWpIm-o3nMGwWTVMge#%7B%22pageId%22%3A%22RVxhUqNTUKEg55Vz67Zu%22%7D) para acessar o arquivo.
 
-<img width="2971" height="1608" alt="FluxogramaMediTime drawio" src="https://github.com/user-attachments/assets/26501400-c220-4254-a515-fad4fd9f74d9" />
+<img width="2971" height="1608" alt="FluxogramaMediTime" src="https://github.com/user-attachments/assets/61f6c7f8-1285-41d6-9e93-9a43e2cd8a5e" />
 
 
 ## Wireframes
