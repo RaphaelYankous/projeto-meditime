@@ -70,8 +70,6 @@ Visão analítica de adesão ao tratamento com funcionalidade de exportação pa
   <img width="330" height="673" alt="Relatório Mensal" src="https://github.com/user-attachments/assets/9c506a17-5903-42e2-8644-7fc44cfd44ce" />
 </p>
 
-* **Artefatos:** `src/screens/Reports/MonthlyReport.js`, `src/services/pdfGenerator.js`.
-
 ### 1.11 Agenda Médica e Assinaturas (RF-015, RF-016)
 Registro de consultas médicas e sistema de assinatura mensal para prestadores de serviço.
 <p align="center">
