@@ -49,7 +49,7 @@ Centraliza os indicadores de saúde e a timeline do dia, permitindo a confirmaç
 Tela de gestão de familiares vinculados e interface de alertas automáticos para omissão de doses.
 
 <p align="center">
-  <img width="406" height="677" alt="image" src="https://github.com/user-attachments/assets/c2f02abe-40a9-4e57-b11f-b13b414a1427" />
+  <img width="324" height="672" alt="image" src="https://github.com/user-attachments/assets/60c8b235-bc3e-4bf7-b8b9-0a0b5bbfe7bf" />
 </p>
 
 ### 5. Botão de Pânico e Emergências (RF-006, RF-013)
