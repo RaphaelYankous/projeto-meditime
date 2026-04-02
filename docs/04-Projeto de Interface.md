@@ -1,4 +1,3 @@
-
 # Projeto de Interface
 
 <span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Documentação de Especificação</a></span>
@@ -20,55 +19,79 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Diagramas d
 > **Links Úteis**:
 > - [Fluxograma online: seis sites para fazer gráfico sem instalar nada | Produtividade | TechTudo](https://www.techtudo.com.br/listas/2019/03/fluxograma-online-seis-sites-para-fazer-grafico-sem-instalar-nada.ghtml)
 
-## Wireframes
-
-# Projeto de Interface
-
-<span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Documentação de Especificação</a></span>
-
-O projeto de interface do **MediTime** foi elaborado com foco na simplicidade e acessibilidade, considerando o público-alvo de idosos e seus cuidadores. A interface busca transmitir tranquilidade e clareza, utilizando uma paleta de cores sóbria e elementos visuais intuitivos.
-
-## Diagrama de Fluxo
-
-O diagrama abaixo descreve o fluxo de interação do usuário, desde o acesso inicial até a gestão de saúde. O fluxo foi planejado para reduzir a carga cognitiva, permitindo que tarefas críticas (como confirmar medicação) sejam feitas com poucos cliques.
-
-<p align="center">
-  <img src="https://via.placeholder.com/700x400?text=CLIQUE+AQUI+PARA+SUBIR+O+DIAGRAMA+DE+FLUXO" width="700" alt="Diagrama de Fluxo MediTime" />
-  <br><em>Figura 1: Fluxo de navegação do usuário no aplicativo.</em>
-</p>
-
----
-
 ## Wireframes (Protótipo de Alta Fidelidade)
 
 Diferente de esboços de baixa fidelidade, optamos por apresentar os protótipos de alta fidelidade que guiaram a programação em React Native. Cada tela foi desenhada para atender aos requisitos funcionais (RF) de gestão de medicação e monitoramento.
 
-### 1. Tela de Cadastro e Login (RF-001 e RF-002)
-Responsáveis pelo primeiro contato do usuário. O design utiliza campos amplos e feedback visual claro para evitar erros de digitação.
+### 1. Cadastro de Perfis e Login (RF-001, RF-002)
+Responsáveis pelo primeiro contato. Permite a distinção entre Idoso, Familiar e Cuidador, com campos amplos para facilitar a digitação.
 
 <p align="center">
-  <img width="319" alt="Tela de Login" src="https://github.com/user-attachments/assets/39f878e1-5b16-4266-928d-157322d0882e" />
+  <img width="319" alt="Tela de Cadastro e Login" src="https://github.com/user-attachments/assets/39f878e1-5b16-4266-928d-157322d0882e" />
 </p>
 
-### 2. Dashboard Principal (RF-003)
-O "Santuário Digital" que centraliza os indicadores de Equilíbrio, Foco e Repouso, além da timeline de atividades do dia.
+### 2. Cadastro de Medicamentos e Alarmes (RF-002, RF-003)
+Interface para inserção de remédios com foto, dosagem e configuração de alarmes persistentes com função soneca.
+
+<p align="center">
+  <img width="406" height="709" alt="image" src="https://github.com/user-attachments/assets/6489b2bf-2de7-40fb-91d1-ce869daff430" />
+
+</p>
+
+### 3. Dashboard Principal e Confirmação (RF-003, RF-004)
+Centraliza os indicadores de saúde e a timeline do dia, permitindo a confirmação rápida da ingestão da dose.
 
 <p align="center">
   <img width="333" alt="Dashboard Principal" src="https://github.com/user-attachments/assets/558d920c-df74-4963-93fb-9dbfccfed44f" />
 </p>
 
-### 3. Controle de Estoque de Medicamentos (RF-004)
-Interface dedicada à gestão quantitativa. Permite visualizar rapidamente quais medicamentos precisam de reposição imediata.
+### 4. Rede de Apoio e Notificações (RF-005, RF-008)
+Tela de gestão de familiares vinculados e interface de alertas automáticos para omissão de doses.
+
+<p align="center">
+  <img width="406" height="677" alt="image" src="https://github.com/user-attachments/assets/c2f02abe-40a9-4e57-b11f-b13b414a1427" />
+</p>
+
+### 5. Botão de Pânico e Emergências (RF-006, RF-013)
+Recurso visual de alto contraste para chamadas de emergência e registro de ocorrências críticas (quedas/mal-estar).
+
+<p align="center">
+  <img width="406" height="677" alt="image" src="https://github.com/user-attachments/assets/27dd40ed-416d-4050-bf5b-54e563ae0db1" />
+</p>
+
+### 6. Histórico de Sinais Vitais e Diário (RF-007, RF-012)
+Monitoramento de pressão arterial, glicemia e espaço para comentários diários sobre o status do idoso.
+
+<p align="center">
+  <img width="437" height="676" alt="image" src="https://github.com/user-attachments/assets/3c0f31d4-c4ff-4157-be31-2903319fa59a" />
+</p>
+
+### 7. Marketplace de Cuidadores e Mapa (RF-009, RF-010, RF-017)
+Busca interativa de profissionais com filtros de especialidade, localização em mapa e visualização de avaliações.
+
+<p align="center">
+  <img width="436" height="688" alt="image" src="https://github.com/user-attachments/assets/1b0d778e-ea33-49d1-a6de-da8004ba2dce" />
+</p>
+
+### 8. Controle de Estoque e Insumos (RF-004, RF-014)
+Interface dedicada à gestão quantitativa com avisos automáticos de baixo estoque.
 
 <p align="center">
   <img width="350" alt="Estoque de Medicamentos" src="https://github.com/user-attachments/assets/cc531a31-d997-4570-885b-ec0d825db157" />
 </p>
 
-### 4. Relatório Mensal de Consumo (RF-005)
-Apresenta dados analíticos através de gráficos, facilitando o compartilhamento de informações com profissionais de saúde.
+### 9. Relatórios e Agenda Médica (RF-011, RF-015)
+Apresentação de dados analíticos para exportação em PDF e calendário de consultas agendadas.
 
 <p align="center">
-  <img width="330" alt="Relatório Mensal" src="https://github.com/user-attachments/assets/9c506a17-5903-42e2-8644-7fc44cfd44ce" />
+  <img width="330" alt="Relatórios e Agenda" src="https://github.com/user-attachments/assets/9c506a17-5903-42e2-8644-7fc44cfd44ce" />
+</p>
+
+### 10. Assinaturas e Modelo de Negócio (RF-016)
+Tela de planos mensais para cuidadores e prestadores de serviço dentro da plataforma.
+
+<p align="center">
+  <img width="433" height="684" alt="image" src="https://github.com/user-attachments/assets/3a911a0f-361a-43d9-b7ed-1a9c9a6d8a0c" />
 </p>
 
 ---
@@ -76,15 +99,11 @@ Apresenta dados analíticos através de gráficos, facilitando o compartilhament
 ## Ferramentas Utilizadas
 
 Para a elaboração desta interface, foram utilizadas as seguintes ferramentas:
-* **Visual Studio Code:** Escolhido como editor de código principal por possuir integração nativa com o sistema de versionamento Git e oferecer extensões indispensáveis para o desenvolvimento com React Native e Expo.
-* **GitHub:** Utilizado como plataforma de hospedagem de código, organização kanbam e controle de versão. Sua escolha justifica-se pela facilidade de trabalho colaborativo em equipe e pela integração com ferramentas de automação e gerenciamento de tarefas (GitHub Projects).
-* **Figma:** Ferramenta de desenho de tela e prototipagem de alta fidelidade. Foi selecionada por captar com precisão as necessidades de acessibilidade da nossa solução, permitindo testes visuais de contraste e escala antes da codificação.
-- **WhatsApp**  
-  Utilizado para conversas rápidas e organização de tópicos relacionados ao projeto (Frontend, Backend, Documentação e reuniões).  
-  Também é o canal escolhido para chamadas de voz em atividades de pareamento de código.  
-* **Microsoft Teams**  
-  Destinado às reuniões formais e alinhamentos mais estruturados, garantindo registro e organização das discussões técnicas.  
-* **Expo Go:** Ferramenta fundamental para o teste da solução em tempo real. Foi selecionada por permitir que todos os membros da equipe visualizem as telas diretamente em dispositivos físicos Android e iOS sem a necessidade de emuladores pesados.
-* **Excalidraw**  
-  Ferramenta online de desenho colaborativo, simples e intuitiva, que permite criar diagramas e esboços técnicos de forma visual.  
-  Destaca-se pela praticidade e pelo estilo de diagramas mais livres e criativos.  
+
+* **Visual Studio Code:** Editor principal com extensões para React Native e Expo.
+* **GitHub:** Hospedagem de código, controle de versão e gestão via Kanban (GitHub Projects).
+* **Figma:** Ferramenta de prototipagem de alta fidelidade para testes de acessibilidade e cores.
+* **WhatsApp:** Comunicação rápida e organização de tópicos entre a equipe.
+* **Microsoft Teams:** Reuniões formais, alinhamentos técnicos e pareamento de código.
+* **Expo Go:** Visualização e teste das interfaces em tempo real em dispositivos físicos (Android/iOS).
+* **Excalidraw:** Desenho colaborativo de diagramas, fluxogramas e esboços técnicos.
