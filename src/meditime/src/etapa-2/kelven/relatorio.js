@@ -13,7 +13,7 @@ export default function Relatorio() {
     <SafeAreaView style={style.container}>
       <StatusBar barStyle="dark-content" />
       
-      <Text style={style.titulo}>Relatório de Medicamentos</Text>
+      <Text style={style.titulo}>Relatório de Medicamentos Cadastrados</Text>
       
       <FlatList
         data={medicamentos}
