@@ -1,7 +1,7 @@
 ---
-name: Issue Padrão
+name: Padrão
 about: Template padrão.
-title: Título do card
+title: "[Label] Título"
 labels: ''
 assignees: ''
 
