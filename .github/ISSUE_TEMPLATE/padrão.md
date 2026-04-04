@@ -7,8 +7,5 @@ assignees: ''
 
 ---
 
-### Contexto:
-
-
 ### Termos de aceite:
 - [ ];
