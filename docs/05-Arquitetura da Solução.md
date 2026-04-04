@@ -21,6 +21,7 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Modelo ER�
 
 ## Esquema Relacional
 
+![Esquema](img/Esquema.svg)
 O Esquema Relacional corresponde à representação dos dados em tabelas juntamente com as restrições de integridade e chave primária.
  
 As referências abaixo irão auxiliá-lo na geração do artefato “Esquema Relacional”.
