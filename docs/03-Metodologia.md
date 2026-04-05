@@ -91,10 +91,12 @@ A equipe utiliza o ecossistema nativo do **GitHub** para centralizar a gestão d
 1. Gestão de Projeto (GitHub Projects)
 O monitoramento das atividades é realizado através de um quadro **Kanban** estruturado no **GitHub Projects**. Este fluxo permite uma visão clara do progresso das tarefas, divididas em quatro estágios principais:
 
-* **Backlog:** Lista de todos os artefatos e funcionalidades planejadas que aguardam o início do desenvolvimento, como o *Modelo Físico do Banco de Dados (#60)* e *Wireframes (#47)*.
-* **Sprint:** Tarefas prioritárias selecionadas para o ciclo de trabalho atual, focando no refinamento da metodologia (ex: *Modelagem do processo de negócio #9*).
-* **Em andamento:** Atividades em execução pelos membros da equipe, como a definição de *Tecnologias Utilizadas (#58)*, *Divisão de Papéis (#53)* e o detalhamento do *Processo (#56)*.
-* **Concluído:** Itens finalizados e revisados que atendem aos critérios de pronto, incluindo a *Introdução (#6)*, *Objetivos (#3)* e *Justificativa (#4)*.
+* **Product Backlog:** Lista de todos os artefatos e funcionalidades planejadas para os ciclos de trabalho futuros.
+* **Sprint Backlog:** Épicos ou histórias prioritárias selecionadas para o ciclo de trabalho atual.
+* **To Do:** Tarefas refinadas e com critérios de aceite claros, prontas para serem desenvolvidas.
+* **Em andamento:** Tarefas em execução pelos membros da equipe.
+* **Em revisão:** Tarefas que estão sendo revisadas pela equipe, por meio de pull requests e testes.
+* **Concluído:** Itens finalizados e revisados que atendem aos critérios de pronto.
 
 2. Gestão de Configuração e Versionamento
 Para garantir a integridade do projeto, seguimos um fluxo de trabalho estruturado:
