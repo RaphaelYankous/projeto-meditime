@@ -119,12 +119,20 @@ Apresente aqui o nome e as oportunidades de melhorias para o processo 2. Em segu
 
 ## Indicadores de Desempenho
 
-Apresente aqui os principais indicadores de desempenho e algumas metas para o processo. Atenção: as informações necessárias para gerar os indicadores devem estar contempladas no diagrama de classe. Colocar no mínimo 5 indicadores. 
+Para garantir o acompanhamento estratégico e a evolução contínua do projeto MediTime, foram definidos indicadores de desempenho estruturados com base nas perspectivas do Balanced Scorecard (BSC): Financeira, Clientes, Processos Internos e Aprendizado e Crescimento.
 
-Usar o seguinte modelo: 
+O objetivo principal destas métricas é mensurar não apenas a viabilidade técnica e comercial da plataforma, mas, sobretudo, o seu impacto real na qualidade de vida dos usuários. Isso inclui avaliar a eficácia do sistema na promoção da adesão aos tratamentos médicos e a agilidade da rede de apoio em situações de emergência ou omissão de doses.
 
-![Indicadores de Desempenho](img/02-indic-desemp.png)
-Obs.: todas as informações para gerar os indicadores devem estar no diagrama de classe a ser apresentado a posteriori. 
+A tabela a seguir apresenta detalhadamente os cinco indicadores estabelecidos:
+
+| Indicador                               | Objetivos                                                                     | Descrição                                                                                           | Cálculo                                                       | Fonte dados                                | Perspectiva               |
+| :-------------------------------------- | :---------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------- | :------------------------------------------------------------ | :----------------------------------------- | :------------------------ |
+| Taxa de Adesão à Medicação              | Aumentar a adesão aos tratamentos médicos.                                    | Percentual de doses confirmadas pelo idoso em relação às agendadas.                                 | (Doses Confirmadas / Total de Doses Agendadas) \* 100         | Tabela de Histórico/Sinais Vitais (RF-007) | Clientes                  |
+| Índice de Omissão e Notificação         | Mitigar riscos alertando a rede de apoio em caso de esquecimento.             | Mede a porcentagem de doses omitidas que geraram notificações automáticas ao familiar.              | (Alertas Enviados / Doses Omitidas) \* 100                    | Tabela de Notificações (RF-005)            | Processos Internos        |
+| Conversão de Assinaturas Mensais        | Avaliar a viabilidade e aderência do modelo de negócio.                       | Percentual de cuidadores profissionais na plataforma que possuem assinatura mensal ativa.           | (Cuidadores com Assinatura / Total de Cuidadores) \* 100      | Tabela de Usuários/Assinaturas (RF-016)    | Financeira                |
+| Eficiência de Notificações Críticas     | Garantir a segurança entregando alertas de pânico ou omissão de forma rápida. | Percentual de notificações de emergência e omissão entregues dentro da latência máxima de 1 minuto. | (Notificações \< 1min / Total de Notificações) \* 100         | Tabela de Notificações (RNF-005 e RF-006)  | Processos Internos        |
+| Utilização do Marketplace de Cuidadores | Compreender a demanda das famílias para encontrar profissionais qualificados. | Proporção de familiares que utilizam a ferramenta de busca de cuidadores na plataforma.             | (Familiares que realizam buscas / Total de Familiares) \* 100 | Tabela de Logs/Buscas (RF-009)             | Aprendizado e Crescimento |
+
 
 ## Requisitos
 
