@@ -99,26 +99,26 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 
 ### Análise da Situação Atual
 
-Problemas existentes:
+- Problemas existentes:
       
-      -Atualmente, muitos idosos enfrentam dificuldades para gerenciar suas rotinas de saúde e contatar familiares em situações de urgência. O controle de horários (como consultas e medicamentos) geralmente é feito de forma manual (anotações em papel) ou depende da memória, o que gera falhas graves.
-Como funciona hoje (sem o sistema): 
+Atualmente, muitos idosos enfrentam dificuldades para gerenciar suas rotinas de saúde e contatar familiares em situações de urgência. O controle de horários (como consultas e medicamentos) geralmente é feito de forma manual (anotações em papel) ou depende da memória, o que gera falhas graves.
+- Como funciona hoje (sem o sistema): 
 
-    -Em uma emergência, o idoso precisa destravar o celular, procurar o aplicativo de telefone, buscar o nome do cuidador ou familiar na agenda (que muitas vezes tem letras pequenas e interface complexa) para então realizar a chamada. Esse processo é lento, propício a erros e inadequado para pessoas com limitações visuais ou motoras temporárias.
+Em uma emergência, o idoso precisa destravar o celular, procurar o aplicativo de telefone, buscar o nome do cuidador ou familiar na agenda (que muitas vezes tem letras pequenas e interface complexa) para então realizar a chamada. Esse processo é lento, propício a erros e inadequado para pessoas com limitações visuais ou motoras temporárias.
 
 ### Descrição Geral da Proposta
 
-   -O que é:
+- O que é:
    
-    -A proposta do MediTime é atuar como um aplicativo centralizador e acessível para o gerenciamento de saúde e segurança do idoso.
+A proposta do MediTime é atuar como um aplicativo centralizador e acessível para o gerenciamento de saúde e segurança do idoso.
    
-   -Limites: 
+- Limites: 
    
-    -O sistema atua como um facilitador de comunicação (via rede de apoio) e organização, mas tem o limite claro de não realizar diagnósticos ou substituir atendimento médico profissional.
+O sistema atua como um facilitador de comunicação (via rede de apoio) e organização, mas tem o limite claro de não realizar diagnósticos ou substituir atendimento médico profissional.
 
-   -Estratégias e Melhorias: 
+- Estratégias e Melhorias: 
    
-    -A principal oportunidade de melhoria é a adaptação da interface para o público da terceira idade (botões grandes, alto contraste, ações diretas em um clique). O sistema otimiza o tempo de resposta em emergências e reduz a carga de preocupação dos familiares e cuidadores (como os contatos cadastrados na Rede de Apoio).
+A principal oportunidade de melhoria é a adaptação da interface para o público da terceira idade (botões grandes, alto contraste, ações diretas em um clique). O sistema otimiza o tempo de resposta em emergências e reduz a carga de preocupação dos familiares e cuidadores (como os contatos cadastrados na Rede de Apoio).
 
 ### Processo 1 – Ciclo de Administração e Confirmação de Medicamento
 
