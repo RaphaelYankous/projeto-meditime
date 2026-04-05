@@ -44,7 +44,7 @@ etiquetas:
 - `design`: criação de wireframes, protótipos e fluxo de navegação
 
 
-Gestão de Projeto e Configuração
+### Gestão de Projeto e Configuração
 
 A organização e o monitoramento das atividades são realizados de forma nativa e integrada através do GitHub Projects. Essa escolha estratégica permite que a gerência de demandas esteja diretamente conectada ao código-fonte e às discussões técnicas dentro do mesmo ecossistema.
 
@@ -83,8 +83,6 @@ A equipe de desenvolvimento é multidisciplinar, atuando na implementação téc
 * Vinícius Claret Nunes
 
 ---
-
-> **Nota de Processo:** Conforme evidenciado no quadro Kanban do projeto, a **"Divisão de Papéis" (#53)** e a definição do **"Processo" (#56)** são atividades monitoradas continuamente para assegurar que a execução técnica esteja alinhada às expectativas do Product Owner e aos prazos estabelecidos pelo Scrum Master.
 
 ### Processo
 
