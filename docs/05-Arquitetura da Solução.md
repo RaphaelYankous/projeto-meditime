@@ -14,10 +14,8 @@ Definição de como o software é estruturado em termos dos componentes que faze
 ## Modelo ER
 
 O Modelo ER representa através de um diagrama como as entidades (coisas, objetos) se relacionam entre si na aplicação interativa.]
+<img width="1922" height="1069" alt="ModeloErMeditime drawio" src="https://github.com/user-attachments/assets/416026b6-c781-472f-a0ba-21261e759285" />
 
-As referências abaixo irão auxiliá-lo na geração do artefato “Modelo ER”.
-
-> - [Como fazer um diagrama entidade relacionamento | Lucidchart](https://www.lucidchart.com/pages/pt/como-fazer-um-diagrama-entidade-relacionamento)
 
 ## Esquema Relacional
 
