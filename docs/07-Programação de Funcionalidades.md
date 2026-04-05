@@ -82,10 +82,10 @@ Registro de consultas médicas e sistema de assinatura mensal para prestadores d
 ## 2. Gestão do Trabalho (GitHub)
 
 ### 2.1 Quadro Visual Atual de Gestão (Kanban)
-Utilização do **GitHub Projects** para organização das tarefas em colunas ("Backlog", "Em andamento" e "Concluído").
+Utilização do **GitHub Projects** para organização de tarefas em colunas (Product Backlog, Sprint Backlog, To Do, Em Andamento, Em Revisão, Concluído).
 
 <p align="center">
-  <img width="1200" height="680" alt="image" src="https://github.com/user-attachments/assets/42b73cd0-088b-4c51-bf5a-a6fb07f9ea7f" />
+  <img width="1787" height="373" alt="image" src="https://github.com/user-attachments/assets/d9f2307e-50a3-44c4-b823-6b3143c9e2ab" />
 </p>
 
 ### 2.2 Status Atual das Contribuições (GitHub Insights)
@@ -101,7 +101,7 @@ Monitoramento de commits e contribuições individuais para garantir o equilíbr
 
 | Membro | Principal Área de Atuação | Observações |
 | :--- | :--- | :--- |
-| **Leticoa** | UI/UX e Front-end | Responsável pelo design visual e implementação inicial dos layouts. |
+| **Leticia** | UI/UX e Front-end | Responsável pelo design visual e implementação inicial dos layouts. |
 | **Kelven** | Desenvolvimento Core | Alta densidade de commits focados em lógica e estrutura de dados. |
 | **João** | Funcionalidades | Atuação no desenvolvimento de módulos e histórias de usuário. |
 | **Julio** | Documentação Técnica | Foco na escrita de requisitos, matriz de rastreabilidade e processos. |
