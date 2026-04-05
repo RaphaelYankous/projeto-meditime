@@ -80,15 +80,72 @@ Explique como a hospedagem e o lançamento da plataforma foi feita.
 
 ## Qualidade de Software
 
-Conceituar qualidade de fato é uma tarefa complexa, mas ela pode ser vista como um método gerencial que através de procedimentos disseminados por toda a organização, busca garantir um produto final que satisfaça às expectativas dos stakeholders.
+Dado o escopo crítico do MediTime, que envolve a gestão de medicamentos e atende majoritariamente a um público idoso e pessoas com necessidades especiais, a equipe priorizou as seguintes características e subcaracterísticas para nortear o desenvolvimento e os testes da aplicação:
 
-No contexto de desenvolvimento de software, qualidade pode ser entendida como um conjunto de características a serem satisfeitas, de modo que o produto de software atenda às necessidades de seus usuários. Entretanto, tal nível de satisfação nem sempre é alcançado de forma espontânea, devendo ser continuamente construído. Assim, a qualidade do produto depende fortemente do seu respectivo processo de desenvolvimento.
 
-A norma internacional ISO/IEC 25010, que é uma atualização da ISO/IEC 9126, define oito características e 30 subcaracterísticas de qualidade para produtos de software.
-Com base nessas características e nas respectivas sub-características, identifique as sub-características que sua equipe utilizará como base para nortear o desenvolvimento do projeto de software considerando-se alguns aspectos simples de qualidade. Justifique as subcaracterísticas escolhidas pelo time e elenque as métricas que permitirão a equipe avaliar os objetos de interesse.
+1. Usabilidade:
+   
+A capacidade do software de ser compreendido, aprendido, operado e atraente ao usuário. É a característica principal do projeto devido ao público-alvo.
 
-> **Links Úteis**:
->
-> - [ISO/IEC 25010:2011 - Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — System and software quality models](https://www.iso.org/standard/35733.html/)
-> - [Análise sobre a ISO 9126 – NBR 13596](https://www.tiespecialistas.com.br/analise-sobre-iso-9126-nbr-13596/)
-> - [Qualidade de Software - Engenharia de Software 29](https://www.devmedia.com.br/qualidade-de-software-engenharia-de-software-29/18209/)
+ -Subcaracterísticas Priorizadas: * Acessibilidade: Garantir que o aplicativo possa ser utilizado por pessoas com limitações visuais ou motoras (ex: tremores ou visão cansada).
+
+    .Operabilidade e Proteção contra erros do usuário: Garantir que ações críticas, como confirmar uma medicação, sejam simples e à prova de cliques acidentais.
+
+ -Justificativa: Idosos frequentemente possuem baixa familiaridade tecnológica e possíveis limitações físicas. Uma interface complexa resultaria no abandono do aplicativo, invalidando a proposta de valor.
+
+ -Métricas de Avaliação:
+
+    .Índice de Contraste: O contraste visual das telas deve atingir, no mínimo, o nível AA das diretrizes WCAG (RNF-001).
+
+    .Taxa de Erro na Tarefa: Número médio de cliques incorretos que um usuário idoso realiza ao tentar confirmar uma dose durante os testes de usabilidade.
+
+    .Tempo de Conclusão da Tarefa: Tempo médio para realizar o cadastro de um medicamento no sistema.
+
+
+2. Confiabilidade:
+   
+O grau em que um sistema ou componente desempenha suas funções especificadas sob condições estabelecidas por um período de tempo.
+
+  -Subcaracterísticas Priorizadas: * Disponibilidade: O sistema estar acessível e operacional quando exigido para uso.
+
+    Tolerância a falhas: O sistema operar conforme o esperado mesmo na presença de falhas de hardware ou software (como falta de conexão).
+
+  -Justificativa: O esquecimento de uma dose pode agravar quadros de saúde. O sistema de alarmes e o botão de pânico devem funcionar independentemente de instabilidades na rede de internet (RNF-003).
+
+  -Métricas de Avaliação:
+
+    Taxa de Sucesso de Alarme Offline: Percentual de alarmes que disparam corretamente no horário agendado com o dispositivo em "Modo Avião" (sem rede celular ou Wi-Fi).
+
+    Disponibilidade de Notificações (Uptime): Manter os serviços em nuvem operacionais em 99% do tempo para garantir a entrega de notificações aos cuidadores e familiares.
+
+
+3. Eficiência de Desempenho:
+   
+Esta característica representa o desempenho relativo à quantidade de recursos utilizados sob condições estabelecidas.
+
+  -Subcaracterísticas Priorizadas: * Comportamento em relação ao tempo: Os tempos de resposta, processamento e taxas de transferência de um sistema sob certas condições.
+
+  -Justificativa: Em situações de emergência (acionamento do botão de pânico) ou omissão de dose, a rede de apoio precisa ser notificada imediatamente para que a intervenção seja eficaz.
+
+  -Métricas de Avaliação:
+
+    Latência de Notificações Críticas: Tempo decorrido entre o acionamento do botão de pânico/omissão de dose e a chegada do alerta no celular do familiar, com limite máximo tolerável de 1 minuto (RNF-005).
+
+    Tempo de Resposta da Interface: Tempo de carregamento das transições de tela e requisições no dispositivo, que não deve exceder 3 segundos (RNF-006).
+
+
+4. Segurança:
+   
+A capacidade do produto de software de proteger informações e dados, de forma que pessoas ou sistemas não autorizados não possam lê-los ou modificá-los.
+
+  -Subcaracterísticas Priorizadas:
+
+    Confidencialidade: Garantir que os dados sejam acessíveis apenas àqueles autorizados a ter acesso.
+
+  -Justificativa: O aplicativo coleta, processa e armazena dados sensíveis de saúde (histórico de medicações, consultas, sinais vitais). A conformidade com a LGPD é uma restrição obrigatória do projeto.
+
+  -Métricas de Avaliação:
+
+    Cobertura de Criptografia: Percentual de dados sensíveis criptografados no banco de dados local (SQLite) e no tráfego de rede (uso de HTTPS) (RNF-002).
+
+    Aprovação em Testes de Autenticação: Verificação do correto bloqueio de acessos não autorizados nas rotas que exigem o segundo fator de autenticação (RNF-007).
