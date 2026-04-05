@@ -35,20 +35,24 @@ O projeto segue a seguinte convenção para o nome de branches:
 Quanto à gerência de issues, o projeto adota a seguinte convenção para
 etiquetas:
 
-- `documentation`: melhorias ou acréscimos à documentação
+- `épico`: iniciativa macro e complexa que precisava ser dividida em histórias ou tarefas menores
 - `bug`: uma funcionalidade encontra-se com problemas
-- `enhancement`: uma funcionalidade precisa ser melhorada
-- `feature`: uma nova funcionalidade precisa ser introduzida
+- `documentação`: melhorias ou acréscimos à documentação
+- `história`: uma nova funcionalidade precisa ser introduzida
+- `infra`: configurações de ambiente, repositório, controle de versão, pipeline e hospedagem.
+- `código`: desenvolvimento de código, layout e componentes
+- `design`: criação de wireframes, protótipos e fluxo de navegação
 
-Discuta como a configuração do projeto foi feita na ferramenta de versionamento escolhida. Exponha como a gerência de tags, merges, commits e branchs é realizada. Discuta como a gerência de issues foi realizada.
 
-> **Links Úteis**:
-> - [Microfundamento: Gerência de Configuração](https://pucminas.instructure.com/courses/87878/)
-> - [Tutorial GitHub](https://guides.github.com/activities/hello-world/)
-> - [Git e Github](https://www.youtube.com/playlist?list=PLHz_AreHm4dm7ZULPAmadvNhH6vk9oNZA)
->  - [Comparando fluxos de trabalho](https://www.atlassian.com/br/git/tutorials/comparing-workflows)
-> - [Understanding the GitHub flow](https://guides.github.com/introduction/flow/)
-> - [The gitflow workflow - in less than 5 mins](https://www.youtube.com/watch?v=1SXpE08hvGs)
+Gestão de Projeto e Configuração
+
+A organização e o monitoramento das atividades são realizados de forma nativa e integrada através do GitHub Projects. Essa escolha estratégica permite que a gerência de demandas esteja diretamente conectada ao código-fonte e às discussões técnicas dentro do mesmo ecossistema.
+
+1. Fluxo de Trabalho e Versionamento:
+A configuração do projeto foi estabelecida em um repositório centralizado no GitHub, onde a gerência de ramificações (branches) segue um fluxo estruturado para garantir a integridade da branch main. Mudanças são integradas via Pull Requests, permitindo a revisão de código antes do merge final. Para o controle de versões, o grupo utiliza tags baseadas em marcos temporais que coincidem com as entregas das etapas do semestre letivo.
+
+2. Gerência de Issues e Kanban:
+As tarefas são gerenciadas através de issues integradas ao GitHub Projects, permitindo o rastreio desde a identificação da necessidade até sua conclusão. O quadro Kanban do projeto organiza as atividades em seis colunas principais: Product Backlog, Sprint Backlog, To Do, Em Andamento, Em Revisão, Concluído. A descrição detalhada de cada coluna se encontra no tópico [Processo](#processo). 
 
 ## Gerenciamento de Projeto
 
@@ -91,10 +95,12 @@ A equipe utiliza o ecossistema nativo do **GitHub** para centralizar a gestão d
 1. Gestão de Projeto (GitHub Projects)
 O monitoramento das atividades é realizado através de um quadro **Kanban** estruturado no **GitHub Projects**. Este fluxo permite uma visão clara do progresso das tarefas, divididas em quatro estágios principais:
 
-* **Backlog:** Lista de todos os artefatos e funcionalidades planejadas que aguardam o início do desenvolvimento, como o *Modelo Físico do Banco de Dados (#60)* e *Wireframes (#47)*.
-* **Sprint:** Tarefas prioritárias selecionadas para o ciclo de trabalho atual, focando no refinamento da metodologia (ex: *Modelagem do processo de negócio #9*).
-* **Em andamento:** Atividades em execução pelos membros da equipe, como a definição de *Tecnologias Utilizadas (#58)*, *Divisão de Papéis (#53)* e o detalhamento do *Processo (#56)*.
-* **Concluído:** Itens finalizados e revisados que atendem aos critérios de pronto, incluindo a *Introdução (#6)*, *Objetivos (#3)* e *Justificativa (#4)*.
+* **Product Backlog:** Lista de todos os artefatos e funcionalidades planejadas para os ciclos de trabalho futuros.
+* **Sprint Backlog:** Épicos ou histórias prioritárias selecionadas para o ciclo de trabalho atual.
+* **To Do:** Tarefas refinadas e com critérios de aceite claros, prontas para serem desenvolvidas.
+* **Em andamento:** Tarefas em execução pelos membros da equipe.
+* **Em revisão:** Tarefas que estão sendo revisadas pela equipe, por meio de pull requests e testes.
+* **Concluído:** Itens finalizados e revisados que atendem aos critérios de pronto.
 
 2. Gestão de Configuração e Versionamento
 Para garantir a integridade do projeto, seguimos um fluxo de trabalho estruturado:
