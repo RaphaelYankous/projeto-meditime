@@ -87,16 +87,3 @@ Tela de planos mensais para cuidadores e prestadores de serviço dentro da plata
   <img width="433" height="684" alt="image" src="https://github.com/user-attachments/assets/3a911a0f-361a-43d9-b7ed-1a9c9a6d8a0c" />
 </p>
 
----
-
-## Ferramentas Utilizadas
-
-Para a elaboração desta interface, foram utilizadas as seguintes ferramentas:
-
-* **Visual Studio Code:** Editor principal com extensões para React Native e Expo.
-* **GitHub:** Hospedagem de código, controle de versão e gestão via Kanban (GitHub Projects).
-* **Figma:** Ferramenta de prototipagem de alta fidelidade para testes de acessibilidade e cores.
-* **WhatsApp:** Comunicação rápida e organização de tópicos entre a equipe.
-* **Microsoft Teams:** Reuniões formais, alinhamentos técnicos e pareamento de código.
-* **Expo Go:** Visualização e teste das interfaces em tempo real em dispositivos físicos (Android/iOS).
-* **Excalidraw:** Desenho colaborativo de diagramas, fluxogramas e esboços técnicos.
