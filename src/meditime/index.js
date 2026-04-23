@@ -1,6 +1,6 @@
 import { registerRootComponent } from 'expo';
 
-import App from '../meditime/src/Pages/Login';
+import App from '../meditime/src/Pages/Cadastro';
 
 // registerRootComponent calls AppRegistry.registerComponent('main', () => App);
 // It also ensures that whether you load the app in Expo Go or in a native build,
