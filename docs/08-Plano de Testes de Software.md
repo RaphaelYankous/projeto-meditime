@@ -1,25 +1,19 @@
 # Plano de Testes de Software
 
-<span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Especificação do Projeto</a></span>, <a href="3-Projeto de Interface.md"> Projeto de Interface</a>
-
-Apresente os cenários de testes utilizados na realização dos testes da sua aplicação. Escolha cenários de testes que demonstrem os requisitos sendo satisfeitos.
-
-Não deixe de enumerar os casos de teste de forma sequencial e de garantir que o(s) requisito(s) associado(s) a cada um deles está(ão) correto(s) - de acordo com o que foi definido na seção "2 - Especificação do Projeto". 
-
-Por exemplo:
+Os testes funcionais a serem realizados na aplicação são descritos a seguir.
  
-| **Caso de Teste** 	| **CT01 – Cadastrar perfil** 	|
-|:---:	|:---:	|
-|	Requisito Associado 	| RF-00X - A aplicação deve apresentar, na página principal, a funcionalidade de cadastro de usuários para que esses consigam criar e gerenciar seu perfil. |
-| Objetivo do Teste 	| Verificar se o usuário consegue se cadastrar na aplicação. |
-| Passos 	| - Acessar o navegador <br> - Informar o endereço do site https://adota-pet.herokuapp.com/src/index.html<br> - Clicar em "Criar conta" <br> - Preencher os campos obrigatórios (e-mail, nome, sobrenome, celular, CPF, senha, confirmação de senha) <br> - Aceitar os termos de uso <br> - Clicar em "Registrar" |
-|Critério de Êxito | - O cadastro foi realizado com sucesso. |
+| **Caso de Teste** 	| **CT01 – Verificar o funcionamento do cadastro de perfil** 	|
+|:---:	|:---	|
+|	Requisito Associado 	| RF-001 - Permitir o cadastro de perfis (Idoso, Familiar e Cuidador) |
+| Objetivo do Teste 	| Verificar se uma conta é criada no sistema após o preenchimento e envio do formulário. |
+| Passos 	| <ol><li>Acessar o aplicativo;</li><li>Clicar em "Criar conta";</li><li>Preencher os dados do formulário;</li><li>Clicar no botão "Enviar";</li></ol> |
+|Critério de Êxito | <ul><li>O sistema deve realizar a validação dos campos;</li><li>O sistema deve exibir um feedback caso a conta seja criada com sucesso ou não;</li><li>Após a criação de conta, o usuário deve ser redirecionado para a tela de login;</li></ul> |
 |  	|  	|
-| Caso de Teste 	| CT02 – Efetuar login	|
-|Requisito Associado | RF-00Y	- A aplicação deve possuir opção de fazer login, sendo o login o endereço de e-mail. |
-| Objetivo do Teste 	| Verificar se o usuário consegue realizar login. |
-| Passos 	| - Acessar o navegador <br> - Informar o endereço do site https://adota-pet.herokuapp.com/src/index.html<br> - Clicar no botão "Entrar" <br> - Preencher o campo de e-mail <br> - Preencher o campo da senha <br> - Clicar em "Login" |
-|Critério de Êxito | - O login foi realizado com sucesso. |
+| **Caso de Teste** 	| **CT02 – Verificar fluxo de login e logout**	|
+|Requisito Associado | RF-?	- ???. |
+| Objetivo do Teste 	| Verificar se o sistema valida credenciais e bloqueia acessos não autorizados. |
+| Passos 	| <ol><li>Acessar o aplicativo;</li><li>Clicar em "Entrar";</li><li>Preencher os dados do formulário;</li><li>Clicar no botão "Enviar";</li><li>Clicar em "Sair"</li></ol> |
+|Critério de Êxito | <ul><li>O sistema deve realizar a validação dos campos;</li><li>O sistema deve exibir um feedback caso o login seja efetuado com sucesso ou não;</li><li>Após o login efetuado com sucesso, o usuário deve ser redirecionado para a tela inicial de acordo com seu perfil;</li><li>Após efetuar o logout, o sistema deve redirecionar o usuário para a landing page e exibir uma mensagem de feedback </li></ul> |
 
  
 > **Links Úteis**:
