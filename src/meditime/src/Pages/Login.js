@@ -1,98 +1,140 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Image } from 'react-native';
+import { Button, Provider as PaperProvider } from 'react-native-paper';
 
 export default function Login() {
-  const [tipoUsuario, setTipoUsuario] = useState('idoso');
+  const [email, setEmail] = useState('');
+  const [senha, setSenha] = useState('');
 
   return (
-    <View style={estilos.container}>
-      <Text style={estilos.titulo}>MediTime - Login</Text>
+    <PaperProvider>
+      <View style={estilos.container}>
+        <View style={estilos.containerLogo}>
+          <Image
+            source={require('../../assets/logo.png')}
+            style={estilos.logo}
+            resizeMode="contain"
+          />
+          <Text style={estilos.slogan}>Cuidado e tempo em harmonia.</Text>
+        </View>
+        <View style={estilos.containerFormulario}>
+          <Text style={estilos.label}>E-mail</Text>
+          <TextInput
+            style={estilos.input}
+            placeholder="nome@exemplo.com"
+            placeholderTextColor="#ccc"
+            keyboardType="email-address"
+            autoCapitalize="none"
+            value={email}
+            onChangeText={setEmail}
+          />
 
-      <View style={estilos.containerToggle}>
-        <TouchableOpacity
-          style={[estilos.botaoToggle, tipoUsuario === 'idoso' && estilos.toggleAtivo]}
-          onPress={() => setTipoUsuario('idoso')}
-        >
-          <Text style={tipoUsuario === 'idoso' ? estilos.textoAtivo : estilos.textoInativo}>
-            Entrar como Idoso
-          </Text>
-        </TouchableOpacity>
+          <View style={estilos.containerSenhaLabel}>
+            <Text style={estilos.label}>Senha</Text>
+            <TouchableOpacity>
+              <Text style={estilos.esquecisenha}>Esqueci minha senha</Text>
+            </TouchableOpacity>
+          </View>
 
-        <TouchableOpacity
-          style={[estilos.botaoToggle, tipoUsuario === 'cuidador' && estilos.toggleAtivo]}
-          onPress={() => setTipoUsuario('cuidador')}
-        >
-          <Text style={tipoUsuario === 'cuidador' ? estilos.textoAtivo : estilos.textoInativo}>
-            Entrar como Cuidador
-          </Text>
-        </TouchableOpacity>
+          <TextInput
+            style={estilos.input}
+            placeholder="********"
+            placeholderTextColor="#ccc"
+            secureTextEntry
+            value={senha}
+            onChangeText={setSenha}
+          />
+
+          <Button
+            mode="contained"
+            icon="login"
+            onPress={() => console.log('Logar', { email, senha })}
+            style={estilos.botaoPaper}
+            contentStyle={estilos.contentBotao}
+            labelStyle={estilos.textoBotaoPaper}
+          >
+            Entrar
+          </Button>
+
+          <TouchableOpacity style={{ marginTop: 25 }}>
+            <Text style={{ textAlign: 'center', color: '#666' }}>
+              Não tem conta? <Text style={estilos.cadastre}> Criar agora</Text>
+            </Text>
+          </TouchableOpacity>
+        </View>
       </View>
-
-      <TextInput style={estilos.input} placeholder="E-mail" />
-      <TextInput style={estilos.input} placeholder="Senha" secureTextEntry />
-
-      <TouchableOpacity style={[estilos.botaoPrincipal, { backgroundColor: '#2196F3' }]}>
-        <Text style={estilos.textoBotao}>ENTRAR</Text>
-      </TouchableOpacity>
-
-      <TouchableOpacity style={{ marginTop: 20 }}>
-        <Text style={{ textAlign: 'center', color: '#666' }}>
-          Não tem conta? Cadastre-se
-        </Text>
-      </TouchableOpacity>
-    </View>
+    </PaperProvider>
   );
 }
 
 const estilos = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
     padding: 20,
-    backgroundColor: '#fff'
+    backgroundColor: '#fff',
+    paddingTop: 60,
   },
-  titulo: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 30,
-    textAlign: 'center'
+  containerLogo: {
+    alignItems: 'center',
+    marginBottom: 40,
   },
-  containerToggle: {
-    flexDirection: 'row',
-    marginBottom: 20
+  logo: {
+    width: 250,
+    height: 100,
+    marginBottom: 10,
   },
-  botaoToggle: {
+  slogan: {
+    fontSize: 16,
+    color: '#555',
+    fontWeight: '500',
+    textAlign: 'center',
+  },
+  containerFormulario: {
     flex: 1,
-    padding: 12,
-    borderWidth: 1,
-    borderColor: '#ccc',
-    alignItems: 'center'
+    justifyContent: 'flex-start',
   },
-  toggleAtivo: {
-    backgroundColor: '#2196F3',
-    borderColor: '#2196F3'
+  label: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#000',
+    marginBottom: 8,
+    marginTop: 15,
   },
-  textoAtivo: {
-    color: '#fff',
-    fontWeight: 'bold'
-  },
-  textoInativo: {
-    color: '#000'
+  containerSenhaLabel: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   input: {
-    borderWidth: 1,
-    borderColor: '#ddd',
+    backgroundColor: '#F0F5F9',
     padding: 15,
-    borderRadius: 8,
-    marginBottom: 15
+    borderRadius: 12,
+    fontSize: 16,
+    color: '#000',
+    marginBottom: 5,
   },
-  botaoPrincipal: {
-    padding: 15,
-    borderRadius: 8,
-    alignItems: 'center'
+  botaoPaper: {
+    backgroundColor: '#33A1DD',
+    borderRadius: 12,
+    marginTop: 30,
+    elevation: 0,
   },
-  textoBotao: {
-    color: '#fff',
-    fontWeight: 'bold'
-  }
+  contentBotao: {
+    height: 55,
+  },
+  textoBotaoPaper: {
+    fontWeight: 'bold',
+    fontSize: 18,
+    textTransform: 'none',
+  },
+  esquecisenha: {
+    color: '#33A1DD',
+    fontWeight: '600',
+    fontSize: 14,
+  },
+  cadastre: {
+    color: '#33A1DD',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
 });
