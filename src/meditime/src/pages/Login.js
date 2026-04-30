@@ -1,5 +1,13 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, Image, Alert } from 'react-native';
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+  Image,
+  Alert,
+} from 'react-native';
 import { Button, Provider as PaperProvider } from 'react-native-paper';
 
 export default function Login({ navigation }) {
@@ -14,7 +22,10 @@ export default function Login({ navigation }) {
 
     const emailRegex = /\S+@\S+\.\S+/;
     if (!emailRegex.test(email)) {
-      Alert.alert('E-mail inválido', 'Digite um e-mail no formato nome@exemplo.com');
+      Alert.alert(
+        'E-mail inválido',
+        'Digite um e-mail no formato nome@exemplo.com'
+      );
       return;
     }
 
@@ -53,7 +64,9 @@ export default function Login({ navigation }) {
 
           <View style={estilos.containerSenhaLabel}>
             <Text style={estilos.label}>Senha</Text>
-            <TouchableOpacity onPress={() => Alert.alert('Recuperar Senha', 'Link enviado!')}>
+            <TouchableOpacity
+              onPress={() => Alert.alert('Recuperar Senha', 'Link enviado!')}
+            >
               <Text style={estilos.esquecisenha}>Esqueci minha senha</Text>
             </TouchableOpacity>
           </View>
@@ -78,8 +91,8 @@ export default function Login({ navigation }) {
             Entrar
           </Button>
 
-          <TouchableOpacity 
-            style={{ marginTop: 25 }} 
+          <TouchableOpacity
+            style={{ marginTop: 25 }}
             onPress={() => navigation.navigate('Cadastro')}
           >
             <Text style={{ textAlign: 'center', color: '#666' }}>

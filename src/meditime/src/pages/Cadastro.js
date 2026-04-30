@@ -1,5 +1,16 @@
 import React, { useState } from 'react';
-import {  View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, Image, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+  Alert,
+  Image,
+  ScrollView,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
 import { Button, Provider as PaperProvider } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
 
@@ -12,7 +23,12 @@ export default function Cadastro() {
   const navigation = useNavigation();
 
   const handleCriarConta = () => {
-    if (!nome.trim() || !email.trim() || !senha.trim() || !confirmarSenha.trim()) {
+    if (
+      !nome.trim() ||
+      !email.trim() ||
+      !senha.trim() ||
+      !confirmarSenha.trim()
+    ) {
       Alert.alert('Erro', 'Preencha todos os campos para continuar.');
       return;
     }
@@ -28,12 +44,14 @@ export default function Cadastro() {
   return (
     <PaperProvider>
       {/* O KeyboardAvoidingView evita que o teclado cubra os inputs no iPhone/Android */}
-      <KeyboardAvoidingView 
+      <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={{ flex: 1, backgroundColor: '#fff' }}
       >
-        <ScrollView contentContainerStyle={estilos.scrollContainer} showsVerticalScrollIndicator={false}>
-          
+        <ScrollView
+          contentContainerStyle={estilos.scrollContainer}
+          showsVerticalScrollIndicator={false}
+        >
           <View style={estilos.containerLogo}>
             <Image
               source={require('../../assets/logo.png')}
@@ -93,14 +111,26 @@ export default function Cadastro() {
               Finalizar Cadastro
             </Button>
 
-            <TouchableOpacity 
-              style={{ marginTop: 20, marginBottom: 30 }} 
+            <TouchableOpacity
+              style={{ marginTop: 20, marginBottom: 30 }}
               onPress={() => navigation.navigate('Login')}
             >
               <Text style={{ textAlign: 'center', color: '#666' }}>
-                Já tem conta? <Text style={estilos.linkLogin}>Entrar agora</Text>
+                Já tem conta?{' '}
+                <Text style={estilos.linkLogin}>Entrar agora</Text>
               </Text>
             </TouchableOpacity>
+
+            {/* Opção Recomendada: Usando o Button do React Native Paper */}
+            <Button
+              mode="text" // 'text' deixa sem fundo, apenas o texto clicável
+              icon="arrow-left" // Adiciona um ícone de seta voltando
+              onPress={() => navigation.navigate('LandingPage')}
+              style={estilos.botaoVoltarPaper}
+              labelStyle={estilos.textoBotaoVoltarPaper}
+            >
+              Voltar
+            </Button>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -170,5 +200,16 @@ const estilos = StyleSheet.create({
   linkLogin: {
     color: '#33A1DD',
     fontWeight: 'bold',
+  },
+  botaoVoltarPaper: {
+    marginTop: 10,
+    marginBottom: 20,
+    alignSelf: 'center',
+  },
+  textoBotaoVoltarPaper: {
+    color: '#0e8841',
+    fontWeight: 'bold',
+    fontSize: 16,
+    textTransform: 'none',
   },
 });
