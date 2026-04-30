@@ -47,6 +47,7 @@ export default function LandingPage() {
         </View>
       </View>
 
+      {/* TODO - alterar imagens geradas por IA */}
       <View style={styles.profilesSection}>
         <View style={styles.card}>
           <View style={styles.iconContainer}>
