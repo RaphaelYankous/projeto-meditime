@@ -1,133 +1,179 @@
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  StyleSheet,
-} from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Image, Alert } from 'react-native';
+import { Button, Provider as PaperProvider } from 'react-native-paper';
 import { useUser } from '../contexts/UserContext';
-import { useNavigation } from '@react-navigation/native';
+import { usuarios } from '../services/cadastros';
 
-export default function Login() {
-  const navigation = useNavigation();
-  const [tipoUsuario, setTipoUsuario] = useState('idoso');
-  const { setSigned } = useUser();
+export default function Login({ navigation }) {
+  const { setSigned, setUser } = useUser();
+  const [email, setEmail] = useState('');
+  const [senha, setSenha] = useState('');
+
+  const handleLogin = () => {
+    if (!email.trim() || !senha.trim()) {
+      Alert.alert('Erro', 'Por favor, preencha todos os campos.');
+      return;
+    }
+
+    const emailRegex = /\S+@\S+\.\S+/;
+    if (!emailRegex.test(email)) {
+      Alert.alert('E-mail inválido', 'Digite um e-mail no formato nome@exemplo.com');
+      return;
+    }
+
+    if (senha.length < 6) {
+      Alert.alert('Senha curta', 'A senha deve ter pelo menos 6 caracteres.');
+      return;
+    }
+
+    const usuarioEncontrado = usuarios.find(
+      (user) => user.email.toLowerCase() === email.toLowerCase() && user.senha === senha
+    );
+
+    if (usuarioEncontrado) {
+      console.log('Login realizado com sucesso!', usuarioEncontrado);
+      setUser(usuarioEncontrado); //Envia o usuario encontrado para o Contexto
+      setSigned(true);
+    } else {
+      Alert.alert('Falha no Login', 'E-mail ou senha incorretos.');
+    }
+  };
 
   return (
-    <View style={estilos.container}>
-      <Text style={estilos.titulo}>MediTime - Login</Text>
+    <PaperProvider>
+      <View style={estilos.container}>
+        <View style={estilos.containerLogo}>
+          <Image
+            source={require('../../assets/logo.png')}
+            style={estilos.logo}
+            resizeMode="contain"
+          />
+          <Text style={estilos.slogan}>Cuidado e tempo em harmonia.</Text>
+        </View>
 
-      <View style={estilos.containerToggle}>
-        <TouchableOpacity
-          style={[
-            estilos.botaoToggle,
-            tipoUsuario === 'idoso' && estilos.toggleAtivo,
-          ]}
-          onPress={() => setTipoUsuario('idoso')}
-        >
-          <Text
-            style={
-              tipoUsuario === 'idoso'
-                ? estilos.textoAtivo
-                : estilos.textoInativo
-            }
-          >
-            Entrar como Idoso
-          </Text>
-        </TouchableOpacity>
+        <View style={estilos.containerFormulario}>
+          <Text style={estilos.label}>E-mail</Text>
+          <TextInput
+            style={estilos.input}
+            placeholder="nome@exemplo.com"
+            placeholderTextColor="#ccc"
+            keyboardType="email-address"
+            autoCapitalize="none"
+            value={email}
+            onChangeText={setEmail}
+          />
 
-        <TouchableOpacity
-          style={[
-            estilos.botaoToggle,
-            tipoUsuario === 'cuidador' && estilos.toggleAtivo,
-          ]}
-          onPress={() => setTipoUsuario('cuidador')}
-        >
-          <Text
-            style={
-              tipoUsuario === 'cuidador'
-                ? estilos.textoAtivo
-                : estilos.textoInativo
-            }
+          <View style={estilos.containerSenhaLabel}>
+            <Text style={estilos.label}>Senha</Text>
+            <TouchableOpacity onPress={() => Alert.alert('Recuperar Senha', 'Link enviado!')}>
+              <Text style={estilos.esquecisenha}>Esqueci minha senha</Text>
+            </TouchableOpacity>
+          </View>
+
+          <TextInput
+            style={estilos.input}
+            placeholder="********"
+            placeholderTextColor="#ccc"
+            secureTextEntry
+            value={senha}
+            onChangeText={setSenha}
+          />
+
+          <Button
+            mode="contained"
+            icon="login"
+            onPress={handleLogin}
+            style={estilos.botaoPaper}
+            contentStyle={estilos.contentBotao}
+            labelStyle={estilos.textoBotaoPaper}
           >
-            Entrar como Cuidador
-          </Text>
-        </TouchableOpacity>
+            Entrar
+          </Button>
+
+          <TouchableOpacity
+            style={{ marginTop: 25 }}
+            onPress={() => navigation.navigate('Cadastro')}
+          >
+            <Text style={{ textAlign: 'center', color: '#666' }}>
+              Não tem conta? <Text style={estilos.cadastre}> Criar agora</Text>
+            </Text>
+          </TouchableOpacity>
+        </View>
       </View>
-
-      <TextInput style={estilos.input} placeholder="E-mail" />
-      <TextInput style={estilos.input} placeholder="Senha" secureTextEntry />
-
-      <TouchableOpacity
-        style={[estilos.botaoPrincipal, { backgroundColor: '#2196F3' }]}
-        onPress={() => setSigned(true)} // vamos deixar isso hardcoded por enquanto
-        // será substituído pela lógica de login no futuro
-      >
-        <Text style={estilos.textoBotao}>ENTRAR</Text>
-      </TouchableOpacity>
-
-      <TouchableOpacity
-        style={{ marginTop: 20 }}
-        onPress={() => navigation.navigate('Cadastro')}
-      >
-        <Text style={{ textAlign: 'center', color: '#666' }}>
-          Não tem conta? Cadastre-se
-        </Text>
-      </TouchableOpacity>
-    </View>
+    </PaperProvider>
   );
 }
 
 const estilos = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
     padding: 20,
     backgroundColor: '#fff',
+    paddingTop: 60,
   },
-  titulo: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 30,
+  containerLogo: {
+    alignItems: 'center',
+    marginBottom: 40,
+  },
+  logo: {
+    width: 250,
+    height: 100,
+    marginBottom: 10,
+  },
+  slogan: {
+    fontSize: 16,
+    color: '#555',
+    fontWeight: '500',
     textAlign: 'center',
   },
-  containerToggle: {
-    flexDirection: 'row',
-    marginBottom: 20,
-  },
-  botaoToggle: {
+  containerFormulario: {
     flex: 1,
-    padding: 12,
-    borderWidth: 1,
-    borderColor: '#ccc',
-    alignItems: 'center',
+    justifyContent: 'flex-start',
   },
-  toggleAtivo: {
-    backgroundColor: '#2196F3',
-    borderColor: '#2196F3',
-  },
-  textoAtivo: {
-    color: '#fff',
+  label: {
+    fontSize: 16,
     fontWeight: 'bold',
-  },
-  textoInativo: {
     color: '#000',
+    marginBottom: 8,
+    marginTop: 15,
+  },
+  containerSenhaLabel: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   input: {
-    borderWidth: 1,
-    borderColor: '#ddd',
+    backgroundColor: '#F0F5F9',
     padding: 15,
-    borderRadius: 8,
-    marginBottom: 15,
+    borderRadius: 12,
+    fontSize: 16,
+    color: '#000',
+    marginBottom: 5,
   },
-  botaoPrincipal: {
-    padding: 15,
-    borderRadius: 8,
-    alignItems: 'center',
+  botaoPaper: {
+    backgroundColor: '#33A1DD',
+    borderRadius: 12,
+    marginTop: 30,
+    elevation: 0,
   },
-  textoBotao: {
-    color: '#fff',
+  contentBotao: {
+    height: 55,
+    flexDirection: 'row-reverse',
+  },
+  textoBotaoPaper: {
+    fontWeight: 'bold',
+    fontSize: 18,
+    textTransform: 'none',
+    marginRight: 20,
+  },
+  esquecisenha: {
+    color: '#33A1DD',
+    fontWeight: '600',
+    fontSize: 14,
+  },
+  cadastre: {
+    color: '#33A1DD',
+    fontSize: 16,
     fontWeight: 'bold',
   },
 });

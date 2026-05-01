@@ -7,10 +7,7 @@ export default function LandingPage() {
   const navigation = useNavigation();
 
   return (
-    <ScrollView
-      style={styles.container}
-      contentContainerStyle={styles.contentContainer}
-    >
+    <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
       <View style={styles.header}>
         <Text style={styles.brandText}>MediTime</Text>
       </View>
@@ -20,8 +17,8 @@ export default function LandingPage() {
           Cuidar de quem você ama, com a precisão que eles precisam.
         </Text>
         <Text style={styles.heroSubtitle}>
-          MediTime é seu guardião empático. Organizamos medicações, consultas e
-          alertas para que você possa focar no que realmente importa: o afeto.
+          MediTime é seu guardião empático. Organizamos medicações, consultas e alertas para que
+          você possa focar no que realmente importa: o afeto.
         </Text>
 
         <View style={styles.heroButtonsRow}>
@@ -55,8 +52,7 @@ export default function LandingPage() {
           </View>
           <Text style={styles.cardTitle}>Visão do Idoso</Text>
           <Text style={styles.cardText}>
-            Interface simplificada com botões grandes e alertas sonoros para
-            máxima autonomia.
+            Interface simplificada com botões grandes e alertas sonoros para máxima autonomia.
           </Text>
           <Image
             source={{
@@ -72,8 +68,7 @@ export default function LandingPage() {
           </View>
           <Text style={styles.cardTitle}>Visão da Família</Text>
           <Text style={styles.cardText}>
-            Acompanhamento em tempo real e notificações de tranquilidade para
-            toda a família.
+            Acompanhamento em tempo real e notificações de tranquilidade para toda a família.
           </Text>
           <Image
             source={{
@@ -89,8 +84,7 @@ export default function LandingPage() {
           </View>
           <Text style={styles.cardTitle}>Visão do Cuidador</Text>
           <Text style={styles.cardText}>
-            Gestão técnica completa, prontuários e horários rigorosos para
-            profissionais.
+            Gestão técnica completa, prontuários e horários rigorosos para profissionais.
           </Text>
           <Image
             source={{
@@ -107,9 +101,7 @@ export default function LandingPage() {
         <View style={styles.featureItem}>
           <Icon source="check-circle" size={28} color="#22c55e" />
           <View style={styles.featureTextContainer}>
-            <Text style={styles.featureItemTitle}>
-              Confirmação de Medicação
-            </Text>
+            <Text style={styles.featureItemTitle}>Confirmação de Medicação</Text>
             <Text style={styles.featureItemSubtitle}>
               Garante que o medicamento certo foi tomado na hora certa.
             </Text>
@@ -121,8 +113,7 @@ export default function LandingPage() {
           <View style={styles.featureTextContainer}>
             <Text style={styles.featureItemTitle}>Alertas de Emergência</Text>
             <Text style={styles.featureItemSubtitle}>
-              Botão de pânico direto para contatos de confiança e serviços
-              médicos.
+              Botão de pânico direto para contatos de confiança e serviços médicos.
             </Text>
           </View>
         </View>
