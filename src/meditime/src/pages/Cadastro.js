@@ -11,7 +11,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import { Button, Provider as PaperProvider } from 'react-native-paper';
+import { Button, RadioButton, Provider as PaperProvider } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
 
 export default function Cadastro() {
@@ -19,16 +19,12 @@ export default function Cadastro() {
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [confirmarSenha, setConfirmarSenha] = useState('');
+  const [perfil, setPerfil] = useState('idoso');
 
   const navigation = useNavigation();
 
   const handleCriarConta = () => {
-    if (
-      !nome.trim() ||
-      !email.trim() ||
-      !senha.trim() ||
-      !confirmarSenha.trim()
-    ) {
+    if (!nome.trim() || !email.trim() || !senha.trim() || !confirmarSenha.trim()) {
       Alert.alert('Erro', 'Preencha todos os campos para continuar.');
       return;
     }
@@ -38,12 +34,11 @@ export default function Cadastro() {
       return;
     }
 
-    navigation.navigate('Home');
+    navigation.navigate('LandingPage');
   };
 
   return (
     <PaperProvider>
-      {/* O KeyboardAvoidingView evita que o teclado cubra os inputs no iPhone/Android */}
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={{ flex: 1, backgroundColor: '#fff' }}
@@ -63,6 +58,39 @@ export default function Cadastro() {
 
           <View style={estilos.containerFormulario}>
             <Text style={estilos.titulo}>Crie sua conta</Text>
+
+            <Text style={estilos.label}>Perfil</Text>
+            <View style={estilos.containerRadios}>
+              <View style={estilos.radioItem}>
+                <RadioButton
+                  value="idoso"
+                  status={perfil === 'idoso' ? 'checked' : 'unchecked'}
+                  color="#33A1DD"
+                  onPress={() => setPerfil('idoso')}
+                />
+                <Text style={estilos.radioLabel}>Idoso</Text>
+              </View>
+
+              <View style={estilos.radioItem}>
+                <RadioButton
+                  value="cuidador"
+                  status={perfil === 'cuidador' ? 'checked' : 'unchecked'}
+                  color="#33A1DD"
+                  onPress={() => setPerfil('cuidador')}
+                />
+                <Text style={estilos.radioLabel}>Cuidador</Text>
+              </View>
+
+              <View style={estilos.radioItem}>
+                <RadioButton
+                  value="familiar"
+                  status={perfil === 'familiar' ? 'checked' : 'unchecked'}
+                  color="#33A1DD"
+                  onPress={() => setPerfil('familiar')}
+                />
+                <Text style={estilos.radioLabel}>Familiar</Text>
+              </View>
+            </View>
 
             <Text style={estilos.label}>Nome Completo</Text>
             <TextInput
@@ -116,8 +144,7 @@ export default function Cadastro() {
               onPress={() => navigation.navigate('Login')}
             >
               <Text style={{ textAlign: 'center', color: '#666' }}>
-                Já tem conta?{' '}
-                <Text style={estilos.linkLogin}>Entrar agora</Text>
+                Já tem conta? <Text style={estilos.linkLogin}>Entrar agora</Text>
               </Text>
             </TouchableOpacity>
 
@@ -211,5 +238,25 @@ const estilos = StyleSheet.create({
     fontWeight: 'bold',
     fontSize: 16,
     textTransform: 'none',
+  },
+  containerRadios: {
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+    backgroundColor: '#F0F5F9',
+    padding: 12,
+    borderRadius: 12,
+    fontSize: 16,
+    marginBottom: 18,
+    borderWidth: 1,
+    borderColor: '#E1E8ED',
+  },
+  radioItem: {
+    flexDirection: 'row', // Alinha rádio e texto na mesma linha
+    alignItems: 'center', // Centraliza verticalmente o texto com a bolinha
+    // marginBottom: 8,
+  },
+  radioLabel: {
+    fontSize: 16,
+    color: '#000',
   },
 });

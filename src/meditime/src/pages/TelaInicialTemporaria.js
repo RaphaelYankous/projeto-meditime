@@ -4,12 +4,18 @@ import { Button } from 'react-native-paper';
 import { useUser } from '../contexts/UserContext';
 
 export default function TelaInicialTemporaria() {
-  const { setSigned } = useUser();
+  const { setSigned, user, setUser } = useUser();
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Estamos na tela inicial!</Text>
-      <Text style={styles.subtitle}>(Usuário está logado)</Text>
-      <Button mode="contained" onPress={() => setSigned(false)}>
+      <Text style={styles.subtitle}>Seja Bem Vindo: {user?.nome}</Text>
+      <Button
+        mode="contained"
+        onPress={() => {
+          setUser(''); // Limpa o contexto de usuario ao deslogar
+          setSigned(false);
+        }}
+      >
         Sair
       </Button>
     </View>

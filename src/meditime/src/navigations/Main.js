@@ -11,10 +11,7 @@ export default function Main() {
       initialRouteName="TelaInicialTemporaria"
       screenOptions={{ header: () => null }}
     >
-      <Stack.Screen
-        name="TelaInicialTemporaria"
-        component={TelaInicialTemporaria}
-      />
+      <Stack.Screen name="TelaInicialTemporaria" component={TelaInicialTemporaria} />
     </Stack.Navigator>
   );
 }
