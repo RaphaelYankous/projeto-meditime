@@ -4,6 +4,7 @@ import { createDrawerNavigator } from '@react-navigation/drawer';
 import TelaInicialTemporaria from '../pages/TelaInicialTemporaria';
 import BuscarCuidador from '../pages/BuscarCuidador';
 import AvaliarCuidador from '../pages/AvaliarCuidador';
+import Consultas from '../pages/Consultas';
 import MenuLateral from '../components/MenuLateral';
 
 const Drawer = createDrawerNavigator();
@@ -28,6 +29,11 @@ export default function Main() {
         name="AvaliarCuidador"
         component={AvaliarCuidador}
         options={{ title: 'Avaliar Cuidador' }}
+      />
+           <Drawer.Screen
+        name="Consultas"
+        component={Consultas}
+        options={{ title: 'Consultas' }}  
       />
     </Drawer.Navigator>
   );
