@@ -28,6 +28,13 @@ export default function MenuLateral({ navigation, state }) {
           active={rotaAtual === 'AvaliarCuidador'}
           onPress={() => navigation.navigate('AvaliarCuidador')}
         />
+
+        <Drawer.Item
+          icon="account-group"
+          label="Rede de Apoio"
+          active={rotaAtual === 'RedeDeApoio'}
+          onPress={() => navigation.navigate('RedeDeApoio')}
+        />
       </Drawer.Section>
     </View>
   );

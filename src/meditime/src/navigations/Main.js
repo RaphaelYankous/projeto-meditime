@@ -5,6 +5,7 @@ import TelaInicialTemporaria from '../pages/TelaInicialTemporaria';
 import BuscarCuidador from '../pages/BuscarCuidador';
 import AvaliarCuidador from '../pages/AvaliarCuidador';
 import MenuLateral from '../components/MenuLateral';
+import RedeDeApoioStack from './RedeDeApoioStack';
 
 const Drawer = createDrawerNavigator();
 
@@ -17,17 +18,31 @@ export default function Main() {
       <Drawer.Screen
         name="TelaInicialTemporaria"
         component={TelaInicialTemporaria}
-        options={{ title: 'Início' }}
+        options={{
+          title: 'Início',
+        }}
       />
       <Drawer.Screen
         name="BuscarCuidador"
         component={BuscarCuidador}
-        options={{ title: 'Buscar Cuidador' }}
+        options={{
+          title: 'Buscar Cuidador',
+        }}
       />
       <Drawer.Screen
         name="AvaliarCuidador"
         component={AvaliarCuidador}
-        options={{ title: 'Avaliar Cuidador' }}
+        options={{
+          title: 'Avaliar Cuidador',
+        }}
+      />
+      <Drawer.Screen
+        name="RedeDeApoio"
+        component={RedeDeApoioStack}
+        options={{
+          title: 'Rede de Apoio',
+          headerShown: false,
+        }}
       />
     </Drawer.Navigator>
   );
