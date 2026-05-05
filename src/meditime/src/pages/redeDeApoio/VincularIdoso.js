@@ -50,7 +50,6 @@ export default function RegistrarIdoso({ navigation }) {
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.containerFormulario}>
-            {/* --- SEÇÃO 1: VINCULAR CONTA EXISTENTE --- */}
             <Text style={styles.titulo}>Vincular conta existente</Text>
             <Text style={styles.subtitulo}>
               O idoso já possui o MediTime instalado? Insira o e-mail dele abaixo para adicioná-lo à
@@ -77,14 +76,12 @@ export default function RegistrarIdoso({ navigation }) {
               Vincular Idoso
             </Button>
 
-            {/* --- DIVISOR VISUAL --- */}
             <View style={styles.containerDivisor}>
               <View style={styles.linhaDivisora} />
               <Text style={styles.textoDivisor}>OU</Text>
               <View style={styles.linhaDivisora} />
             </View>
 
-            {/* --- SEÇÃO 2: CADASTRAR NOVA CONTA --- */}
             <Text style={styles.tituloSecundario}>O idoso ainda não tem conta?</Text>
             <Text style={styles.subtitulo}>
               Crie um novo perfil para ele e gerencie as medicações de forma integrada.
@@ -92,7 +89,7 @@ export default function RegistrarIdoso({ navigation }) {
 
             <Button
               mode="outlined"
-              textColor="#33A1DD" // Usando o azul padrão do seu app
+              textColor="#33A1DD"
               onPress={() => navigation.navigate('CadastrarIdoso')}
               style={styles.buttonSecondary}
               contentStyle={styles.contentBotao}
@@ -174,11 +171,10 @@ const styles = StyleSheet.create({
     textTransform: 'none',
     marginHorizontal: 10,
   },
-  // Estilos do novo divisor
   containerDivisor: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginVertical: 40, // Espaço generoso antes e depois
+    marginVertical: 40,
   },
   linhaDivisora: {
     flex: 1,
