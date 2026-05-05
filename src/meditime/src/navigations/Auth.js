@@ -9,10 +9,7 @@ const Stack = createNativeStackNavigator();
 
 export default function Auth() {
   return (
-    <Stack.Navigator
-      initialRouteName="LandingPage"
-      screenOptions={{ header: () => null }}
-    >
+    <Stack.Navigator initialRouteName="LandingPage" screenOptions={{ header: () => null }}>
       <Stack.Screen name="LandingPage" component={LandingPage} />
       <Stack.Screen name="Login" component={Login} />
       <Stack.Screen name="Cadastro" component={Cadastro} />
