@@ -1,27 +1,3 @@
-// import React from 'react';
-// import { createNativeStackNavigator } from '@react-navigation/native-stack';
-
-// import TelaInicialTemporaria from '../pages/TelaInicialTemporaria';
-// import BuscarCuidador from '../pages/BuscarCuidador';
-// import AvaliarCuidador from '../pages/AvaliarCuidador';
-// import MenuLateral from '../components/MenuLateral';
-
-// const Stack = createNativeStackNavigator();
-
-// export default function Main() {
-//   return (
-//     <Stack.Navigator
-//       initialRouteName="TelaInicialTemporaria"
-//       screenOptions={{ header: () => null }}
-//     >
-//       <Stack.Screen name="TelaInicialTemporaria" component={TelaInicialTemporaria} />
-//       <Stack.Screen name="BuscarCuidador" component={BuscarCuidador} />
-//       <Stack.Screen name="AvaliarCuidador" component={AvaliarCuidador} />
-//       <Stack.Screen name="MenuLateral" component={MenuLateral} />
-//     </Stack.Navigator>
-//   );
-// }
-
 import React from 'react';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 
