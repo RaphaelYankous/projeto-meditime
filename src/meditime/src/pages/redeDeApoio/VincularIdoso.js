@@ -31,7 +31,7 @@ export default function RegistrarIdoso({ navigation }) {
     if (idosoEncontrado) {
       console.log('Idoso encontrado com sucesso:', idosoEncontrado);
 
-      Alert.alert('Sucesso!', `O idoso de e-mail ${email} foi vinculado à sua rede de apoio`);
+      Alert.alert('Sucesso!', `O idoso de e-mail ${email} foi vinculado à sua rede de apoio.`);
       navigation.navigate('RedeDeApoioLista');
       return;
     }
@@ -50,9 +50,14 @@ export default function RegistrarIdoso({ navigation }) {
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.containerFormulario}>
-            <Text style={styles.titulo}>Busque um idoso cadastrado</Text>
+            {/* --- SEÇÃO 1: VINCULAR CONTA EXISTENTE --- */}
+            <Text style={styles.titulo}>Vincular conta existente</Text>
+            <Text style={styles.subtitulo}>
+              O idoso já possui o MediTime instalado? Insira o e-mail dele abaixo para adicioná-lo à
+              sua rede.
+            </Text>
 
-            <Text style={styles.label}>Insira o e-mail do idoso que deseja vincular</Text>
+            <Text style={styles.label}>E-mail do idoso</Text>
             <TextInput
               style={styles.input}
               placeholder="nome@exemplo.com"
@@ -69,19 +74,31 @@ export default function RegistrarIdoso({ navigation }) {
               contentStyle={styles.contentBotao}
               labelStyle={styles.textoBotaoPaper}
             >
-              Vincular
+              Vincular Idoso
             </Button>
 
-            <Text style={styles.titulo}>Ou cadastre uma nova conta</Text>
+            {/* --- DIVISOR VISUAL --- */}
+            <View style={styles.containerDivisor}>
+              <View style={styles.linhaDivisora} />
+              <Text style={styles.textoDivisor}>OU</Text>
+              <View style={styles.linhaDivisora} />
+            </View>
+
+            {/* --- SEÇÃO 2: CADASTRAR NOVA CONTA --- */}
+            <Text style={styles.tituloSecundario}>O idoso ainda não tem conta?</Text>
+            <Text style={styles.subtitulo}>
+              Crie um novo perfil para ele e gerencie as medicações de forma integrada.
+            </Text>
+
             <Button
               mode="outlined"
-              textColor="#2e9cdc"
+              textColor="#33A1DD" // Usando o azul padrão do seu app
               onPress={() => navigation.navigate('CadastrarIdoso')}
               style={styles.buttonSecondary}
               contentStyle={styles.contentBotao}
               labelStyle={styles.textoBotaoPaper}
             >
-              Cadastrar Idoso
+              Cadastrar Novo Idoso
             </Button>
           </View>
         </ScrollView>
@@ -101,10 +118,23 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   titulo: {
-    fontSize: 22,
+    fontSize: 24,
     fontWeight: 'bold',
     color: '#333',
+    marginBottom: 8,
+  },
+  tituloSecundario: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#333',
+    marginBottom: 8,
+    textAlign: 'center',
+  },
+  subtitulo: {
+    fontSize: 14,
+    color: '#666',
     marginBottom: 25,
+    lineHeight: 20,
   },
   label: {
     fontSize: 14,
@@ -121,36 +151,18 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#E1E8ED',
   },
-  containerSwitch: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    backgroundColor: '#F0F5F9',
-    padding: 16,
-    borderRadius: 12,
-    marginBottom: 25,
-    borderWidth: 1,
-    borderColor: '#E1E8ED',
-  },
-  switchTextoContainer: {
-    flex: 1,
-    paddingRight: 10,
-  },
-  switchLabel: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
-  },
-  switchDescricao: {
-    fontSize: 12,
-    color: '#666',
-    marginTop: 4,
-  },
   botaoPaper: {
     backgroundColor: '#33A1DD',
     borderRadius: 12,
     marginTop: 10,
     elevation: 2,
+  },
+  buttonSecondary: {
+    borderRadius: 12,
+    elevation: 0,
+    borderColor: '#33A1DD',
+    borderWidth: 2,
+    backgroundColor: '#ffffff',
   },
   contentBotao: {
     height: 58,
@@ -162,11 +174,21 @@ const styles = StyleSheet.create({
     textTransform: 'none',
     marginHorizontal: 10,
   },
-  buttonSecondary: {
-    borderRadius: 12,
-    marginTop: 10,
-    elevation: 2,
-    borderColor: '#2e9cdc',
-    backgroundColor: '#ffffff',
+  // Estilos do novo divisor
+  containerDivisor: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginVertical: 40, // Espaço generoso antes e depois
+  },
+  linhaDivisora: {
+    flex: 1,
+    height: 1,
+    backgroundColor: '#E1E8ED',
+  },
+  textoDivisor: {
+    marginHorizontal: 15,
+    color: '#888',
+    fontWeight: 'bold',
+    fontSize: 14,
   },
 });

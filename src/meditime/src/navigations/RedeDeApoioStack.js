@@ -38,7 +38,7 @@ export default function RedeDeApoioStack() {
           headerRight: () =>
             user.perfil !== 'idoso' ? (
               <TouchableOpacity
-                onPress={() => navigation.navigate('CadastrarIdoso')}
+                onPress={() => navigation.navigate('VincularIdoso')}
                 style={{
                   marginLeft: 4,
                   marginRight: 4,
