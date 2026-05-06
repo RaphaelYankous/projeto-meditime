@@ -3,13 +3,16 @@ import { NavigationContainer } from '@react-navigation/native';
 
 import UserProvider from './src/contexts/UserContext';
 import Routes from './src/navigations/Routes';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 export default function App() {
   return (
     <UserProvider>
-      <NavigationContainer>
-        <Routes />
-      </NavigationContainer>
+      <SafeAreaProvider>
+        <NavigationContainer>
+          <Routes />
+        </NavigationContainer>
+      </SafeAreaProvider>
     </UserProvider>
   );
 }

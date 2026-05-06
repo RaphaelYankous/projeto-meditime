@@ -3,50 +3,37 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import RedeDeApoioIndex from '../pages/redeDeApoio/RedeDeApoioIndex';
 import CadastrarIdoso from '../pages/redeDeApoio/CadastrarIdoso';
 import VincularIdoso from '../pages/redeDeApoio/VincularIdoso';
-import { TouchableOpacity } from 'react-native';
-import { Icon } from 'react-native-paper';
 import { useUser } from '../contexts/UserContext';
+import CustomHeader from '../components/CustomHeader';
+import HeaderAvatarButton from '../components/HeaderAvatarButton';
+import HeaderRightButton from '../components/HeaderRightButton';
 
 const Stack = createNativeStackNavigator();
 
-export default function RedeDeApoioStack() {
+export default function RedeDeApoioStack({ navigation }) {
   const { user } = useUser();
   return (
     <Stack.Navigator
-      initialRouteName="RedeDeApoioLista"
-      screenOptions={({ navigation }) => ({
-        headerBackButtonDisplayMode: 'minimal',
-      })}
+      initialRouteName="RedeDeApoioIndex"
+      screenOptions={{
+        header: (props) => <CustomHeader {...props} />,
+      }}
     >
       <Stack.Screen
-        name="RedeDeApoioLista"
+        name="RedeDeApoioIndex"
         component={RedeDeApoioIndex}
-        options={({ navigation }) => ({
+        options={() => ({
           title: 'Rede de Apoio',
-          headerLeft: () => (
-            <TouchableOpacity
-              onPress={() => navigation.openDrawer()}
-              style={{
-                marginLeft: 4,
-                marginRight: 4,
-              }}
-            >
-              <Icon source="menu" size={28} />
-            </TouchableOpacity>
-          ),
-
           headerRight: () =>
             user.perfil !== 'idoso' ? (
-              <TouchableOpacity
-                onPress={() => navigation.navigate('VincularIdoso')}
-                style={{
-                  marginLeft: 4,
-                  marginRight: 4,
-                }}
-              >
-                <Icon source="account-plus" size={28} />
-              </TouchableOpacity>
-            ) : null,
+              <HeaderRightButton
+                telaDestino="VincularIdoso"
+                icone="account-plus"
+                navigation={navigation}
+              />
+            ) : (
+              <HeaderAvatarButton />
+            ),
         })}
       />
       <Stack.Screen
