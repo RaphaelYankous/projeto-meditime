@@ -5,6 +5,7 @@ import TelaInicialTemporaria from '../pages/TelaInicialTemporaria';
 import BuscarCuidador from '../pages/BuscarCuidador';
 import AvaliarCuidador from '../pages/AvaliarCuidador';
 import Consultas from '../pages/Consultas';
+import Medicamento from '../pages/CadastrarMedicamento';
 import MenuLateral from '../components/MenuLateral';
 import RedeDeApoioStack from './RedeDeApoioStack';
 import CustomHeader from '../components/CustomHeader';
@@ -40,6 +41,15 @@ export default function Main() {
         component={AvaliarCuidador}
         options={{
           title: 'Avaliar Cuidador',
+          header: (props) => <CustomHeader {...props} />,
+          headerRight: () => <HeaderAvatarButton />,
+        }}
+      />
+      <Drawer.Screen
+        name="CadastrarMedicamento"
+        component={Medicamento}
+        options={{
+         title: 'Medicamentos',
           header: (props) => <CustomHeader {...props} />,
           headerRight: () => <HeaderAvatarButton />,
         }}
