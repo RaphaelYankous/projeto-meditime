@@ -7,6 +7,8 @@ import AvaliarCuidador from '../pages/AvaliarCuidador';
 import Consultas from '../pages/Consultas';
 import MenuLateral from '../components/MenuLateral';
 import RedeDeApoioStack from './RedeDeApoioStack';
+// Importação do seu módulo seguindo o padrão do grupo
+import SinaisVitaisStack from './SinaisVitaisStack';
 
 const Drawer = createDrawerNavigator();
 
@@ -30,6 +32,17 @@ export default function Main() {
           title: 'Buscar Cuidador',
         }}
       />
+      
+      {/* Adição do seu módulo de Sinais Vitais no padrão Drawer + Stack */}
+      <Drawer.Screen
+        name="SinaisVitais"
+        component={SinaisVitaisStack}
+        options={{
+          title: 'Sinais Vitais',
+          headerShown: false, // Mantendo o padrão de telas Stack que gerenciam o próprio header[cite: 3]
+        }}
+      />
+
       <Drawer.Screen
         name="AvaliarCuidador"
         component={AvaliarCuidador}
@@ -45,7 +58,7 @@ export default function Main() {
           headerShown: false,
         }}
       />
-           <Drawer.Screen
+      <Drawer.Screen
         name="Consultas"
         component={Consultas}
         options={{ title: 'Consultas' }}  

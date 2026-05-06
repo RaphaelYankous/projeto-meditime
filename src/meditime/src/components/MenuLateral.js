@@ -3,6 +3,7 @@ import { View, StyleSheet } from 'react-native';
 import { Drawer } from 'react-native-paper';
 
 export default function MenuLateral({ navigation, state }) {
+  // Mantém a lógica do grupo para identificar qual aba está ativa
   const rotaAtual = state ? state.routeNames[state.index] : '';
 
   return (
@@ -27,6 +28,14 @@ export default function MenuLateral({ navigation, state }) {
           label="Avaliar Cuidador"
           active={rotaAtual === 'AvaliarCuidador'}
           onPress={() => navigation.navigate('AvaliarCuidador')}
+        />
+
+        {/* Módulo de Sinais Vitais integrado ao padrão do grupo */}
+        <Drawer.Item
+          icon="heart-pulse"
+          label="Sinais Vitais"
+          active={rotaAtual === 'SinaisVitais'}
+          onPress={() => navigation.navigate('SinaisVitais')}
         />
 
         <Drawer.Item
