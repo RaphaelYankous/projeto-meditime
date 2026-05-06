@@ -45,11 +45,7 @@ export default function Main() {
           headerShown: false,
         }}
       />
-           <Drawer.Screen
-        name="Consultas"
-        component={Consultas}
-        options={{ title: 'Consultas' }}  
-      />
+      <Drawer.Screen name="Consultas" component={Consultas} options={{ title: 'Consultas' }} />
     </Drawer.Navigator>
   );
 }
