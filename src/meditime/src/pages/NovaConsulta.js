@@ -34,7 +34,7 @@ export default function NovaConsulta({ navigation }) {
          <TouchableOpacity
             style={styles.topBarBtn}
             activeOpacity={0.7}
-            onPress={() => navigation.navigate('TelaInicialTemporaria')}
+            onPress={() => navigation.navigate('MinhasConsultas')}
          >
             <Text style={styles.topBarIcon}>←</Text>
           </TouchableOpacity>
