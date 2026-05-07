@@ -17,23 +17,23 @@ export default function MenuLateral({ navigation, state }) {
           onPress={() => navigation.navigate('TelaInicialTemporaria')}
         />
 
-        {user?.perfil === 'idoso' || user?.perfil === 'familiar' ? (
-          <>
-          <Drawer.Item
-            icon="account-search"
-            label="Buscar Cuidador"
-            active={rotaAtual === 'BuscarCuidador'}
-            onPress={() => navigation.navigate('BuscarCuidador')}
-          />
+    { (user?.perfil === 'idoso' || user?.perfil === 'familiar') && (
+      <>
+        <Drawer.Item
+          icon="account-search"
+          label="Buscar Cuidador"
+          active={rotaAtual === 'BuscarCuidador'}
+          onPress={() => navigation.navigate('BuscarCuidador')}
+        />
 
         <Drawer.Item
           icon="star"
           label="Avaliar Cuidador"
           active={rotaAtual === 'AvaliarCuidador'}
           onPress={() => navigation.navigate('AvaliarCuidador')}
-         />
-         </>
-        ) : null}
+        />
+      </>
+    )}
 
 
         
