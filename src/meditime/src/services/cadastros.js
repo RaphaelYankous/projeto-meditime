@@ -2,11 +2,9 @@ export const usuarios = [
   {
     id: 1,
     nome: 'Kelven Silva',
-    especialidade: '',
     email: 'kelven@gmail.com',
     senha: '123@mudar',
     perfil: 'familiar',
-    avaliacao: 5,
     foto: 'https://i.pravatar.cc/150?u=2'
   },
   {
@@ -25,8 +23,6 @@ export const usuarios = [
     email: 'julio@gmail.com',
     senha: '123@mudar',
     perfil: 'idoso',
-    avaliacao: 5,
-    especialidade: '',
     foto: 'https://media-gru2-1.cdn.whatsapp.net/v/t61.24694-24/605183380_1422397465999736_3131256042171248295_n.jpg?ccb=11-4&oh=01_Q5Aa4gFf8YUV5W3dOirLs4vhmqShWZ4evFsVMVyRn0lK40zqJA&oe=6A087C97&_nc_sid=5e03e0&_nc_cat=103'
   },
   {
@@ -35,8 +31,6 @@ export const usuarios = [
     email: 'joao@gmail.com',
     senha: '123@mudar',
     perfil: 'idoso',
-    avaliacao: 4.9 ,
-    especialidade: 'cuidador',
     foto: 'https://i.pravatar.cc/150?u=5'
   },
   {

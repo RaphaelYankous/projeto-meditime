@@ -7,8 +7,6 @@ export default function MenuLateral({ navigation, state }) {
   const { user } = useUser();
   const rotaAtual = state ? state.routeNames[state.index] : '';
 
-  const PerfilCuidador = user?.perfil === 'cuidador' || user?.perfil === 'familiar';
-
   return (
     <View style={styles.container}>
       <Drawer.Section title="MediTime Menu" style={styles.section}>
@@ -19,22 +17,26 @@ export default function MenuLateral({ navigation, state }) {
           onPress={() => navigation.navigate('TelaInicialTemporaria')}
         />
 
-        {PerfilCuidador ? (
+        {user?.perfil === 'idoso' || user?.perfil === 'familiar' ? (
+          <>
           <Drawer.Item
             icon="account-search"
             label="Buscar Cuidador"
             active={rotaAtual === 'BuscarCuidador'}
             onPress={() => navigation.navigate('BuscarCuidador')}
           />
-        ) : null}
 
         <Drawer.Item
           icon="star"
           label="Avaliar Cuidador"
           active={rotaAtual === 'AvaliarCuidador'}
           onPress={() => navigation.navigate('AvaliarCuidador')}
-        />
+         />
+         </>
+        ) : null}
 
+
+        
         <Drawer.Item
           icon="account-group"
           label="Rede de Apoio"
