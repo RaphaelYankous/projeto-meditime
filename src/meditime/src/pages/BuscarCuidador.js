@@ -4,12 +4,12 @@ import { Searchbar, Avatar, Button, Provider as PaperProvider } from 'react-nati
 import { usuarios } from '../services/cadastros'
 
 export default function BuscaCuidadores({ navigation }) {
-  const [searchQuery, setSearchQuery] = useState('');
   const perfilCuidadores = usuarios.filter(user => user.perfil == 'cuidador')
+  const [textoBusca, settextoBusca] = useState('');
   const [listaFiltrada, setListaFiltrada] = useState(perfilCuidadores);
 
   const onChangeSearch = query => {
-    setSearchQuery(query);
+    settextoBusca(query);
     const dadosFiltrados = perfilCuidadores.filter(item =>
       item.nome.toLowerCase().includes(query.toLowerCase()) ||
       item.especialidade.toLowerCase().includes(query.toLowerCase())
@@ -42,7 +42,7 @@ export default function BuscaCuidadores({ navigation }) {
         <Searchbar
           placeholder="Buscar por nome ou especialidade"
           onChangeText={onChangeSearch}
-          value={searchQuery}
+          value={textoBusca}
           style={estilos.searchbar}
           inputStyle={{fontSize: 16}}
           iconColor="#33A1DD"

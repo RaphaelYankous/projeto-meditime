@@ -1,9 +1,13 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { Drawer } from 'react-native-paper';
+import { useUser } from '../contexts/UserContext';
 
 export default function MenuLateral({ navigation, state }) {
+  const { user } = useUser();
   const rotaAtual = state ? state.routeNames[state.index] : '';
+
+  const PerfilCuidador = user?.perfil === 'cuidador' || user?.perfil === 'familiar';
 
   return (
     <View style={styles.container}>
@@ -15,12 +19,14 @@ export default function MenuLateral({ navigation, state }) {
           onPress={() => navigation.navigate('TelaInicialTemporaria')}
         />
 
-        <Drawer.Item
-          icon="account-search"
-          label="Buscar Cuidador"
-          active={rotaAtual === 'BuscarCuidador'}
-          onPress={() => navigation.navigate('BuscarCuidador')}
-        />
+        {PerfilCuidador ? (
+          <Drawer.Item
+            icon="account-search"
+            label="Buscar Cuidador"
+            active={rotaAtual === 'BuscarCuidador'}
+            onPress={() => navigation.navigate('BuscarCuidador')}
+          />
+        ) : null}
 
         <Drawer.Item
           icon="star"
@@ -54,6 +60,5 @@ const styles = StyleSheet.create({
   },
   section: {
     paddingHorizontal: 10,
-    fontSize: 20,
   },
 });
