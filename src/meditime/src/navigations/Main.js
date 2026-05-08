@@ -7,8 +7,13 @@ import AvaliarCuidador from '../pages/AvaliarCuidador';
 import Consultas from '../pages/Consultas';
 import MenuLateral from '../components/MenuLateral';
 import RedeDeApoioStack from './RedeDeApoioStack';
+<<<<<<< HEAD
 // Importação do seu módulo seguindo o padrão do grupo
 import SinaisVitaisStack from './SinaisVitaisStack';
+=======
+import CustomHeader from '../components/CustomHeader';
+import HeaderAvatarButton from '../components/HeaderAvatarButton';
+>>>>>>> main
 
 const Drawer = createDrawerNavigator();
 
@@ -22,7 +27,8 @@ export default function Main() {
         name="TelaInicialTemporaria"
         component={TelaInicialTemporaria}
         options={{
-          title: 'Início',
+          header: (props) => <CustomHeader {...props} />,
+          headerRight: () => <HeaderAvatarButton />,
         }}
       />
       <Drawer.Screen
@@ -30,6 +36,8 @@ export default function Main() {
         component={BuscarCuidador}
         options={{
           title: 'Buscar Cuidador',
+          header: (props) => <CustomHeader {...props} />,
+          headerRight: () => <HeaderAvatarButton />,
         }}
       />
       
@@ -48,6 +56,8 @@ export default function Main() {
         component={AvaliarCuidador}
         options={{
           title: 'Avaliar Cuidador',
+          header: (props) => <CustomHeader {...props} />,
+          headerRight: () => <HeaderAvatarButton />,
         }}
       />
       <Drawer.Screen
@@ -58,11 +68,15 @@ export default function Main() {
           headerShown: false,
         }}
       />
+<<<<<<< HEAD
       <Drawer.Screen
         name="Consultas"
         component={Consultas}
         options={{ title: 'Consultas' }}  
       />
+=======
+      <Drawer.Screen name="Consultas" component={Consultas} options={{ title: 'Consultas' }} />
+>>>>>>> main
     </Drawer.Navigator>
   );
 }

@@ -9,7 +9,7 @@ import {
   Platform,
   Alert,
 } from 'react-native';
-import { Button, Switch, PaperProvider } from 'react-native-paper';
+import { Button, PaperProvider } from 'react-native-paper';
 
 export default function RegistrarIdoso({ navigation }) {
   const [nome, setNome] = useState('');
@@ -17,7 +17,7 @@ export default function RegistrarIdoso({ navigation }) {
   const [telefone, setTelefone] = useState('');
   const [endereco, setEndereco] = useState('');
   const [dataNascimento, setDataNascimento] = useState('');
-  const [assistido, setAssistido] = useState(false);
+  const [assistido] = useState(true); // Um idoso SEMPRE será assistido quando cadastrado por terceiros
 
   const handleCadastro = () => {
     if (
@@ -101,18 +101,6 @@ export default function RegistrarIdoso({ navigation }) {
               onChangeText={setDataNascimento}
             />
 
-            <Text style={styles.label}>Configuração de Autonomia</Text>
-            <View style={styles.containerSwitch}>
-              <View style={styles.switchTextoContainer}>
-                <Text style={styles.switchLabel}>Idoso Assistido</Text>
-                <Text style={styles.switchDescricao}>
-                  Requer terceiros para registrar medicamentos, consultas e gerenciar a própria
-                  conta.
-                </Text>
-              </View>
-              <Switch value={assistido} onValueChange={setAssistido} color="#33A1DD" />
-            </View>
-
             <Button
               mode="contained"
               onPress={handleCadastro}
@@ -120,7 +108,7 @@ export default function RegistrarIdoso({ navigation }) {
               contentStyle={styles.contentBotao}
               labelStyle={styles.textoBotaoPaper}
             >
-              Finalizar Registro
+              Configurar Botão de Pânico
             </Button>
           </View>
         </ScrollView>

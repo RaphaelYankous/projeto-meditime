@@ -1,9 +1,14 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { Drawer } from 'react-native-paper';
+import { useUser } from '../contexts/UserContext';
 
 export default function MenuLateral({ navigation, state }) {
+<<<<<<< HEAD
   // Mantém a lógica do grupo para identificar qual aba está ativa
+=======
+  const { user } = useUser();
+>>>>>>> main
   const rotaAtual = state ? state.routeNames[state.index] : '';
 
   return (
@@ -16,6 +21,8 @@ export default function MenuLateral({ navigation, state }) {
           onPress={() => navigation.navigate('TelaInicialTemporaria')}
         />
 
+    { (user?.perfil === 'idoso' || user?.perfil === 'familiar') && (
+      <>
         <Drawer.Item
           icon="account-search"
           label="Buscar Cuidador"
@@ -29,7 +36,10 @@ export default function MenuLateral({ navigation, state }) {
           active={rotaAtual === 'AvaliarCuidador'}
           onPress={() => navigation.navigate('AvaliarCuidador')}
         />
+      </>
+    )}
 
+<<<<<<< HEAD
         {/* Módulo de Sinais Vitais integrado ao padrão do grupo */}
         <Drawer.Item
           icon="heart-pulse"
@@ -38,6 +48,10 @@ export default function MenuLateral({ navigation, state }) {
           onPress={() => navigation.navigate('SinaisVitais')}
         />
 
+=======
+
+        
+>>>>>>> main
         <Drawer.Item
           icon="account-group"
           label="Rede de Apoio"
@@ -63,6 +77,5 @@ const styles = StyleSheet.create({
   },
   section: {
     paddingHorizontal: 10,
-    fontSize: 20,
   },
 });
