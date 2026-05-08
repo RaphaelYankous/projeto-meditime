@@ -10,7 +10,7 @@ import HeaderRightButton from '../components/HeaderRightButton';
 
 const Stack = createNativeStackNavigator();
 
-export default function RedeDeApoioStack({ navigation }) {
+export default function RedeDeApoioStack() {
   const { user } = useUser();
   return (
     <Stack.Navigator
@@ -22,7 +22,7 @@ export default function RedeDeApoioStack({ navigation }) {
       <Stack.Screen
         name="RedeDeApoioIndex"
         component={RedeDeApoioIndex}
-        options={() => ({
+        options={({ navigation }) => ({
           title: 'Rede de Apoio',
           headerRight: () =>
             user.perfil !== 'idoso' ? (

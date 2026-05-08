@@ -28,24 +28,6 @@ export default function NovaConsulta({ navigation }) {
   return (
     <SafeAreaView style={styles.safeArea}>
 
-      {/* ── Top App Bar ── */}
-      <View style={styles.topBar}>
-        <View style={styles.topBarLeft}>
-         <TouchableOpacity
-            style={styles.topBarBtn}
-            activeOpacity={0.7}
-            onPress={() => navigation.navigate('TelaInicialTemporaria')}
-         >
-            <Text style={styles.topBarIcon}>←</Text>
-          </TouchableOpacity>
-          <Text style={styles.topBarTitle}>Nova Consulta</Text>
-        </View>
-        <TouchableOpacity style={styles.topBarBtn} activeOpacity={0.7}>
-          <Text style={[styles.topBarIcon, styles.sosIconSmall]}>✚</Text>
-        </TouchableOpacity>
-      </View>
-      <View style={styles.topBarDivider} />
-
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
@@ -196,42 +178,6 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: "#f6f7f8",
-  },
-
-  /* ── Top Bar ── */
-  topBar: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    backgroundColor: "#ffffff",
-    paddingHorizontal: 20,
-    paddingVertical: 14,
-  },
-  topBarLeft: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-  },
-  topBarBtn: {
-    padding: 4,
-  },
-  topBarIcon: {
-    fontSize: 28,
-    color: PRIMARY,
-    fontWeight: "700",
-  },
-  sosIconSmall: {
-    color: PRIMARY,
-  },
-  topBarTitle: {
-    fontSize: 28,
-    fontWeight: "900",
-    color: "#0369a1",
-    letterSpacing: -0.5,
-  },
-  topBarDivider: {
-    height: 4,
-    backgroundColor: "#f1f5f9",
   },
 
   /* ── Scroll ── */
