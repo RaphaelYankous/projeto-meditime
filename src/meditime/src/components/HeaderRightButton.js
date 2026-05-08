@@ -2,7 +2,7 @@ import React from 'react';
 import { TouchableOpacity } from 'react-native';
 import { Icon } from 'react-native-paper';
 
-export default function HeaderRightButton({ profileImage, navigation, telaDestino, icone }) {
+export default function HeaderRightButton({ navigation, telaDestino, icone }) {
   return (
     <TouchableOpacity
       onPress={() => navigation.navigate(telaDestino)}
