@@ -45,10 +45,10 @@ export default function MenuLateral({ navigation, state }) {
         />
 
         <Drawer.Item
-          icon="calendar-plus"
-          label="Consultas"
-          active={rotaAtual === 'Consultas'}
-          onPress={() => navigation.navigate('Consultas')}
+          icon="calendar-month"
+          label="Minhas Consultas"
+          active={rotaAtual === 'MinhasConsultas'}
+          onPress={() => navigation.navigate('MinhasConsultas')}
         />
       </Drawer.Section>
     </View>

@@ -4,9 +4,9 @@ import { createDrawerNavigator } from '@react-navigation/drawer';
 import TelaInicialTemporaria from '../pages/TelaInicialTemporaria';
 import BuscarCuidador from '../pages/BuscarCuidador';
 import AvaliarCuidador from '../pages/AvaliarCuidador';
-import Consultas from '../pages/Consultas';
 import MenuLateral from '../components/MenuLateral';
 import RedeDeApoioStack from './RedeDeApoioStack';
+import ConsultaStack from './ConsultaStack';
 import CustomHeader from '../components/CustomHeader';
 import HeaderAvatarButton from '../components/HeaderAvatarButton';
 
@@ -48,11 +48,16 @@ export default function Main() {
         name="RedeDeApoio"
         component={RedeDeApoioStack}
         options={{
-          title: 'Rede de Apoio',
           headerShown: false,
         }}
       />
-      <Drawer.Screen name="Consultas" component={Consultas} options={{ title: 'Consultas' }} />
+      <Drawer.Screen
+        name="MinhasConsultas"
+        component={ConsultaStack}
+        options={{
+          headerShown: false,
+        }}
+      />
     </Drawer.Navigator>
   );
 }
