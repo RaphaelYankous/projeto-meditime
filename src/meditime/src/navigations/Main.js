@@ -9,6 +9,7 @@ import RedeDeApoioStack from './RedeDeApoioStack';
 import ConsultaStack from './ConsultaStack';
 import CustomHeader from '../components/CustomHeader';
 import HeaderAvatarButton from '../components/HeaderAvatarButton';
+import ConfigPanico from '../pages/ConfigPanico';
 
 const Drawer = createDrawerNavigator();
 
@@ -54,6 +55,13 @@ export default function Main() {
       <Drawer.Screen
         name="MinhasConsultas"
         component={ConsultaStack}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Drawer.Screen
+        name="ConfigPanico"
+        component={ConfigPanico}
         options={{
           headerShown: false,
         }}
