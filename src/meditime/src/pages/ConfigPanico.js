@@ -19,7 +19,7 @@ export default function ConfigPanico({ navigation, route }) {
   const { setUser, setSigned } = useUser();
   const handleConcluir = () => {
     Alert.alert('Sucesso!', 'Configurações do botão de pânico salvas.');
-    navigation.goBack();
+    navigation.navigate('HomePageIdoso'); //mudei para tela do idoso ao inves do go back. #########
 
     if (contexto === 'onboard') {
       Alert.alert('Sucesso!', 'Configurações do botão de pânico salvas.');
@@ -29,7 +29,7 @@ export default function ConfigPanico({ navigation, route }) {
     } else if (contexto === 'editarPerfil') {
       // nome editar perfil  ##########
       Alert.alert('Sucesso!', 'Configurações do botão de pânico atualizadas.');
-      navigation.goBack();
+      navigation.navigate('HomePageIdoso'); //mudei para tela do idoso ao inves do go back. #########
     }
   };
 

@@ -10,6 +10,8 @@ import ConsultaStack from './ConsultaStack';
 import CustomHeader from '../components/CustomHeader';
 import HeaderAvatarButton from '../components/HeaderAvatarButton';
 import ConfigPanico from '../pages/ConfigPanico';
+import HomePageIdoso from '../pages/HomePageIdoso';
+import AtivacaoPanico from '../pages/AtivacaoPanico';
 
 const Drawer = createDrawerNavigator();
 
@@ -65,6 +67,16 @@ export default function Main() {
         options={{
           headerShown: false,
         }}
+      />
+      <Drawer.Screen
+        name="HomePageIdoso"
+        component={HomePageIdoso}
+        options={{ headerShown: false }}
+      />
+      <Drawer.Screen
+        name="AtivacaoPanico"
+        component={AtivacaoPanico}
+        options={{ headerShown: false }}
       />
     </Drawer.Navigator>
   );
