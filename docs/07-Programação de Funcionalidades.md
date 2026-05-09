@@ -16,10 +16,12 @@ Esta tela permite o registro de novos usuários na plataforma, permitindo a esco
 
 ### 1.2 Cadastro de Medicamentos com Foto e Horário (RF-002)
 Interface para inserção de medicamentos detalhando nome, dosagem, horários e captura de imagem do frasco.
-<p align="center">
-  <img width="406" height="709" alt="image" src="https://github.com/user-attachments/assets/7bb12080-9370-4eeb-be62-b52fb2717d4f" />
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/904b8ef8-490a-40c7-aac1-38b9e3c885aa" width="200" /> &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/0a6cd540-bd9f-4652-942c-80375dbd0403" width="200" /> &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/467bbdce-ad2d-4825-bb6f-6821399916c7" width="200" />
+</div>
 
-</p>
 
 ### 1.3 Alarmes Persistentes e Função Soneca (RF-003)
 Sistema de alertas sonoros com interface dedicada que exige interação para silenciar ou ativar a soneca.
