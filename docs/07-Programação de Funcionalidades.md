@@ -8,9 +8,9 @@ Este documento descreve as funcionalidades implementadas, os artefatos de códig
 
 ### 1.1 Tela de Cadastro / Criar Conta (RF-001)
 Esta tela permite o registro de novos usuários na plataforma, permitindo a escolha entre os perfis: Idoso, Familiar e Cuidador.
-<p align="center">
-  <img width="319" height="677" alt="Tela de Cadastro" src="https://github.com/user-attachments/assets/c54100ca-629d-407f-96a3-a6cfa7ec0b32" />
-</p>
+<div align="center">
+  <img width="371" height="816" alt="image" src="https://github.com/user-attachments/assets/cf0e3097-eb89-4587-8a26-8d8d1f052619" />
+</div>
 
 * **Instruções de acesso:** Clique em "Criar agora" na tela de login e preencha os dados.
 
@@ -31,7 +31,7 @@ Sistema de alertas sonoros com interface dedicada que exige interação para sil
 ### 1.4 Dashboard e Confirmação de Ingestão (RF-004)
 Painel central onde o idoso visualiza os próximos remédios e realiza a confirmação simplificada da ingestão.
 <p align="center">
-  <img width="333" height="664" alt="Dashboard" src="https://github.com/user-attachments/assets/558d920c-df74-4963-93fb-9dbfccfed44f" />
+  <img width="367" height="809" alt="image" src="https://github.com/user-attachments/assets/76d2f2f8-6040-44bd-99f8-2e818e8ff025" />
 </p>
 
 ### 1.5 Notificação de Omissão para Rede de Apoio (RF-005, RF-008)
@@ -54,9 +54,9 @@ Registro completo de ingestão e monitoramento de sinais como pressão e glicemi
 
 ### 1.8 Busca e Perfil de Cuidadores (RF-009, RF-010, RF-017)
 Marketplace com mapa interativo para localização de cuidadores próximos, exibindo qualificações e filtros.
-<p align="center">
-  <img width="436" height="688" alt="image" src="https://github.com/user-attachments/assets/3777c265-f0f9-40fa-a529-b4e659418491" />
-</p>
+<div align="center">
+<img width="368" height="812" alt="image" src="https://github.com/user-attachments/assets/9c517ebf-2336-47de-b2e3-7370208638f8" />
+</div>
 
 ### 1.9 Controle de Estoque e Insumos (RF-014)
 Gestão de quantidades de medicamentos com disparo de notificações para baixo estoque.
@@ -64,13 +64,8 @@ Gestão de quantidades de medicamentos com disparo de notificações para baixo 
   <img width="350" height="741" alt="Controle de Estoque" src="https://github.com/user-attachments/assets/cc531a31-d997-4570-885b-ec0d825db157" />
 </p>
 
-### 1.10 Relatório de Adesão em PDF (RF-011)
-Visão analítica de adesão ao tratamento com funcionalidade de exportação para PDF.
-<p align="center">
-  <img width="330" height="673" alt="Relatório Mensal" src="https://github.com/user-attachments/assets/9c506a17-5903-42e2-8644-7fc44cfd44ce" />
-</p>
 
-### 1.11 Agenda Médica e Assinaturas (RF-015, RF-016)
+### 1.10 Agenda Médica e Assinaturas (RF-015, RF-016)
 Registro de consultas médicas e sistema de assinatura mensal para prestadores de serviço.
 <p align="center">
   <img width="433" height="684" alt="image" src="https://github.com/user-attachments/assets/57e2f05b-0505-4538-ab42-f12d79376f7e" />
