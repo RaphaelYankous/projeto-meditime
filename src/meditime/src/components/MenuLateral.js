@@ -36,7 +36,20 @@ export default function MenuLateral({ navigation, state }) {
           onPress={() => navigation.navigate('RedeDeApoio')}
         />
 
-        <Drawer.Item
+          <Drawer.Item
+           icon="medical-bag"
+           label="Cadastrar Medicamento"
+           active={rotaAtual === 'CadastrarMedicamento'}
+          onPress={() => navigation.navigate('CadastrarMedicamento')}
+       />
+
+          <Drawer.Item
+          icon="calendar-month"
+          label="Minhas Consultas"
+          active={rotaAtual === 'MinhasConsultas'}
+          onPress={() => navigation.navigate('MinhasConsultas')}
+      />
+          
         />
       </Drawer.Section>
     </View>
