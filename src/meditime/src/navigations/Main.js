@@ -13,13 +13,23 @@ import HeaderAvatarButton from '../components/HeaderAvatarButton';
 import ConfigPanico from '../pages/ConfigPanico';
 import HomePageIdoso from '../pages/HomePageIdoso';
 import AtivacaoPanico from '../pages/AtivacaoPanico';
+import HomePageFamiliar from '../pages/HomePageFamiliar';
+import HomePageCuidador from '../pages/HomePageCuidador';
 import { useUser } from '../contexts/UserContext';
 
 const Drawer = createDrawerNavigator();
 
 export default function Main() {
   const { user } = useUser();
-  const telaInicial = user?.perfil === 'idoso' ? 'HomePageIdoso' : 'TelaInicialTemporaria';
+  let telaInicial = 'TelaInicialTemporaria'; // Tela padrão de segurança
+
+  if (user?.perfil === 'idoso') {
+    telaInicial = 'HomePageIdoso';
+  } else if (user?.perfil === 'familiar') {
+    telaInicial = 'HomePageFamiliar';
+  } else if (user?.perfil === 'cuidador') {
+    telaInicial = 'HomePageCuidador';
+  }
 
   return (
     <Drawer.Navigator
@@ -71,6 +81,24 @@ export default function Main() {
         component={CadastrarMedicamento}
         options={{
           headerShown: false,
+        }}
+      />
+      <Drawer.Screen
+        name="HomePageFamiliar"
+        component={HomePageFamiliar}
+        options={{
+          title: 'MediTime',
+          header: (props) => <CustomHeader {...props} />,
+          headerRight: () => <HeaderAvatarButton />,
+        }}
+      />
+      <Drawer.Screen
+        name="HomePageCuidador"
+        component={HomePageCuidador}
+        options={{
+          title: 'MediTime',
+          header: (props) => <CustomHeader {...props} />,
+          headerRight: () => <HeaderAvatarButton />,
         }}
       />
       <Drawer.Screen
