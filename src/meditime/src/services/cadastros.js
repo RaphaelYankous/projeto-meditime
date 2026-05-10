@@ -31,7 +31,9 @@ export const usuarios = [
     email: 'joao@gmail.com',
     senha: '123@mudar',
     perfil: 'idoso',
-    foto: 'https://i.pravatar.cc/150?u=5'
+    foto: 'https://i.pravatar.cc/150?u=5',
+    botaoPanico: true
+    
   },
   {
     id: 5,

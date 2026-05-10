@@ -17,26 +17,24 @@ export default function MenuLateral({ navigation, state }) {
           onPress={() => navigation.navigate('TelaInicialTemporaria')}
         />
 
-    { (user?.perfil === 'idoso' || user?.perfil === 'familiar') && (
-      <>
-        <Drawer.Item
-          icon="account-search"
-          label="Buscar Cuidador"
-          active={rotaAtual === 'BuscarCuidador'}
-          onPress={() => navigation.navigate('BuscarCuidador')}
-        />
+        {(user?.perfil === 'idoso' || user?.perfil === 'familiar') && (
+          <>
+            <Drawer.Item
+              icon="account-search"
+              label="Buscar Cuidador"
+              active={rotaAtual === 'BuscarCuidador'}
+              onPress={() => navigation.navigate('BuscarCuidador')}
+            />
 
-        <Drawer.Item
-          icon="star"
-          label="Avaliar Cuidador"
-          active={rotaAtual === 'AvaliarCuidador'}
-          onPress={() => navigation.navigate('AvaliarCuidador')}
-        />
-      </>
-    )}
+            <Drawer.Item
+              icon="star"
+              label="Avaliar Cuidador"
+              active={rotaAtual === 'AvaliarCuidador'}
+              onPress={() => navigation.navigate('AvaliarCuidador')}
+            />
+          </>
+        )}
 
-
-        
         <Drawer.Item
           icon="account-group"
           label="Rede de Apoio"
@@ -50,6 +48,14 @@ export default function MenuLateral({ navigation, state }) {
           active={rotaAtual === 'MinhasConsultas'}
           onPress={() => navigation.navigate('MinhasConsultas')}
         />
+        {user?.perfil === 'idoso' && (
+          <Drawer.Item
+            icon="alert-box"
+            label="Editar Botão de pânico"
+            active={rotaAtual === 'ConfigPanico'}
+            onPress={() => navigation.navigate('ConfigPanico', { contexto: 'editarPerfil' })}
+          />
+        )}
       </Drawer.Section>
     </View>
   );

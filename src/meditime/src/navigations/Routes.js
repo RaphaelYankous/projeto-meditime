@@ -3,9 +3,16 @@ import React from 'react';
 import { useUser } from '../contexts/UserContext';
 import Main from './Main';
 import Auth from './Auth';
+import ConfigPanico from '../pages/ConfigPanico';
 
 export default function Routes() {
-  const { signed } = useUser();
+  const { user, signed } = useUser();
+  if (!signed) {
+    return <Auth />;
+  }
 
-  return <>{signed ? <Main /> : <Auth />}</>;
+  if (user.perfil === 'idoso' && !user.botaoPanico) {
+    return <ConfigPanico route={{ params: {contexto: 'onboard'}}} />; 
+  }
+  return <Main />;
 }
