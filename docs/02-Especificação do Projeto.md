@@ -72,7 +72,6 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 | Idoso | Visualizar meu relatório de adesão à medicação | Acompanhar meu histórico e levar informações precisas ao médico |
 | Idoso | Buscar cuidadores na plataforma | Encontrar profissionais qualificados quando precisar de apoio |
 | Familiar | Me cadastrar na plataforma e cadastrar idosos vinculados | Centralizar o cuidado da família em um só lugar |
-| Familiar | Vincular múltiplos familiares à rede de apoio do idoso | Compartilhar a responsabilidade do monitoramento com outros membros da família |
 | Familiar | Gerenciar os remédios do idoso com nome, dosagem, horário e foto | Garantir que a medicação seja seguida corretamente |
 | Familiar | Ser notificado automaticamente quando o idoso não confirmar uma dose | Agir rapidamente diante de um possível esquecimento |
 | Familiar | Ser alertado quando o estoque de medicamentos do idoso estiver baixo | Providenciar a reposição antes que o remédio acabe |
@@ -167,8 +166,8 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 |RF-004| Permitir a confirmação simples da ingestão do medicamento pelo idoso   | ALTA |
 |RF-005| Notificar automaticamente o familiar em caso de omissão de doses | ALTA | 
 |RF-006| Disponibilizar botão de pânico configurável para emergências  | ALTA |
-|RF-007| Registrar histórico completo de ingestão e sinais vitais (pressão/glicemia) | MÉDIA | 
-|RF-008| Permitir a vinculação de múltiplos familiares à rede de apoio do idoso   | MÉDIA |
+|RF-007| Registrar histórico completo de sinais vitais (pressão/glicemia) | MÉDIA | 
+|RF-008| Registrar histórico completo de ingestão | MÉDIA |
 |RF-009| Permitir a busca de cuidadores com filtros de localização e especialidade | MÉDIA | 
 |RF-010| Exibir perfil do cuidador com qualificações e avaliações   | MÉDIA |
 |RF-011| Emitir relatório de adesão à medicação em PDF para acompanhamento médico| MÉDIA | 
@@ -178,6 +177,7 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 |RF-015| Permitir o registro de consultas médicas (Data, Local e Hora) | BAIXA |
 |RF-016| Implementar sistema de assinatura mensal para prestadores (Modelo de Negócio)   | BAIXA |
 |RF-017| Exibir mapa interativo com localização de cuidadores próximos | BAIXA |
+|RF-010| Permitir que o usuario avalie o cuidador   | BAIXA |
  
 ### Requisitos não Funcionais
 
@@ -189,7 +189,7 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 |RNF-004| Ser compatível com dispositivos móveis iOS e Android (Multiplataforma) |  ALTA | 
 |RNF-005| Entregar notificações críticas com latência máxima de 1 minuto | ALTA | 
 |RNF-006| Processar requisições da interface em no máximo 3 segundos |  MÉDIA | 
-|RNF-007| Suportar autenticação segura em dois fatores para cuidadores e admin | MÉDIA | 
+|RNF-007| Suportar autenticação segura em dois fatores para cuidadores e admin | BAIXA |
 |RNF-008| O código fonte deve seguir padrões de documentação técnica para manutenção |  BAIXA | 
 
 ### Diagrama de Prioridade
