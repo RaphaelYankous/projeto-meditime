@@ -18,7 +18,7 @@ import {
   useSafeAreaInsets,
 } from "react-native-safe-area-context";
 
-export default function NewMedicationScreen() {
+export default function NewMedicationScreen({ navigation }) {
   const [imageUri, setImageUri] = useState(null);
   const [medicineName, setMedicineName] = useState("");
   const [dosage, setDosage] = useState("");
@@ -79,9 +79,12 @@ export default function NewMedicationScreen() {
 
       <View style={styles.topBar}>
         <View style={styles.topBarLeft}>
-          <Pressable style={styles.backButton}>
-            <Ionicons name="arrow-back" size={30} color="#0284c7" />
-          </Pressable>
+          <Pressable
+           style={styles.backButton}
+           onPress={() => navigation.openDrawer()}
+>
+  <Ionicons name="menu" size={32} color="#0284c7" />
+</Pressable>
 
           <Text style={styles.logoText}>MediTime</Text>
         </View>
