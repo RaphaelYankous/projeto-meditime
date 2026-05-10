@@ -17,9 +17,10 @@ import { useUser } from '../contexts/UserContext';
 const Drawer = createDrawerNavigator();
 
 export default function Main() {
-    const { user } = useUser();
-    const telaInicial = user?.perfil === 'idoso' ? 'HomePageIdoso' : 'TelaInicialTemporaria';
-    return (
+  const { user } = useUser();
+  const telaInicial = user?.perfil === 'idoso' ? 'HomePageIdoso' : 'TelaInicialTemporaria';
+
+  return (
     <Drawer.Navigator
       initialRouteName={telaInicial}
       drawerContent={(props) => <MenuLateral {...props} />}
@@ -67,8 +68,17 @@ export default function Main() {
       <Drawer.Screen
         name="ConfigPanico"
         component={ConfigPanico}
-        options={{
-          headerShown: false,
+        options={({ route }) => {
+          const context = route.params?.context;
+          return context === 'onboard'
+            ? {
+                headerShown: false,
+              }
+            : {
+                title: 'Botão de Pânico',
+                header: (props) => <CustomHeader {...props} />,
+                headerRight: () => <HeaderAvatarButton />,
+              };
         }}
       />
       <Drawer.Screen

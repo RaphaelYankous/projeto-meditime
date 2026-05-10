@@ -12,6 +12,8 @@ import {
 import { MaterialIcons } from '@expo/vector-icons';
 import { Button } from 'react-native-paper';
 import { useUser } from '../contexts/UserContext';
+import { CommonActions } from '@react-navigation/native';
+
 export default function ConfigPanico({ navigation, route }) {
   const [acaoPrincipal, setAcaoPrincipal] = useState('samu');
   const [smsAtivo, setSmsAtivo] = useState(true);
@@ -28,6 +30,21 @@ export default function ConfigPanico({ navigation, route }) {
     } else if (contexto === 'cadastroFamiliar') {
       // resgatar idoso com idosoId e registrar config do botão
       Alert.alert('Sucesso!', 'Botão do idoso cadastrado com sucesso.');
+      navigation.dispatch(
+        CommonActions.reset({
+          index: 0,
+          routes: [
+            {
+              name: 'RedeDeApoio',
+              state: {
+                routes: [
+                  { name: 'RedeDeApoioIndex' }
+                ],
+              },
+            },
+          ],
+        })
+      );
     } else if (contexto === 'editarPerfil') {
       // resgatar idoso com idosoId e registrar config do botão
       // nome editar perfil  ##########
@@ -136,16 +153,17 @@ export default function ConfigPanico({ navigation, route }) {
             <MaterialIcons name="check-circle" size={32} color="white" />
           </TouchableOpacity>
         </View>
-
-        <Button
-          mode="contained"
-          onPress={() => {
-            setUser(''); // Limpa o contexto de usuario ao deslogar
-            setSigned(false);
-          }}
-        >
-          Sair
-        </Button>
+        {contexto === 'onboard' && (
+          <Button
+            mode="contained"
+            onPress={() => {
+              setUser(''); // Limpa o contexto de usuario ao deslogar
+              setSigned(false);
+            }}
+          >
+            Sair
+          </Button>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
