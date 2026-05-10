@@ -45,7 +45,7 @@ Sistema automático que notifica familiares vinculados caso uma dose não seja c
 ### 1.6 Botão de Pânico e Ocorrências Críticas (RF-006, RF-013)
 Interface de emergência configurável e registro de eventos críticos como quedas ou mal-estar súbito.
 <p align="center">
-  <img width="406" height="677" alt="image" src="https://github.com/user-attachments/assets/2cfbd96f-7c38-464d-9c59-4537373b060d" />
+  <img width="372" height="815" alt="image" src="https://github.com/user-attachments/assets/bb0daab9-0f85-450e-8f4a-be4b6e9f7dca" />
 </p>
 
 ### 1.7 Histórico de Saúde e Sinais Vitais (RF-007, RF-012)
