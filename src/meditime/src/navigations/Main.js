@@ -12,13 +12,16 @@ import HeaderAvatarButton from '../components/HeaderAvatarButton';
 import ConfigPanico from '../pages/ConfigPanico';
 import HomePageIdoso from '../pages/HomePageIdoso';
 import AtivacaoPanico from '../pages/AtivacaoPanico';
+import { useUser } from '../contexts/UserContext';
 
 const Drawer = createDrawerNavigator();
 
 export default function Main() {
-  return (
+    const { user } = useUser();
+    const telaInicial = user?.perfil === 'idoso' ? 'HomePageIdoso' : 'TelaInicialTemporaria';
+    return (
     <Drawer.Navigator
-      initialRouteName="TelaInicialTemporaria"
+      initialRouteName={telaInicial}
       drawerContent={(props) => <MenuLateral {...props} />}
     >
       <Drawer.Screen
