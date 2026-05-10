@@ -33,7 +33,7 @@ Sistema de alertas sonoros com interface dedicada que exige interação para sil
 ### 1.4 Dashboard e Confirmação de Ingestão (RF-004)
 Painel central onde o idoso visualiza os próximos remédios e realiza a confirmação simplificada da ingestão.
 <p align="center">
-  <img width="367" height="809" alt="image" src="https://github.com/user-attachments/assets/76d2f2f8-6040-44bd-99f8-2e818e8ff025" />
+  <img width="371" height="802" alt="image" src="https://github.com/user-attachments/assets/3cfa3ec9-d069-4f31-933b-d90db508ca5e" />
 </p>
 
 ### 1.5 Notificação de Omissão para Rede de Apoio (RF-005, RF-008)
