@@ -7,16 +7,24 @@ import AvaliarCuidador from '../pages/AvaliarCuidador';
 import MenuLateral from '../components/MenuLateral';
 import RedeDeApoioStack from './RedeDeApoioStack';
 import SinaisVitaisStack from './SinaisVitaisStack';
+import CadastrarMedicamento from '../pages/CadastrarMedicamento';
 import ConsultaStack from './ConsultaStack';
 import CustomHeader from '../components/CustomHeader';
 import HeaderAvatarButton from '../components/HeaderAvatarButton';
+import ConfigPanico from '../pages/ConfigPanico';
+import HomePageIdoso from '../pages/HomePageIdoso';
+import AtivacaoPanico from '../pages/AtivacaoPanico';
+import { useUser } from '../contexts/UserContext';
 
 const Drawer = createDrawerNavigator();
 
 export default function Main() {
+  const { user } = useUser();
+  const telaInicial = user?.perfil === 'idoso' ? 'HomePageIdoso' : 'TelaInicialTemporaria';
+
   return (
     <Drawer.Navigator
-      initialRouteName="TelaInicialTemporaria"
+      initialRouteName={telaInicial}
       drawerContent={(props) => <MenuLateral {...props} />}
     >
       <Drawer.Screen
@@ -72,6 +80,43 @@ export default function Main() {
           title: 'Minhas Consultas',
           headerShown: false 
         }}  
+      />
+      <Drawer.Screen
+        name="CadastrarMedicamento"
+        component={CadastrarMedicamento}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Drawer.Screen
+        name="ConfigPanico"
+        component={ConfigPanico}
+        options={({ route }) => {
+          const context = route.params?.context;
+          return context === 'onboard'
+            ? {
+                headerShown: false,
+              }
+            : {
+                title: 'Botão de Pânico',
+                header: (props) => <CustomHeader {...props} />,
+                headerRight: () => <HeaderAvatarButton />,
+              };
+        }}
+      />
+      <Drawer.Screen
+        name="HomePageIdoso"
+        component={HomePageIdoso}
+        options={{
+          title: 'MediTime',
+          header: (props) => <CustomHeader {...props} />,
+          headerRight: () => <HeaderAvatarButton />,
+        }}
+      />
+      <Drawer.Screen
+        name="AtivacaoPanico"
+        component={AtivacaoPanico}
+        options={{ headerShown: false }}
       />
     </Drawer.Navigator>
   );

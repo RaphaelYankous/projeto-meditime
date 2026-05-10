@@ -40,8 +40,7 @@ export default function RegistrarIdoso({ navigation }) {
       assistido,
     });
 
-    Alert.alert('Sucesso!', 'Idoso registrado com sucesso na sua rede de apoio!');
-    navigation.navigate('RedeDeApoioLista');
+    navigation.navigate('ConfigPanico', { contexto: 'cadastroFamiliar' });
   };
 
   return (

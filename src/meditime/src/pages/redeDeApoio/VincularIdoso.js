@@ -32,7 +32,7 @@ export default function RegistrarIdoso({ navigation }) {
       console.log('Idoso encontrado com sucesso:', idosoEncontrado);
 
       Alert.alert('Sucesso!', `O idoso de e-mail ${email} foi vinculado à sua rede de apoio.`);
-      navigation.navigate('RedeDeApoioLista');
+      navigation.navigate('RedeDeApoioIndex');
       return;
     }
 

@@ -8,30 +8,31 @@ Este documento descreve as funcionalidades implementadas, os artefatos de códig
 
 ### 1.1 Tela de Cadastro / Criar Conta (RF-001)
 Esta tela permite o registro de novos usuários na plataforma, permitindo a escolha entre os perfis: Idoso, Familiar e Cuidador.
-<p align="center">
-  <img width="319" height="677" alt="Tela de Cadastro" src="https://github.com/user-attachments/assets/c54100ca-629d-407f-96a3-a6cfa7ec0b32" />
-</p>
+<div align="center">
+  <img width="371" height="816" alt="image" src="https://github.com/user-attachments/assets/cf0e3097-eb89-4587-8a26-8d8d1f052619" />
+</div>
 
 * **Instruções de acesso:** Clique em "Criar agora" na tela de login e preencha os dados.
 
 ### 1.2 Cadastro de Medicamentos com Foto e Horário (RF-002)
 Interface para inserção de medicamentos detalhando nome, dosagem, horários e captura de imagem do frasco.
-<p align="center">
-  <img width="406" height="709" alt="image" src="https://github.com/user-attachments/assets/7bb12080-9370-4eeb-be62-b52fb2717d4f" />
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/904b8ef8-490a-40c7-aac1-38b9e3c885aa" width="200" /> &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/0a6cd540-bd9f-4652-942c-80375dbd0403" width="200" /> &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/467bbdce-ad2d-4825-bb6f-6821399916c7" width="200" />
+</div>
 
-</p>
 
 ### 1.3 Alarmes Persistentes e Função Soneca (RF-003)
 Sistema de alertas sonoros com interface dedicada que exige interação para silenciar ou ativar a soneca.
 <p align="center">
-  <img width="416" height="691" alt="image" src="https://github.com/user-attachments/assets/c4c9c683-c33c-4ebe-99c3-d754c4936203" />
-
+  <img width="371" height="802" alt="image" src="https://github.com/user-attachments/assets/c337e950-80cc-416e-b0ad-990a61c43059" />
 </p>
 
 ### 1.4 Dashboard e Confirmação de Ingestão (RF-004)
 Painel central onde o idoso visualiza os próximos remédios e realiza a confirmação simplificada da ingestão.
 <p align="center">
-  <img width="333" height="664" alt="Dashboard" src="https://github.com/user-attachments/assets/558d920c-df74-4963-93fb-9dbfccfed44f" />
+  <img width="367" height="809" alt="image" src="https://github.com/user-attachments/assets/38de339c-06ad-4913-bfc8-ffc16712e8bd" />
 </p>
 
 ### 1.5 Notificação de Omissão para Rede de Apoio (RF-005, RF-008)
@@ -43,20 +44,20 @@ Sistema automático que notifica familiares vinculados caso uma dose não seja c
 ### 1.6 Botão de Pânico e Ocorrências Críticas (RF-006, RF-013)
 Interface de emergência configurável e registro de eventos críticos como quedas ou mal-estar súbito.
 <p align="center">
-  <img width="406" height="677" alt="image" src="https://github.com/user-attachments/assets/2cfbd96f-7c38-464d-9c59-4537373b060d" />
+  <img width="372" height="815" alt="image" src="https://github.com/user-attachments/assets/bb0daab9-0f85-450e-8f4a-be4b6e9f7dca" />
 </p>
 
 ### 1.7 Histórico de Saúde e Sinais Vitais (RF-007, RF-012)
 Registro completo de ingestão e monitoramento de sinais como pressão e glicemia, além de comentários diários.
-<p align="center">
-  <img width="437" height="676" alt="image" src="https://github.com/user-attachments/assets/7dc2517f-8f4e-4acc-9167-5e85f60231bd" />
-</p>
+<div align="center">
+  <img  src="https://github.com/user-attachments/assets/21ebfe82-aba7-4a76-b203-e6a9a305fcae" width="200" /> &nbsp;&nbsp;&nbsp;&nbsp;
+</div>
 
 ### 1.8 Busca e Perfil de Cuidadores (RF-009, RF-010, RF-017)
 Marketplace com mapa interativo para localização de cuidadores próximos, exibindo qualificações e filtros.
-<p align="center">
-  <img width="436" height="688" alt="image" src="https://github.com/user-attachments/assets/3777c265-f0f9-40fa-a529-b4e659418491" />
-</p>
+<div align="center">
+<img width="368" height="812" alt="image" src="https://github.com/user-attachments/assets/9c517ebf-2336-47de-b2e3-7370208638f8" />
+</div>
 
 ### 1.9 Controle de Estoque e Insumos (RF-014)
 Gestão de quantidades de medicamentos com disparo de notificações para baixo estoque.
@@ -64,13 +65,8 @@ Gestão de quantidades de medicamentos com disparo de notificações para baixo 
   <img width="350" height="741" alt="Controle de Estoque" src="https://github.com/user-attachments/assets/cc531a31-d997-4570-885b-ec0d825db157" />
 </p>
 
-### 1.10 Relatório de Adesão em PDF (RF-011)
-Visão analítica de adesão ao tratamento com funcionalidade de exportação para PDF.
-<p align="center">
-  <img width="330" height="673" alt="Relatório Mensal" src="https://github.com/user-attachments/assets/9c506a17-5903-42e2-8644-7fc44cfd44ce" />
-</p>
 
-### 1.11 Agenda Médica e Assinaturas (RF-015, RF-016)
+### 1.10 Agenda Médica e Assinaturas (RF-015, RF-016)
 Registro de consultas médicas e sistema de assinatura mensal para prestadores de serviço.
 <p align="center">
   <img width="433" height="684" alt="image" src="https://github.com/user-attachments/assets/57e2f05b-0505-4538-ab42-f12d79376f7e" />
@@ -85,15 +81,16 @@ Registro de consultas médicas e sistema de assinatura mensal para prestadores d
 Utilização do **GitHub Projects** para organização de tarefas em colunas (Product Backlog, Sprint Backlog, To Do, Em Andamento, Em Revisão, Concluído).
 
 <p align="center">
-  <img width="1787" height="373" alt="image" src="https://github.com/user-attachments/assets/d9f2307e-50a3-44c4-b823-6b3143c9e2ab" />
+  <img width="2159" height="985" alt="image" src="https://github.com/user-attachments/assets/6ce8420f-a07d-4913-bc58-6e883b1494df" />
 </p>
 
 ### 2.2 Status Atual das Contribuições (GitHub Insights)
 Monitoramento de commits e contribuições individuais para garantir o equilíbrio das responsabilidades.
 
-<p align="center">
-  <img width="740" height="754" alt="image" src="https://github.com/user-attachments/assets/d3d9e1c3-ee56-434f-b440-a7d735800614" />
-</p>
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/329574ef-85fb-4b5a-8ffd-785d6b85d994" width="800" /> &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/215e3038-41f4-4728-8bfd-57664c025987" width="800" /> 
+</div>
 
 ---
 
