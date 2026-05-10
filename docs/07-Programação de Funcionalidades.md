@@ -26,14 +26,13 @@ Interface para inserção de medicamentos detalhando nome, dosagem, horários e 
 ### 1.3 Alarmes Persistentes e Função Soneca (RF-003)
 Sistema de alertas sonoros com interface dedicada que exige interação para silenciar ou ativar a soneca.
 <p align="center">
-  <img width="416" height="691" alt="image" src="https://github.com/user-attachments/assets/c4c9c683-c33c-4ebe-99c3-d754c4936203" />
-
+  <img width="371" height="802" alt="image" src="https://github.com/user-attachments/assets/c337e950-80cc-416e-b0ad-990a61c43059" />
 </p>
 
 ### 1.4 Dashboard e Confirmação de Ingestão (RF-004)
 Painel central onde o idoso visualiza os próximos remédios e realiza a confirmação simplificada da ingestão.
 <p align="center">
-  <img width="371" height="802" alt="image" src="https://github.com/user-attachments/assets/3cfa3ec9-d069-4f31-933b-d90db508ca5e" />
+  <img width="367" height="809" alt="image" src="https://github.com/user-attachments/assets/38de339c-06ad-4913-bfc8-ffc16712e8bd" />
 </p>
 
 ### 1.5 Notificação de Omissão para Rede de Apoio (RF-005, RF-008)
