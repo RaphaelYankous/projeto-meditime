@@ -9,7 +9,7 @@ import {
   Alert,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
-import CustomHeader from '../components/CustomHeader';
+// import CustomHeader from '../components/CustomHeader';
 import { UserContext } from '../contexts/UserContext';
 
 export default function HomePageIdoso({ navigation }) {
@@ -18,7 +18,6 @@ export default function HomePageIdoso({ navigation }) {
 
   return (
     <SafeAreaView style={styles.container}>
-      <CustomHeader navigation={navigation} options={{ title: 'MediTime' }} />
 
       <ScrollView contentContainerStyle={styles.mainContent} showsVerticalScrollIndicator={false}>
         <View style={styles.welcomeSection}>

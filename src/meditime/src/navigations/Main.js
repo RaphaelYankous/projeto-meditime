@@ -12,13 +12,17 @@ import HeaderAvatarButton from '../components/HeaderAvatarButton';
 import ConfigPanico from '../pages/ConfigPanico';
 import HomePageIdoso from '../pages/HomePageIdoso';
 import AtivacaoPanico from '../pages/AtivacaoPanico';
+import { useUser } from '../contexts/UserContext';
 
 const Drawer = createDrawerNavigator();
 
 export default function Main() {
+  const { user } = useUser();
+  const telaInicial = user?.perfil === 'idoso' ? 'HomePageIdoso' : 'TelaInicialTemporaria';
+
   return (
     <Drawer.Navigator
-      initialRouteName="TelaInicialTemporaria"
+      initialRouteName={telaInicial}
       drawerContent={(props) => <MenuLateral {...props} />}
     >
       <Drawer.Screen
@@ -64,14 +68,27 @@ export default function Main() {
       <Drawer.Screen
         name="ConfigPanico"
         component={ConfigPanico}
-        options={{
-          headerShown: false,
+        options={({ route }) => {
+          const context = route.params?.context;
+          return context === 'onboard'
+            ? {
+                headerShown: false,
+              }
+            : {
+                title: 'Botão de Pânico',
+                header: (props) => <CustomHeader {...props} />,
+                headerRight: () => <HeaderAvatarButton />,
+              };
         }}
       />
       <Drawer.Screen
         name="HomePageIdoso"
         component={HomePageIdoso}
-        options={{ headerShown: false }}
+        options={{
+          title: 'MediTime',
+          header: (props) => <CustomHeader {...props} />,
+          headerRight: () => <HeaderAvatarButton />,
+        }}
       />
       <Drawer.Screen
         name="AtivacaoPanico"

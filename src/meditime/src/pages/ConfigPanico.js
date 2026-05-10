@@ -12,21 +12,41 @@ import {
 import { MaterialIcons } from '@expo/vector-icons';
 import { Button } from 'react-native-paper';
 import { useUser } from '../contexts/UserContext';
+import { CommonActions } from '@react-navigation/native';
+
 export default function ConfigPanico({ navigation, route }) {
   const [acaoPrincipal, setAcaoPrincipal] = useState('samu');
   const [smsAtivo, setSmsAtivo] = useState(true);
   const { contexto, idosoid } = route.params || {};
   const { setUser, setSigned } = useUser();
+
   const handleConcluir = () => {
-    Alert.alert('Sucesso!', 'Configurações do botão de pânico salvas.');
-    navigation.navigate('HomePageIdoso'); //mudei para tela do idoso ao inves do go back. #########
+    // Alert.alert('Sucesso!', 'Configurações do botão de pânico salvas.');
+    // navigation.navigate('HomePageIdoso'); //mudei para tela do idoso ao inves do go back. #########
 
     if (contexto === 'onboard') {
       Alert.alert('Sucesso!', 'Configurações do botão de pânico salvas.');
       // atualizar  botão de panico usuario
     } else if (contexto === 'cadastroFamiliar') {
+      // resgatar idoso com idosoId e registrar config do botão
       Alert.alert('Sucesso!', 'Botão do idoso cadastrado com sucesso.');
+      navigation.dispatch(
+        CommonActions.reset({
+          index: 0,
+          routes: [
+            {
+              name: 'RedeDeApoio',
+              state: {
+                routes: [
+                  { name: 'RedeDeApoioIndex' }
+                ],
+              },
+            },
+          ],
+        })
+      );
     } else if (contexto === 'editarPerfil') {
+      // resgatar idoso com idosoId e registrar config do botão
       // nome editar perfil  ##########
       Alert.alert('Sucesso!', 'Configurações do botão de pânico atualizadas.');
       navigation.navigate('HomePageIdoso'); //mudei para tela do idoso ao inves do go back. #########
@@ -133,16 +153,17 @@ export default function ConfigPanico({ navigation, route }) {
             <MaterialIcons name="check-circle" size={32} color="white" />
           </TouchableOpacity>
         </View>
-
-        <Button
-          mode="contained"
-          onPress={() => {
-            setUser(''); // Limpa o contexto de usuario ao deslogar
-            setSigned(false);
-          }}
-        >
-          Sair
-        </Button>
+        {contexto === 'onboard' && (
+          <Button
+            mode="contained"
+            onPress={() => {
+              setUser(''); // Limpa o contexto de usuario ao deslogar
+              setSigned(false);
+            }}
+          >
+            Sair
+          </Button>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
