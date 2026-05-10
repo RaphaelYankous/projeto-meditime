@@ -50,9 +50,10 @@ Interface de emergência configurável e registro de eventos críticos como qued
 
 ### 1.7 Histórico de Saúde e Sinais Vitais (RF-007, RF-012)
 Registro completo de ingestão e monitoramento de sinais como pressão e glicemia, além de comentários diários.
-<p align="center">
-  <img width="437" height="676" alt="image" src="https://github.com/user-attachments/assets/7dc2517f-8f4e-4acc-9167-5e85f60231bd" />
-</p>
+<div align="center">
+  <img  src="https://github.com/user-attachments/assets/39e47295-bd3e-4857-9442-c6b165de759c" width="200" /> &nbsp;&nbsp;&nbsp;&nbsp;
+  <img  src="https://github.com/user-attachments/assets/21ebfe82-aba7-4a76-b203-e6a9a305fcae" width="200" /> &nbsp;&nbsp;&nbsp;&nbsp;
+</div>
 
 ### 1.8 Busca e Perfil de Cuidadores (RF-009, RF-010, RF-017)
 Marketplace com mapa interativo para localização de cuidadores próximos, exibindo qualificações e filtros.
