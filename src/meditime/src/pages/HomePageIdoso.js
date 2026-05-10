@@ -18,8 +18,6 @@ export default function HomePageIdoso({ navigation }) {
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* CustomHeader é passado na navegação. Não é necessário utilizar na própria tela*/}
-      {/* <CustomHeader navigation={navigation} options={{ title: 'MediTime' }} />*/}
 
       <ScrollView contentContainerStyle={styles.mainContent} showsVerticalScrollIndicator={false}>
         <View style={styles.welcomeSection}>
