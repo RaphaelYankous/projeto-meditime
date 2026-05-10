@@ -6,6 +6,7 @@ import BuscarCuidador from '../pages/BuscarCuidador';
 import AvaliarCuidador from '../pages/AvaliarCuidador';
 import MenuLateral from '../components/MenuLateral';
 import RedeDeApoioStack from './RedeDeApoioStack';
+import CadastrarMedicamento from '../pages/CadastrarMedicamento';
 import ConsultaStack from './ConsultaStack';
 import CustomHeader from '../components/CustomHeader';
 import HeaderAvatarButton from '../components/HeaderAvatarButton';
@@ -61,6 +62,13 @@ export default function Main() {
       <Drawer.Screen
         name="MinhasConsultas"
         component={ConsultaStack}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Drawer.Screen
+        name="CadastrarMedicamento"
+        component={CadastrarMedicamento}
         options={{
           headerShown: false,
         }}
