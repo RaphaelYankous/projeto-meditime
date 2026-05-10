@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
 import { StyleSheet, View, Text, TextInput, TouchableOpacity, ScrollView, StatusBar } from 'react-native';
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
 
 const COLORS = {
@@ -15,14 +14,8 @@ export default function SinaisVitais({ navigation }) {
     };
 
     return (
-        <SafeAreaProvider>
             <SafeAreaView style={styles.container}>
                 <StatusBar barStyle="dark-content" />
-                <View style={styles.navHeader}>
-                    <TouchableOpacity onPress={() => navigation.goBack()}>
-                        <MaterialIcons name="arrow-back" size={28} color={COLORS.primary} />
-                    </TouchableOpacity>
-                </View>
 
                 <ScrollView contentContainerStyle={styles.scrollContent}>
                     <View style={styles.header}>
@@ -60,13 +53,11 @@ export default function SinaisVitais({ navigation }) {
                     </TouchableOpacity>
                 </ScrollView>
             </SafeAreaView>
-        </SafeAreaProvider>
     );
 }
 
 const styles = StyleSheet.create({
     container: { flex: 1, backgroundColor: COLORS.background },
-    navHeader: { padding: 20, paddingTop: 10 },
     scrollContent: { paddingHorizontal: 24, paddingBottom: 40 },
     header: { marginBottom: 20 },
     badgeRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 4 },

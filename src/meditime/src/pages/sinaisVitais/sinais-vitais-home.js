@@ -20,12 +20,6 @@ export default function MedTimeHome({ navigation }) {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar style="dark" />
-      <View style={styles.header}>
-        <View style={styles.logoContainer}>
-          <View style={styles.logoCircle}><MaterialCommunityIcons name="medical-bag" size={20} color="#FFF" /></View>
-          <Text style={styles.logoText}>MedTime</Text>
-        </View>
-      </View>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.greetingSection}>
           <Text style={styles.greetingSubtitle}>Olá,</Text>
@@ -50,10 +44,6 @@ export default function MedTimeHome({ navigation }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#F8F9FB' },
-  header: { padding: 20, backgroundColor: '#FFF', borderBottomWidth: 1, borderBottomColor: '#F0F0F0' },
-  logoContainer: { flexDirection: 'row', alignItems: 'center' },
-  logoCircle: { width: 34, height: 34, borderRadius: 10, backgroundColor: '#00BCD4', justifyContent: 'center', alignItems: 'center', marginRight: 12 },
-  logoText: { color: '#00838F', fontSize: 20, fontWeight: '800' },
   scrollContent: { padding: 25 },
   greetingSection: { marginBottom: 30 },
   greetingSubtitle: { color: '#7F8C8D', fontSize: 18 },
