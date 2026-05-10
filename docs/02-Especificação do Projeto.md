@@ -166,18 +166,18 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 |RF-004| Permitir a confirmação simples da ingestão do medicamento pelo idoso   | ALTA |
 |RF-005| Notificar automaticamente o familiar em caso de omissão de doses | ALTA | 
 |RF-006| Disponibilizar botão de pânico configurável para emergências  | ALTA |
-|RF-007| Registrar histórico completo de sinais vitais (pressão/glicemia) | MÉDIA | 
-|RF-008| Registrar histórico completo de ingestão | MÉDIA |
-|RF-009| Permitir a busca de cuidadores com filtros de localização e especialidade | MÉDIA | 
-|RF-010| Exibir perfil do cuidador com qualificações e avaliações   | MÉDIA |
-|RF-011| Emitir relatório de adesão à medicação em PDF para acompanhamento médico| MÉDIA | 
-|RF-012| Permitir inserção de comentários diários sobre o status geral do idoso   | MÉDIA |
-|RF-013| Permitir o registro de ocorrências críticas (quedas, febre, síncope) | MÉDIA |
-|RF-014| Notificar o usuário sobre o baixo estoque de medicamentos (Gestão de Insumos) | BAIXA |
-|RF-015| Permitir o registro de consultas médicas (Data, Local e Hora) | BAIXA |
+|RF-007| Registrar histórico completo de sinais vitais (pressão/glicemia) | ALTA | 
+|RF-008| Permitir o registro de consultas médicas (Data, Local e Hora) | ALTA |
+|RF-009| Registrar histórico completo de ingestão | MÉDIA |
+|RF-010| Permitir a busca de cuidadores com filtros de localização e especialidade | MÉDIA | 
+|RF-011| Exibir perfil do cuidador com qualificações e avaliações   | MÉDIA |
+|RF-012| Emitir relatório de adesão à medicação em PDF para acompanhamento médico| MÉDIA | 
+|RF-013| Permitir inserção de comentários diários sobre o status geral do idoso   | MÉDIA |
+|RF-014| Permitir o registro de ocorrências críticas (quedas, febre, síncope) | MÉDIA |
+|RF-015| Notificar o usuário sobre o baixo estoque de medicamentos (Gestão de Insumos) | BAIXA |
 |RF-016| Implementar sistema de assinatura mensal para prestadores (Modelo de Negócio)   | BAIXA |
 |RF-017| Exibir mapa interativo com localização de cuidadores próximos | BAIXA |
-|RF-010| Permitir que o usuario avalie o cuidador   | BAIXA |
+|RF-018| Permitir que o usuario avalie o cuidador   | BAIXA |
  
 ### Requisitos não Funcionais
 
@@ -199,48 +199,54 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 Aqui está a justificativa detalhada para a distribuição de cada requisito no diagrama, cruzando a técnica MoSCoW com a Matriz de Eisenhower (Urgência vs. Importância).
 
 1. Quadrante: FAZER (Importante & Urgente)
-Os requisitos "Must Have" que garantem a vida e o funcionamento básico do app.
 
-RF-001 a RF-005: Formam o ciclo de vida da medicação. Sem o cadastro (001/002) e o alerta (003/004/005), o app é inútil. É a urgência máxima para evitar erros de dosagem.
+Os requisitos "Must Have" que garantem a segurança do idoso e o funcionamento básico da aplicação.
 
-RF-006 (Botão de Pânico): É urgente porque uma queda ou mal-estar não espera. É o recurso de segurança "extremo".
+RF-001 a RF-005 (Ciclo da Medicação e Notificação): Constituem o núcleo do app. Sem o cadastro de perfis/medicamentos e o sistema de alarmes com notificação de omissão, a proposta de valor é perdida. É a urgência máxima para evitar riscos à saúde.
 
-RNF-003 (Modo Offline): Se o idoso estiver sem Wi-Fi, o alarme precisa tocar. É uma dependência técnica crítica para os RFs acima.
+RF-006 (Botão de Pânico): Recurso de segurança extrema e imediata para emergências.
 
-RNF-005 (Latência de 1min): Notificações de emergência ou omissão de dose perdem o sentido se chegarem com atraso.
+RF-007 e RF-008 (Sinais Vitais e Consultas): Agora com prioridade ALTA, são essenciais para o monitoramento clínico contínuo e gestão da agenda de saúde.
+
+RNF-003 (Modo Offline): Se o dispositivo perder conexão, o alarme e alertas básicos (RF-003) não podem falhar.
+
+RNF-005 (Latência de 1min): Crítico para que o familiar receba alertas de pânico ou omissão de dose em tempo real.
 
 2. Quadrante: DECIDIR (Importante & Não Urgente)
-Requisitos "Should Have" que dão qualidade técnica e clínica, mas exigem planejamento.
 
-RF-007, RF-011 e RF-013: São dados para acompanhamento médico (Histórico, PDF, Ocorrências). São importantes para o tratamento a longo prazo, mas não impedem o idoso de tomar o remédio hoje (não são "urgentes" para o MVP imediato).
+Requisitos "Should Have" que elevam a qualidade técnica e clínica, exigindo planejamento estrutural.
 
-RNF-001 (Acessibilidade): Fundamental para o público-alvo, mas deve ser decidido na fase de design da interface (UI/UX) antes da codificação pesada.
+RF-009, RF-012 e RF-014 (Históricos e Relatórios): São fundamentais para o acompanhamento médico a longo prazo (Histórico de ingestão, PDF e Ocorrências críticas), mas não impedem o funcionamento dos alarmes de hoje.
 
-RNF-002 (LGPD): A segurança de dados é vital (importante), mas é uma camada estrutural que acompanha o desenvolvimento, não uma "tarefa de incêndio".
+RNF-001 (Acessibilidade WCAG AA): Vital para o público-alvo (idosos), deve ser decidido na fase de design de interface.
 
-RNF-004 (Multiplataforma): Decisão estratégica de arquitetura para alcançar todo o mercado.
+RNF-002 (LGPD): A conformidade legal e criptografia são camadas estruturais obrigatórias que acompanham todo o ciclo de desenvolvimento.
+
+RNF-004 (Multiplataforma): Decisão estratégica de arquitetura para garantir alcance (iOS e Android).
 
 3. Quadrante: DELEGAR (Não Importante & Urgente)
-Funcionalidades de suporte que mantêm o ecossistema girando, mas não são o "core" do app.
 
-RF-008 a RF-010: A busca e gestão de cuidadores externos. É "urgente" para quem precisa contratar, mas pode ser delegado a uma área de "Marketplace" ou parcerias, pois o foco principal do app é a gestão da saúde, não o RH.
+Funcionalidades de suporte e suporte operacional que mantêm o ecossistema funcionando.
 
-RF-012 (Comentários diários): Uma tarefa operacional do cuidador. É útil para o dia a dia, mas de baixa complexidade técnica.
+RF-010 e RF-011 (Marketplace de Cuidadores): A busca por filtros e visualização de perfil. É urgente para a expansão do serviço, mas o foco primário do app é a gestão (saúde), podendo ser tratado como um módulo de serviços.
 
-RNF-006 e RNF-007 (Performance e 2FA): São padrões de mercado que podem ser implementados via bibliotecas prontas (delegando a complexidade para ferramentas de terceiros como Firebase Auth ou AWS).
+RF-013 (Comentários Diários): Tarefa operacional do cuidador que provê contexto, mas possui baixa complexidade técnica.
+
+RNF-006 (Performance de 3s): Um padrão de mercado que pode ser otimizado através de boas práticas de codificação e serviços de backend eficientes.
 
 4. Quadrante: DELETE / ADIAR (Não Importante & Não Urgente)
-Requisitos "Could Have" (Desejáveis). Se não forem feitos agora, o sistema continua operando perfeitamente.
 
-RF-014 (Estoque): É uma conveniência logística. O usuário pode checar a caixa de remédios manualmente.
+Requisitos "Could Have" (Desejáveis). São diferenciais que podem ser implementados após a validação do core.
 
-RF-015 (Consultas): O app foca em medicação; o registro de consultas é uma funcionalidade secundária que um calendário comum já resolve.
+RF-015 (Gestão de Estoque): Uma conveniência logística para evitar a falta de remédios, mas de prioridade baixa para o MVP.
 
-RF-016 (Assinatura): É modelo de negócio. Importante para o lucro, mas "Não Importante" para a saúde do idoso no momento do lançamento.
+RF-016 (Sistema de Assinatura): Requisito de modelo de negócio. Crucial para monetização, mas não interfere na saúde do usuário final no curto prazo.
 
-RF-017 (Mapa Interativo): É um "luxo" visual. A lista de cuidadores (RF-009) já cumpre o papel funcional.
+RF-017 e RF-018 (Mapa e Avaliação): Recursos de refinamento da experiência de busca de profissionais (UX visual e feedback).
 
-RNF-008 (Documentação): Essencial para manutenção futura, mas no calor do desenvolvimento do MVP, muitas vezes é a última tarefa a ser refinada.
+RNF-007 (2FA): Segurança adicional para perfis administrativos que pode ser implementada em versões futuras.
+
+RNF-008 (Documentação Técnica): Essencial para a manutenção, mas frequentemente refinada conforme o código estabiliza.
 
 ## Restrições
 
