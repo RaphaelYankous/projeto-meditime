@@ -2,10 +2,12 @@ import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { Drawer } from 'react-native-paper';
 import { useUser } from '../contexts/UserContext';
+import { Button } from 'react-native-paper';
 
 export default function MenuLateral({ navigation, state }) {
-  const { user } = useUser();
+  const { user, setUser, setSigned } = useUser();
   const rotaAtual = state ? state.routeNames[state.index] : '';
+  const telaInicial = user?.perfil === 'idoso' ? 'HomePageIdoso' : 'TelaInicialTemporaria';
 
   return (
     <View style={styles.container}>
@@ -13,8 +15,8 @@ export default function MenuLateral({ navigation, state }) {
         <Drawer.Item
           icon="home"
           label="Início"
-          active={rotaAtual === 'TelaInicialTemporaria'}
-          onPress={() => navigation.navigate('TelaInicialTemporaria')}
+          active={rotaAtual === telaInicial}
+          onPress={() => navigation.navigate(telaInicial)}
         />
 
         {(user?.perfil === 'idoso' || user?.perfil === 'familiar') && (
@@ -57,6 +59,15 @@ export default function MenuLateral({ navigation, state }) {
           />
         )}
       </Drawer.Section>
+      <Button
+        mode="contained"
+        onPress={() => {
+          setUser(''); // Limpa o contexto de usuario ao deslogar
+          setSigned(false);
+        }}
+      >
+        Sair
+      </Button>
     </View>
   );
 }

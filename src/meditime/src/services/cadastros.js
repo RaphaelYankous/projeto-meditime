@@ -55,4 +55,12 @@ export const usuarios = [
     especialidade: 'Cuidador',
     foto: 'https://i.pravatar.cc/150?u=6',
   },
+  {
+    id: 7,
+    nome: 'Pedro',
+    email: 'pedro@gmail.com',
+    senha: '123@mudar',
+    perfil: 'idoso',
+    foto: 'https://i.pravatar.cc/150?u=5',
+  },
 ];

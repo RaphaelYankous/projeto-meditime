@@ -17,16 +17,19 @@ export default function ConfigPanico({ navigation, route }) {
   const [smsAtivo, setSmsAtivo] = useState(true);
   const { contexto, idosoid } = route.params || {};
   const { setUser, setSigned } = useUser();
+
   const handleConcluir = () => {
-    Alert.alert('Sucesso!', 'Configurações do botão de pânico salvas.');
-    navigation.navigate('HomePageIdoso'); //mudei para tela do idoso ao inves do go back. #########
+    // Alert.alert('Sucesso!', 'Configurações do botão de pânico salvas.');
+    // navigation.navigate('HomePageIdoso'); //mudei para tela do idoso ao inves do go back. #########
 
     if (contexto === 'onboard') {
       Alert.alert('Sucesso!', 'Configurações do botão de pânico salvas.');
       // atualizar  botão de panico usuario
     } else if (contexto === 'cadastroFamiliar') {
+      // resgatar idoso com idosoId e registrar config do botão
       Alert.alert('Sucesso!', 'Botão do idoso cadastrado com sucesso.');
     } else if (contexto === 'editarPerfil') {
+      // resgatar idoso com idosoId e registrar config do botão
       // nome editar perfil  ##########
       Alert.alert('Sucesso!', 'Configurações do botão de pânico atualizadas.');
       navigation.navigate('HomePageIdoso'); //mudei para tela do idoso ao inves do go back. #########
