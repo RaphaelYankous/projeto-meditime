@@ -2,10 +2,12 @@ import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { Drawer } from 'react-native-paper';
 import { useUser } from '../contexts/UserContext';
+import { Button } from 'react-native-paper';
 
 export default function MenuLateral({ navigation, state }) {
-  const { user } = useUser();
+  const { user, setUser, setSigned } = useUser();
   const rotaAtual = state ? state.routeNames[state.index] : '';
+  const telaInicial = user?.perfil === 'idoso' ? 'HomePageIdoso' : 'TelaInicialTemporaria';
 
   return (
     <View style={styles.container}>
@@ -13,30 +15,28 @@ export default function MenuLateral({ navigation, state }) {
         <Drawer.Item
           icon="home"
           label="Início"
-          active={rotaAtual === 'TelaInicialTemporaria'}
-          onPress={() => navigation.navigate('TelaInicialTemporaria')}
+          active={rotaAtual === telaInicial}
+          onPress={() => navigation.navigate(telaInicial)}
         />
 
-    { (user?.perfil === 'idoso' || user?.perfil === 'familiar') && (
-      <>
-        <Drawer.Item
-          icon="account-search"
-          label="Buscar Cuidador"
-          active={rotaAtual === 'BuscarCuidador'}
-          onPress={() => navigation.navigate('BuscarCuidador')}
-        />
+        {(user?.perfil === 'idoso' || user?.perfil === 'familiar') && (
+          <>
+            <Drawer.Item
+              icon="account-search"
+              label="Buscar Cuidador"
+              active={rotaAtual === 'BuscarCuidador'}
+              onPress={() => navigation.navigate('BuscarCuidador')}
+            />
 
-        <Drawer.Item
-          icon="star"
-          label="Avaliar Cuidador"
-          active={rotaAtual === 'AvaliarCuidador'}
-          onPress={() => navigation.navigate('AvaliarCuidador')}
-        />
-      </>
-    )}
+            <Drawer.Item
+              icon="star"
+              label="Avaliar Cuidador"
+              active={rotaAtual === 'AvaliarCuidador'}
+              onPress={() => navigation.navigate('AvaliarCuidador')}
+            />
+          </>
+        )}
 
-
-        
         <Drawer.Item
           icon="account-group"
           label="Rede de Apoio"
@@ -50,14 +50,30 @@ export default function MenuLateral({ navigation, state }) {
           active={rotaAtual === 'MinhasConsultas'}
           onPress={() => navigation.navigate('MinhasConsultas')}
         />
-
-         <Drawer.Item
+        <Drawer.Item
           icon="medical-bag"
           label="Cadastrar Medicamento"
           active={rotaAtual === 'CadastrarMedicamento'}
           onPress={() => navigation.navigate('CadastrarMedicamento')}
         />
+        {user?.perfil === 'idoso' && (
+          <Drawer.Item
+            icon="alert-box"
+            label="Editar Botão de pânico"
+            active={rotaAtual === 'ConfigPanico'}
+            onPress={() => navigation.navigate('ConfigPanico', { contexto: 'editarPerfil' })}
+          />
+        )}
       </Drawer.Section>
+      <Button
+        mode="contained"
+        onPress={() => {
+          setUser(''); // Limpa o contexto de usuario ao deslogar
+          setSigned(false);
+        }}
+      >
+        Sair
+      </Button>
     </View>
   );
 }
