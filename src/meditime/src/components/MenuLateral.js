@@ -18,7 +18,6 @@ export default function MenuLateral({ navigation, state }) {
           active={rotaAtual === telaInicial}
           onPress={() => navigation.navigate(telaInicial)}
         />
-
         {(user?.perfil === 'idoso' || user?.perfil === 'familiar') && (
           <>
             <Drawer.Item
@@ -36,6 +35,13 @@ export default function MenuLateral({ navigation, state }) {
             />
           </>
         )}
+
+        <Drawer.Item
+          icon="heart-pulse"
+          label="Sinais Vitais"
+          active={rotaAtual === 'SinaisVitais'}
+          onPress={() => navigation.navigate('SinaisVitais')}
+        />
 
         <Drawer.Item
           icon="account-group"

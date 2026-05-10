@@ -6,6 +6,7 @@ import BuscarCuidador from '../pages/BuscarCuidador';
 import AvaliarCuidador from '../pages/AvaliarCuidador';
 import MenuLateral from '../components/MenuLateral';
 import RedeDeApoioStack from './RedeDeApoioStack';
+import SinaisVitaisStack from './SinaisVitaisStack';
 import CadastrarMedicamento from '../pages/CadastrarMedicamento';
 import ConsultaStack from './ConsultaStack';
 import CustomHeader from '../components/CustomHeader';
@@ -44,6 +45,7 @@ export default function Main() {
           headerRight: () => <HeaderAvatarButton />,
         }}
       />
+      
       <Drawer.Screen
         name="BuscarCuidador"
         component={BuscarCuidador}
@@ -53,6 +55,16 @@ export default function Main() {
           headerRight: () => <HeaderAvatarButton />,
         }}
       />
+      
+      <Drawer.Screen
+        name="SinaisVitais"
+        component={SinaisVitaisStack}
+        options={{
+          title: 'Sinais Vitais',
+          headerShown: false,
+        }}
+      />
+
       <Drawer.Screen
         name="AvaliarCuidador"
         component={AvaliarCuidador}
@@ -62,6 +74,7 @@ export default function Main() {
           headerRight: () => <HeaderAvatarButton />,
         }}
       />
+
       <Drawer.Screen
         name="RedeDeApoio"
         component={RedeDeApoioStack}
@@ -69,12 +82,14 @@ export default function Main() {
           headerShown: false,
         }}
       />
+
       <Drawer.Screen
         name="MinhasConsultas"
         component={ConsultaStack}
-        options={{
-          headerShown: false,
-        }}
+        options={{ 
+          title: 'Minhas Consultas',
+          headerShown: false 
+        }}  
       />
       <Drawer.Screen
         name="CadastrarMedicamento"
