@@ -74,7 +74,11 @@ export default function Main() {
       <Drawer.Screen
         name="HomePageIdoso"
         component={HomePageIdoso}
-        options={{ headerShown: false }}
+        options={{
+          title: 'MediTime',
+          header: (props) => <CustomHeader {...props} />,
+          headerRight: () => <HeaderAvatarButton />,
+        }}
       />
       <Drawer.Screen
         name="AtivacaoPanico"
