@@ -18,7 +18,7 @@ export default function HomePageIdoso({ navigation }) {
 
   return (
     <SafeAreaView style={styles.container}>
-      <CustomHeader title="MediTime" />
+      <CustomHeader navigation={navigation} options={{ title: 'MediTime' }} />
 
       <ScrollView contentContainerStyle={styles.mainContent} showsVerticalScrollIndicator={false}>
         <View style={styles.welcomeSection}>
@@ -58,7 +58,7 @@ export default function HomePageIdoso({ navigation }) {
 
           <TouchableOpacity
             style={styles.gridItem}
-            onPress={() => navigation.navigate('ConfigPanico')}  // ##### navegação ao inves de alerta ########
+            onPress={() => navigation.navigate('ConfigPanico')} // ##### navegação ao inves de alerta ########
           >
             <MaterialIcons name="emergency" size={36} color="white" />
             <Text style={styles.panicText}>BOTÃO DE{'\n'}PÂNICO</Text>
@@ -69,7 +69,7 @@ export default function HomePageIdoso({ navigation }) {
       <TouchableOpacity
         style={styles.panicBtn}
         activeOpacity={0.7}
-        onLongPress={() => Alert.alert('Emergência', 'Acionando rede de apoio...')}
+        onLongPress={() => navigation.navigate('AtivacaoPanico')}
       >
         <MaterialIcons name="emergency" size={36} color="white" />
         <Text style={styles.panicText}>BOTÃO DE{'\n'}PÂNICO</Text>
