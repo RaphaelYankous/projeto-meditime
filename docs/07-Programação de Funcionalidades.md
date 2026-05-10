@@ -50,7 +50,6 @@ Interface de emergência configurável e registro de eventos críticos como qued
 ### 1.7 Histórico de Saúde e Sinais Vitais (RF-007, RF-012)
 Registro completo de ingestão e monitoramento de sinais como pressão e glicemia, além de comentários diários.
 <div align="center">
-  <img  src="https://github.com/user-attachments/assets/39e47295-bd3e-4857-9442-c6b165de759c" width="200" /> &nbsp;&nbsp;&nbsp;&nbsp;
   <img  src="https://github.com/user-attachments/assets/21ebfe82-aba7-4a76-b203-e6a9a305fcae" width="200" /> &nbsp;&nbsp;&nbsp;&nbsp;
 </div>
 
@@ -82,15 +81,16 @@ Registro de consultas médicas e sistema de assinatura mensal para prestadores d
 Utilização do **GitHub Projects** para organização de tarefas em colunas (Product Backlog, Sprint Backlog, To Do, Em Andamento, Em Revisão, Concluído).
 
 <p align="center">
-  <img width="1787" height="373" alt="image" src="https://github.com/user-attachments/assets/d9f2307e-50a3-44c4-b823-6b3143c9e2ab" />
+  <img width="2159" height="985" alt="image" src="https://github.com/user-attachments/assets/6ce8420f-a07d-4913-bc58-6e883b1494df" />
 </p>
 
 ### 2.2 Status Atual das Contribuições (GitHub Insights)
 Monitoramento de commits e contribuições individuais para garantir o equilíbrio das responsabilidades.
 
-<p align="center">
-  <img width="740" height="754" alt="image" src="https://github.com/user-attachments/assets/d3d9e1c3-ee56-434f-b440-a7d735800614" />
-</p>
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/329574ef-85fb-4b5a-8ffd-785d6b85d994" width="800" /> &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/215e3038-41f4-4728-8bfd-57664c025987" width="800" /> 
+</div>
 
 ---
 
