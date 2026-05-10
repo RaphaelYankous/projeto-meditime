@@ -200,11 +200,6 @@ export default function NewMedicationScreen() {
         </Pressable>
       </ScrollView>
 
-      <Pressable style={[styles.sosButton, { bottom: 86 + bottomSpace }]}>
-        <MaterialIcons name="emergency" size={34} color="#ffffff" />
-        <Text style={styles.sosText}>SOS</Text>
-      </Pressable>
-
       <View
         style={[
           styles.bottomNav,
@@ -476,33 +471,6 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: "900",
     color: "#ffffff",
-  },
-
-  sosButton: {
-    position: "absolute",
-    right: 30,
-    width: 92,
-    height: 92,
-    borderRadius: 46,
-    backgroundColor: "#ef4444",
-    borderWidth: 4,
-    borderColor: "#ffffff",
-    alignItems: "center",
-    justifyContent: "center",
-    shadowColor: "#000",
-    shadowOpacity: 0.25,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 6 },
-    elevation: 10,
-    zIndex: 10,
-  },
-
-  sosText: {
-    fontSize: 10,
-    fontWeight: "900",
-    color: "#ffffff",
-    letterSpacing: 1.5,
-    marginTop: 2,
   },
 
   bottomNav: {
