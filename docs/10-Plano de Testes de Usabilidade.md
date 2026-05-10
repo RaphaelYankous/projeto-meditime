@@ -472,6 +472,175 @@ Os cenários representam tarefas reais que os usuários executam no sistema Medi
 - Nível de clareza das informações da consulta no momento do susto do alarme (escala 1-5).
 - Facilidade de clicar no botão para confirmar o aviso (escala 1-5).
 
+### **CENÁRIO 9: Cadastrar Medicamento**
+
+**Requisitos:** RF-002 (Cadastro de medicamentos), RNF-001 (Acessibilidade), RNF-003 (Modo Offline)
+
+**Persona Alvo:** José Ribeiro (idoso), Alice Silva (familiar)
+
+**Objetivo:** Validar o fluxo completo de cadastro de medicamento: nome, dosagem, frequência, imagem e persistência local.
+
+**Contexto:** O usuário acessa a tela de cadastro para inserir um novo medicamento; a app deve validar campos obrigatórios e salvar localmente para disparos de alarme.
+
+**Tarefa(s):**
+1. Abrir menu e selecionar "Cadastrar Medicamento".
+2. Preencher campo "Nome do Medicamento".
+3. Preencher campo "Dosagem" (ex: 500 mg) e "Frequência" (ex: 2x ao dia).
+4. Selecionar ou tirar foto do medicamento (se disponível).
+5. Pressionar botão "Salvar".
+6. Navegar para lista de medicamentos e confirmar presença do novo item.
+
+**Validações do Código Real:**
+- Verificar existência de handler de salvamento 
+- Conferir uso de armazenamento local ou persistência em memória para listagem.
+- Checar tratamento de imagem 
+
+**Critério(s) de Sucesso:**
+- Formulário salva e novo medicamento aparece na lista.
+- Feedback visual de sucesso exibido.
+- Campos obrigatórios validados
+- Funciona em modo offline (RNF-003) pelo menos para salvar localmente.
+
+**Métricas a Coletar:**
+- Tempo para completar cadastro (segundos).
+- Número de erros de validação por campo.
+- Percepção de legibilidade/uso (escala 1-5).
+
+
+### **CENÁRIO 10: Avaliar Cuidador**
+
+**Requisitos:** RF-010 (Avaliação de profissionais), RNF-001 (Acessibilidade)
+
+**Persona Alvo:** Alice Silva (familiar), Marcos Vinícius (cuidador avaliado)
+
+**Objetivo:** Verificar se o usuário consegue atribuir nota e comentário a um cuidador e se a avaliação é refletida na interface.
+
+**Contexto:** Após um atendimento, o familiar deseja avaliar o cuidador para manter histórico e qualidade de serviço.
+
+**Tarefa(s):**
+1. Abrir perfil do cuidador na lista.
+2. Pressionar botão "Avaliar".
+3. Selecionar nota (1-5) e preencher comentário curto.
+4. Enviar avaliação.
+5. Confirmar atualização da nota no card/perfil do cuidador.
+
+**Validações do Código Real:**
+- Verificar presença de campo de comentário e botão de envio
+- Conferir se há feedback (Alert/Modal) após envio.
+
+**Critério(s) de Sucesso:**
+- Avaliação é submetida com confirmação visível.
+- Nota é atualizada na UI (card/perfil) ou exibida em lista.
+
+**Métricas a Coletar:**
+- Tempo para submeter a avaliação.
+- Qualidade da mensagem de confirmação (escala 1-5).
+
+
+### **CENÁRIO 11: HomePage (Idoso / Cuidador / Familiar)**
+
+**Requisitos:** RNF-001 (Acessibilidade), RF-003 (Notificações), RF-006 (Pânico)
+
+**Persona Alvo:** Idoso, Cuidador e Familiar (cada versão de home)
+
+**Objetivo:** Confirmar que a home apresenta os blocos relevantes por perfil: próximos medicamentos, próximas consultas, notificações e atalhos de emergência.
+
+**Contexto:** Usuário logado acessa a home e deve enxergar, em até 5 segundos, os elementos críticos adaptados ao seu perfil.
+
+**Tarefa(s):**
+1. Logar com cada tipo de usuário (idoso, cuidador, familiar).
+2. Conferir presença dos blocos principais (medicamentos, consultas, botão de pânico, atalhos rápidos).
+3. Testar navegação de pelo menos um bloco (ex: tocar em próximo medicamento leva à tela de confirmação).
+
+**Validações do Código Real:**
+- Verificar renderização condicional baseada no `perfil` 
+- Confirmar que botões utilizam `navigation.navigate` para destinos corretos.
+
+**Critério(s) de Sucesso:**
+- Home adapta conteúdo ao perfil; elementos críticos visíveis em <5s.
+- Botões e atalhos navegam corretamente.
+
+**Métricas a Coletar:**
+- Tempo até identificar bloco principal (segundos).
+- Facilidade de navegação percebida (escala 1-5).
+
+### **CENÁRIO 12:Ativação e Configuração do Pânico**
+
+**Requisitos:** RF-006 (Pânico), RNF-002 (Privacidade)
+
+**Persona Alvo:** Idoso e Familiar
+
+**Objetivo:** Testar cadastro/edição de contatos da rede de apoio e envio de alerta de pânico (teste).
+
+**Contexto:** Usuário configura contatos de emergência e realiza um teste de envio.
+
+**Tarefa(s):**
+1. Abrir `ConfigPanico` e adicionar um contato (nome, telefone).
+2. Salvar e voltar.
+3. Abrir `AtivacaoPanico` e pressionar botão de teste.
+4. Verificar confirmação de envio (simulado) e persistência do contato.
+
+**Validações do Código Real:**
+- Verificar handlers de adicionar/editar contatos e persistência 
+
+**Critério(s) de Sucesso:**
+ - Contatos persistem após salvar; teste de envio mostra confirmação.
+
+**Métricas a Coletar:**
+- Tempo para cadastrar contato; percepção de facilidade (escala 1-5).
+
+
+### **CENÁRIO 13:Rede de Apoio (CadastrarIdoso / VincularIdoso)**
+
+**Requisitos:** RF-011 (Rede de Apoio), RNF-002 (Consentimento)
+
+**Persona Alvo:** Cuidador / Familiar
+
+**Objetivo:** Verificar fluxo de cadastrar idoso na rede e vincular perfis.
+
+**Contexto:** Cuidador cria vínculo com idoso para monitoramento.
+
+**Tarefa(s):**
+1. Abrir `RedeDeApoioIndex` → `CadastrarIdoso`.
+2. Preencher dados mínimos e salvar.
+3. Usar `VincularIdoso` para associar o idoso ao perfil do cuidador.
+4. Verificar lista de vinculados.
+
+**Validações do Código Real:**
+- Conferir componentes `CadastrarIdoso` e `VincularIdoso` e mensagens de sucesso.
+
+**Critério(s) de Sucesso:**
+- Cadastro e vinculação aparecem na lista; mensagens claras.
+
+**Métricas a Coletar:**
+- Taxa de sucesso de vinculação na primeira tentativa.
+
+
+### **CENÁRIO 14:Sinais Vitais (captura / histórico / relatório)**
+
+**Requisitos:** RF-007 (Sinais Vitais), RNF-001 (Acessibilidade)
+
+**Persona Alvo:** Cuidador / Familiar
+
+**Objetivo:** Testar registro de sinais vitais, visualização de histórico e geração de relatório.
+
+**Contexto:** Usuário registra leituras diárias e consulta histórico para acompanhamento.
+
+**Tarefa(s):**
+1. Abrir painel de sinais vitais.
+2. Registrar nova leitura (ex: pressão 130/80, glicemia 100 mg/dL).
+3. Conferir entrada no histórico.
+4. Gerar/ver relatório simples (média/tendência).
+
+**Validações do Código Real:**
+- Verificar inputs, botão salvar e exibição cronológica; checar componente de relatório.
+
+**Critério(s) de Sucesso:**
+- Leituras salvas e visíveis no histórico; relatório apresenta médias/tendências.
+
+**Métricas a Coletar:**
+- Número de leituras registradas; facilidade percebida (escala 1-5).
+
 ## 4. Métodos de Coleta de Dados
 
 Os dados devem ser coletados de forma estruturada, combinando métricas quantitativas, qualitativas e validação de requisitos não-funcionais (RNF).
