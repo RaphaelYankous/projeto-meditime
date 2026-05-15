@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { Button, RadioButton, Provider as PaperProvider } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
+import { register } from '../services/auth.services';
 
 export default function Cadastro() {
   const [nome, setNome] = useState('');
@@ -34,7 +35,23 @@ export default function Cadastro() {
       return;
     }
 
-    navigation.navigate('LandingPage');
+    register({
+      nome: nome,
+      email: email,
+      password: senha,
+      perfil: perfil,
+    }).then((res) => {
+      console.log('Resposta:', res);
+      if (res && res.erro) {
+        Alert.alert('Erro', res.erro);
+        return;
+      }
+      if (res) {
+        Alert.alert('Sucesso', 'Sua conta foi criada com sucesso.')
+        console.log('Conta registrada: ', res)
+        navigation.navigate('LandingPage');
+      }
+    });
   };
 
   return (
