@@ -25,11 +25,11 @@ export async function login(params) {
     return response.data;
   } catch (error) {
     if (error.response) {
-      const status = error.response.status
+      const status = error.response.status;
       if (status >= 500 && status < 600) {
-        return { erro: 'O servidor está instável. Tente novamente em alguns instantes.' }
+        return { erro: 'O servidor está instável. Tente novamente em alguns instantes.' };
       } else if (status === 400) {
-        return { erro: 'E-mail ou senha incorretos.' }
+        return { erro: 'E-mail ou senha incorretos.' };
       }
     }
 

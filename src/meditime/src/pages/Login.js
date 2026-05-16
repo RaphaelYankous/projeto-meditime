@@ -42,6 +42,7 @@ export default function Login({ navigation }) {
         await AsyncStorage.setItem('@TOKEN_KEY', res.accessToken);
         setUser(res.user);
         setSigned(true);
+        return;
       }
 
       Alert.alert('Algo deu errado', 'Tente novamente em alguns instantes.');

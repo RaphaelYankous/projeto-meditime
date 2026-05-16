@@ -3,6 +3,7 @@ import { View, StyleSheet } from 'react-native';
 import { Drawer } from 'react-native-paper';
 import { useUser } from '../contexts/UserContext';
 import { Button } from 'react-native-paper';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function MenuLateral({ navigation, state }) {
   const { user, setUser, setSigned } = useUser();
@@ -73,9 +74,10 @@ export default function MenuLateral({ navigation, state }) {
       </Drawer.Section>
       <Button
         mode="contained"
-        onPress={() => {
+        onPress={async () => {
           setUser(''); // Limpa o contexto de usuario ao deslogar
           setSigned(false);
+          await AsyncStorage.removeItem('@TOKEN_KEY');
         }}
       >
         Sair

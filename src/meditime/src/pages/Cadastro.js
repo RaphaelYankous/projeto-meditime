@@ -47,9 +47,10 @@ export default function Cadastro() {
         return;
       }
       if (res) {
-        Alert.alert('Sucesso', 'Sua conta foi criada com sucesso.')
         console.log('Conta registrada: ', res)
+        Alert.alert('Sucesso', 'Sua conta foi criada com sucesso.')
         navigation.navigate('LandingPage');
+        return;
       }
 
       Alert.alert('Algo deu errado', 'Tente novamente em alguns instantes.');
