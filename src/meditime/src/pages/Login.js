@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Image, Alert } from 'react-native';
 import { Button, Provider as PaperProvider } from 'react-native-paper';
 import { useUser } from '../contexts/UserContext';
-import { usuarios } from '../services/cadastros';
+import { login } from '../services/auth.services';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function Login({ navigation }) {
   const { setSigned, setUser } = useUser();
@@ -21,22 +22,30 @@ export default function Login({ navigation }) {
       return;
     }
 
+    // Essa validação é necessária durante login?
     if (senha.length < 6) {
       Alert.alert('Senha curta', 'A senha deve ter pelo menos 6 caracteres.');
       return;
     }
 
-    const usuarioEncontrado = usuarios.find(
-      (user) => user.email.toLowerCase() === email.toLowerCase() && user.senha === senha
-    );
+    login({
+      email: email,
+      password: senha,
+    }).then(async (res) => {
+      console.log('Resposta:', res);
+      if (res && res.erro) {
+        Alert.alert('Atenção', res.erro);
+        return;
+      }
+      if (res && res.user) {
+        console.log('Usuário autenticado: ', res.user);
+        await AsyncStorage.setItem('@TOKEN_KEY', res.accessToken);
+        setUser(res.user);
+        setSigned(true);
+      }
 
-    if (usuarioEncontrado) {
-      console.log('Login realizado com sucesso!', usuarioEncontrado);
-      setUser(usuarioEncontrado); //Envia o usuario encontrado para o Contexto
-      setSigned(true);
-    } else {
-      Alert.alert('Falha no Login', 'E-mail ou senha incorretos.');
-    }
+      Alert.alert('Algo deu errado', 'Tente novamente em alguns instantes.');
+    });
   };
 
   return (

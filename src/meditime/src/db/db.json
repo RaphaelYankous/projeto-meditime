@@ -1,0 +1,13 @@
+{
+  "users": [
+    {
+      "email": "pedro@teste.com",
+      "password": "$2a$10$ACI9RRxOw01Z7LwzdPfKAuED3QrS3It5KLSIdQym/ZbFZH7.Uc7by",
+      "nome": "Pedro Teste",
+      "perfil": "idoso",
+      "id": 1
+    }
+  ],
+  "consultas": [],
+  "medicamentos": []
+}

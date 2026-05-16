@@ -51,6 +51,8 @@ export default function Cadastro() {
         console.log('Conta registrada: ', res)
         navigation.navigate('LandingPage');
       }
+
+      Alert.alert('Algo deu errado', 'Tente novamente em alguns instantes.');
     });
   };
 
