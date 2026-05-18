@@ -13,6 +13,8 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Button } from 'react-native-paper';
 import { useUser } from '../contexts/UserContext';
 import { CommonActions } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
 
 export default function ConfigPanico({ navigation, route }) {
   const [acaoPrincipal, setAcaoPrincipal] = useState('samu');
@@ -37,9 +39,7 @@ export default function ConfigPanico({ navigation, route }) {
             {
               name: 'RedeDeApoio',
               state: {
-                routes: [
-                  { name: 'RedeDeApoioIndex' }
-                ],
+                routes: [{ name: 'RedeDeApoioIndex' }],
               },
             },
           ],
@@ -159,6 +159,10 @@ export default function ConfigPanico({ navigation, route }) {
             onPress={() => {
               setUser(''); // Limpa o contexto de usuario ao deslogar
               setSigned(false);
+              const token = AsyncStorage.getItem('@TOKEN_KEY').then();
+              if (token) {
+                AsyncStorage.removeItem('@TOKEN_KEY').then();
+              }
             }}
           >
             Sair

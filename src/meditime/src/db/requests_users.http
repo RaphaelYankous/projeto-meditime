@@ -1,0 +1,23 @@
+### REGISTER
+POST http://localhost:3000/register
+content-Type: application/json
+
+{
+  "email": "pedro@gmail.com",
+  "password": "123@mudar",
+  "nome": "Pedro",
+  "perfil": 'idoso',
+  "botaoPanico": true
+}
+
+### LOGIN
+POST http://localhost:3000/login
+content-type: application/json
+
+{
+  "email": "pedro@gmail.com",
+  "password":"123@mudar"
+}
+
+### GET USERS
+GET http://localhost:3000/users
