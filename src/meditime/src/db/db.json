@@ -6,6 +6,13 @@
       "nome": "Pedro Teste",
       "perfil": "idoso",
       "id": 1
+    },
+    {
+      "email": "kelven@gmail.com",
+      "password": "$2a$10$HJS5hjjarQSQV4vFKHQOiuCUlvVMH8NaEE6HPpqBlsSRqxca1.HzW",
+      "nome": "Kelven Silva",
+      "perfil": "idoso",
+      "id": 2
     }
   ],
   "consultas": [],

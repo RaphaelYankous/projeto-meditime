@@ -11,9 +11,11 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import { Button, RadioButton, Provider as PaperProvider } from 'react-native-paper';
+import { Button, RadioButton, Provider as PaperProvider, Modal, Portal } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
 import { register } from '../services/auth.services';
+
+const ESTADOS_BR = ['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'];
 
 export default function Cadastro() {
   const [nome, setNome] = useState('');
@@ -21,12 +23,21 @@ export default function Cadastro() {
   const [senha, setSenha] = useState('');
   const [confirmarSenha, setConfirmarSenha] = useState('');
   const [perfil, setPerfil] = useState('idoso');
+  const [estado, setEstado] = useState('');
+  const [cidade, setCidade] = useState('');
+  const [endereco, setEndereco] = useState('');
+  const [bairro, setBairro] = useState('');
+  
+  const [modalEstadoVisivel, setModalEstadoVisivel] = useState(false);
 
   const navigation = useNavigation();
 
   const handleCriarConta = () => {
-    if (!nome.trim() || !email.trim() || !senha.trim() || !confirmarSenha.trim()) {
-      Alert.alert('Erro', 'Preencha todos os campos para continuar.');
+    if (
+      !nome.trim() || !email.trim() || !senha.trim() || !confirmarSenha.trim() ||
+      !estado || !cidade.trim() || !endereco.trim() || !bairro.trim()
+    ) {
+      Alert.alert('Erro', 'Preencha todos os campos, incluindo o endereço, para continuar.');
       return;
     }
 
@@ -40,6 +51,10 @@ export default function Cadastro() {
       email: email,
       password: senha,
       perfil: perfil,
+      estado: estado,
+      cidade: cidade,
+      endereco: endereco,
+      bairro: bairro
     }).then((res) => {
       console.log('Resposta:', res);
       if (res && res.erro) {
@@ -47,8 +62,8 @@ export default function Cadastro() {
         return;
       }
       if (res) {
-        console.log('Conta registrada: ', res)
-        Alert.alert('Sucesso', 'Sua conta foi criada com sucesso.')
+        console.log('Conta registrada: ', res);
+        Alert.alert('Sucesso', 'Sua conta foi criada com sucesso.');
         navigation.navigate('LandingPage');
         return;
       }
@@ -59,6 +74,30 @@ export default function Cadastro() {
 
   return (
     <PaperProvider>
+      <Portal>
+        <Modal
+          visible={modalEstadoVisivel}
+          onDismiss={() => setModalEstadoVisivel(false)}
+          contentContainerStyle={estilos.modalContainer}
+        >
+          <Text style={estilos.modalTitulo}>Selecione o Estado (UF)</Text>
+          <ScrollView style={{ maxHeight: 300 }}>
+            {ESTADOS_BR.map((uf) => (
+              <TouchableOpacity
+                key={uf}
+                style={estilos.modalItem}
+                onPress={() => {
+                  setEstado(uf);
+                  setModalEstadoVisivel(false);
+                }}
+              >
+                <Text style={estilos.modalItemTexto}>{uf}</Text>
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+        </Modal>
+      </Portal>
+
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={{ flex: 1, backgroundColor: '#fff' }}
@@ -130,6 +169,46 @@ export default function Cadastro() {
               onChangeText={setEmail}
             />
 
+            <View style={estilos.linhaInput}>
+              <View style={{ flex: 1, marginRight: 10 }}>
+                <Text style={estilos.label}>Estado (UF)</Text>
+                <TouchableOpacity
+                  style={estilos.inputSelect}
+                  onPress={() => setModalEstadoVisivel(true)}
+                >
+                  <Text style={[estilos.textoSelect, { color: estado ? '#000' : '#A9A9A9' }]}>
+                    {estado || 'Selecione'}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+
+              <View style={{ flex: 2 }}>
+                <Text style={estilos.label}>Cidade</Text>
+                <TextInput
+                  style={estilos.input}
+                  placeholder="Digite sua cidade"
+                  value={cidade}
+                  onChangeText={setCidade}
+                />
+              </View>
+            </View>
+
+            <Text style={estilos.label}>Endereço (Rua, Nº, Compl.)</Text>
+            <TextInput
+              style={estilos.input}
+              placeholder="Ex: Av. Principal, 123 - Ap 42"
+              value={endereco}
+              onChangeText={setEndereco}
+            />
+
+            <Text style={estilos.label}>Bairro</Text>
+            <TextInput
+              style={estilos.input}
+              placeholder="Digite seu bairro"
+              value={bairro}
+              onChangeText={setBairro}
+            />
+
             <Text style={estilos.label}>Senha</Text>
             <TextInput
               style={estilos.input}
@@ -168,10 +247,9 @@ export default function Cadastro() {
               </Text>
             </TouchableOpacity>
 
-            {/* Opção Recomendada: Usando o Button do React Native Paper */}
             <Button
-              mode="text" // 'text' deixa sem fundo, apenas o texto clicável
-              icon="arrow-left" // Adiciona um ícone de seta voltando
+              mode="text"
+              icon="arrow-left"
               onPress={() => navigation.navigate('LandingPage')}
               style={estilos.botaoVoltarPaper}
               labelStyle={estilos.textoBotaoVoltarPaper}
@@ -227,6 +305,24 @@ const estilos = StyleSheet.create({
     marginBottom: 18,
     borderWidth: 1,
     borderColor: '#E1E8ED',
+    color: '#000',
+  },
+  inputSelect: {
+    backgroundColor: '#F0F5F9',
+    padding: 16,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#E1E8ED',
+    marginBottom: 18,
+    height: 58, 
+    justifyContent: 'center',
+  },
+  textoSelect: {
+    fontSize: 16,
+  },
+  linhaInput: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
   },
   botaoPaper: {
     backgroundColor: '#33A1DD',
@@ -236,7 +332,7 @@ const estilos = StyleSheet.create({
   },
   contentBotao: {
     height: 58,
-    flexDirection: 'row-reverse', // Ícone à direita
+    flexDirection: 'row-reverse',
   },
   textoBotaoPaper: {
     fontWeight: 'bold',
@@ -271,12 +367,34 @@ const estilos = StyleSheet.create({
     borderColor: '#E1E8ED',
   },
   radioItem: {
-    flexDirection: 'row', // Alinha rádio e texto na mesma linha
-    alignItems: 'center', // Centraliza verticalmente o texto com a bolinha
-    // marginBottom: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   radioLabel: {
     fontSize: 16,
     color: '#000',
+  },
+  modalContainer: {
+    backgroundColor: 'white',
+    padding: 20,
+    margin: 20,
+    borderRadius: 12,
+  },
+  modalTitulo: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginBottom: 15,
+    textAlign: 'center',
+    color: '#333',
+  },
+  modalItem: {
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#E1E8ED',
+    alignItems: 'center',
+  },
+  modalItemTexto: {
+    fontSize: 16,
+    color: '#333',
   },
 });
