@@ -24,6 +24,23 @@
       "endereco": "Luzia mendes n18",
       "bairro": "Parque elizabeth",
       "id": 5
+    },
+    {
+      "email": "teste@gmail.com",
+      "password": "$2a$10$h.U2Hh9Xug4IU9jaEo67meEJcvbBj9makrePsQHktvVtohvZNILrm",
+      "nome": "teste",
+      "perfil": "idoso",
+      "estado": "AL",
+      "cidade": "1",
+      "endereco": "r1",
+      "bairro": "b1",
+      "id": 6,
+      "botaoPanico": true,
+      "configPanico": {
+        "ligarSamu": true,
+        "ligarFamilia": true,
+        "smsAtivo": true
+      }
     }
   ],
   "consultas": [],
