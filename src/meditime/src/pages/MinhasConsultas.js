@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -8,42 +8,34 @@ import {
   SafeAreaView,
   Platform,
   Image,
+  ActivityIndicator,
 } from "react-native";
+import { useUser } from "../contexts/UserContext";
+import { getConsultas } from "../services/consultasService";
 
 export default function MinhasConsultas({ navigation }) {
+  const { user } = useUser();
+  const [consultas, setConsultas] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [erro, setErro] = useState(null);
 
-  const consultas = [
-    {
-      id: 1,
-      medico: "Dr. Ricardo Silva",
-      especialidade: "Cardiologia Geral",
-      data: "HOJE",
-      horario: "14:30",
-      local: "Hospital Santa Luzia, Bloco B",
-      tipo: "presencial",
-      destaque: true,
-    },
-    {
-      id: 2,
-      medico: "Dra. Helena Costa",
-      especialidade: "Neurologia",
-      data: "22 JAN",
-      horario: "09:00",
-      local: "Consulta Online (Telemedicina)",
-      tipo: "online",
-      destaque: false,
-    },
-    {
-      id: 3,
-      medico: "Dr. Marcos Viana",
-      especialidade: "Oftalmologia",
-      data: "05 FEV",
-      horario: "16:15",
-      local: "Centro Clínico Azure, Sala 402",
-      tipo: "presencial",
-      destaque: false,
-    },
-  ];
+  useEffect(() => {
+    carregarConsultas();
+    const unsubscribe = navigation.addListener("focus", carregarConsultas);
+    return unsubscribe;
+  }, [navigation]);
+
+  async function carregarConsultas() {
+    setLoading(true);
+    setErro(null);
+    const data = await getConsultas(user.id);
+    if (data.erro) {
+      setErro(data.erro);
+    } else {
+      setConsultas(data);
+    }
+    setLoading(false);
+  }
 
   function IconEspecialidade({ destaque }) {
     return (
@@ -59,15 +51,34 @@ export default function MinhasConsultas({ navigation }) {
     );
   }
 
+// Adicionar antes do return, após as funções IconEspecialidade e IconLocal:
+
+function formatarDataCard(data) {
+  // Recebe DD/MM/AAAA e retorna "DD/MM/AA" ou "HOJE"
+  if (!data) return "";
+  const [dia, mes, ano] = data.split("/");
+  if (!dia || !mes || !ano) return data;
+
+  const dataConsulta = new Date(Number(ano), Number(mes) - 1, Number(dia));
+  const hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
+
+  if (dataConsulta.getTime() === hoje.getTime()) return "HOJE";
+
+  const anoAbreviado = ano.slice(-2);
+  return `${dia}/${mes}/${anoAbreviado}`;
+}
+
+const consultasComDestaque = consultas.map((c, i) => ({ ...c, destaque: i === 0 }));
+
+
   return (
     <SafeAreaView style={styles.safeArea}>
-
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-
-        {/* ── Headline ── */}
+        {/* Hero */}
         <View style={styles.heroSection}>
           <Text style={styles.heroText}>
             Seu próximo {"\n"}
@@ -75,8 +86,34 @@ export default function MinhasConsultas({ navigation }) {
           </Text>
         </View>
 
-        {/* ── Cards de Consulta ── */}
-        {consultas.map((consulta) => (
+        {/* Loading */}
+        {loading && (
+          <ActivityIndicator
+            size="large"
+            color="#2e9cdc"
+            style={{ marginTop: 40 }}
+          />
+        )}
+
+        {/* Erro */}
+        {!loading && erro && (
+          <View style={styles.feedbackBox}>
+            <Text style={styles.feedbackTexto}>{erro}</Text>
+            <TouchableOpacity onPress={carregarConsultas} style={styles.btnRetry}>
+              <Text style={styles.btnRetryText}>Tentar novamente</Text>
+            </TouchableOpacity>
+          </View>
+        )}
+
+        {/* Lista vazia */}
+        {!loading && !erro && consultas.length === 0 && (
+          <View style={styles.feedbackBox}>
+            <Text style={styles.feedbackTexto}>Nenhuma consulta agendada ainda.</Text>
+          </View>
+        )}
+
+        {/* Cards */}
+        {!loading && !erro && consultasComDestaque.map((consulta) => (
           <View
             key={consulta.id}
             style={[
@@ -84,24 +121,24 @@ export default function MinhasConsultas({ navigation }) {
               consulta.destaque ? styles.cardDestaque : styles.cardNormal,
             ]}
           >
-            {/* Cabeçalho do card */}
             <View style={styles.cardHeader}>
               <IconEspecialidade destaque={consulta.destaque} />
               <View style={styles.cardDataBox}>
-                <Text style={[styles.cardDataLabel, consulta.destaque ? styles.cardDataLabelDestaque : styles.cardDataLabelNormal]}>
-                  {consulta.data}
+                <Text style={[
+                  styles.cardDataLabel,
+                  consulta.destaque ? styles.cardDataLabelDestaque : styles.cardDataLabelNormal,
+                ]}>
+                    {formatarDataCard(consulta.data)}
                 </Text>
                 <Text style={styles.cardHorario}>{consulta.horario}</Text>
               </View>
             </View>
 
-            {/* Nome e especialidade */}
             <View style={styles.cardBody}>
               <Text style={styles.cardMedico}>{consulta.medico}</Text>
               <Text style={styles.cardEspecialidade}>{consulta.especialidade}</Text>
             </View>
 
-            {/* Local */}
             <View style={styles.cardLocal}>
               <IconLocal tipo={consulta.tipo} />
               <Text style={styles.cardLocalText}>{consulta.local}</Text>
@@ -109,17 +146,17 @@ export default function MinhasConsultas({ navigation }) {
           </View>
         ))}
 
-        {/* ── Botão Nova Consulta ── */}
+        {/* Botão nova consulta */}
         <TouchableOpacity
           style={styles.btnNovaConsulta}
           activeOpacity={0.85}
-          onPress={() => navigation.navigate('NovaConsulta')}
+          onPress={() => navigation.navigate("NovaConsulta")}
         >
           <Text style={styles.btnNovaConsultaIcon}>➕</Text>
           <Text style={styles.btnNovaConsultaText}>Agendar Nova Consulta</Text>
         </TouchableOpacity>
 
-        {/* ── Card de Suporte ── */}
+        {/* Card suporte */}
         <View style={styles.suporteCard}>
           <Image
             source={{
@@ -135,33 +172,28 @@ export default function MinhasConsultas({ navigation }) {
           </View>
         </View>
 
-        {/* Espaço para o BottomNavBar */}
         <View style={{ height: 100 }} />
       </ScrollView>
 
-      {/* ── Bottom Nav Bar ── */}
+      {/* Bottom Nav */}
       <View style={styles.bottomNav}>
         <TouchableOpacity style={styles.navItem} activeOpacity={0.7}>
           <Text style={styles.navIcon}>💊</Text>
           <Text style={styles.navLabel}>Medicação</Text>
         </TouchableOpacity>
-
         <TouchableOpacity style={styles.navItem} activeOpacity={0.7}>
           <Text style={styles.navIcon}>👥</Text>
           <Text style={styles.navLabel}>Cuidados</Text>
         </TouchableOpacity>
-
         <TouchableOpacity style={[styles.navItem, styles.navItemActive]} activeOpacity={0.7}>
           <Text style={styles.navIcon}>📅</Text>
           <Text style={[styles.navLabel, styles.navLabelActive]}>Saúde</Text>
         </TouchableOpacity>
-
         <TouchableOpacity style={styles.navItem} activeOpacity={0.7}>
           <Text style={styles.navIcon}>✚</Text>
           <Text style={styles.navLabel}>Ajuda</Text>
         </TouchableOpacity>
       </View>
-
     </SafeAreaView>
   );
 }
@@ -180,15 +212,11 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#f6f7f8",
   },
-
-  /* ── Scroll ── */
   scrollContent: {
     paddingHorizontal: 20,
     paddingTop: 28,
     gap: 16,
   },
-
-  /* ── Hero ── */
   heroSection: {
     marginBottom: 8,
   },
@@ -201,8 +229,27 @@ const styles = StyleSheet.create({
   heroTextDestaque: {
     color: PRIMARY,
   },
-
-  /* ── Cards ── */
+  feedbackBox: {
+    alignItems: "center",
+    paddingVertical: 40,
+    gap: 16,
+  },
+  feedbackTexto: {
+    fontSize: 18,
+    color: SECONDARY,
+    textAlign: "center",
+  },
+  btnRetry: {
+    backgroundColor: PRIMARY,
+    borderRadius: 12,
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+  },
+  btnRetryText: {
+    color: "#ffffff",
+    fontWeight: "700",
+    fontSize: 16,
+  },
   card: {
     backgroundColor: "#ffffff",
     borderRadius: 20,
@@ -291,8 +338,6 @@ const styles = StyleSheet.create({
     color: ON_SURFACE_VARIANT,
     flex: 1,
   },
-
-  /* ── Botão Nova Consulta ── */
   btnNovaConsulta: {
     backgroundColor: TERTIARY,
     borderRadius: 20,
@@ -321,8 +366,6 @@ const styles = StyleSheet.create({
     fontWeight: "900",
     color: "#ffffff",
   },
-
-  /* ── Card Suporte ── */
   suporteCard: {
     backgroundColor: SURFACE_CONTAINER_HIGH,
     borderRadius: 20,
@@ -352,8 +395,6 @@ const styles = StyleSheet.create({
     color: ON_SURFACE_VARIANT,
     lineHeight: 20,
   },
-
-  /* ── Bottom Nav ── */
   bottomNav: {
     position: "absolute",
     bottom: 0,
