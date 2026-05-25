@@ -1,1 +1,1 @@
-export const BASE_URL = 'https://meditime-api.onrender.com/';
+export const BASE_URL = 'https://meditime-api.onrender.com';
