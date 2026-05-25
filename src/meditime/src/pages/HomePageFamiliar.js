@@ -130,16 +130,6 @@ export default function HomePageFamiliar({ navigation }) {
         </View>
 
       </ScrollView>
-
-      {/* 6. Botão SOS Flutuante */}
-      <TouchableOpacity
-        style={styles.panicBtn}
-        activeOpacity={0.8}
-        onPress={() => navigation.navigate('AtivacaoPanico')}
-      >
-        <MaterialIcons name="emergency" size={36} color="#ffffff" />
-        <Text style={styles.panicBtnText}>SOS</Text>
-      </TouchableOpacity>
       
     </SafeAreaView>
   );
