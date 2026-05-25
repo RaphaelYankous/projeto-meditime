@@ -38,7 +38,7 @@ export default function ConfigPanico({ navigation, route }) {
         return;
       }
 
-      await API.patch(`${BASE_URL}/users/${targetUserId}`, {
+      const res = await API.patch(`${BASE_URL}/users/${targetUserId}`, {
         botaoPanico: true,
         configPanico: {
           ligarSamu: ligarSamu,
@@ -49,6 +49,7 @@ export default function ConfigPanico({ navigation, route }) {
 
       if (contexto === 'onboard') {
         Alert.alert('Sucesso!', 'Configurações do botão de pânico salvas.');
+        setUser(res.data);
       } else if (contexto === 'cadastroFamiliar') {
         Alert.alert('Sucesso!', 'Botão do idoso cadastrado com sucesso.');
         navigation.dispatch(
