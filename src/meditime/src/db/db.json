@@ -29,7 +29,7 @@
       "email": "teste@gmail.com",
       "password": "$2a$10$h.U2Hh9Xug4IU9jaEo67meEJcvbBj9makrePsQHktvVtohvZNILrm",
       "nome": "teste",
-      "perfil": "idoso",
+      "perfil": "cuidador",
       "estado": "AL",
       "cidade": "1",
       "endereco": "r1",
@@ -41,6 +41,45 @@
         "ligarFamilia": true,
         "smsAtivo": true
       }
+    },
+    {
+      "email": "teste2@gmail.com",
+      "password": "$2a$10$.bjoLE67.fcgWlhBjwi/wuyA3i2JVc3NIjYETR0zYhd8VSIwDYwE2",
+      "nome": "Familiar Teste",
+      "perfil": "familiar",
+      "estado": "AL",
+      "cidade": "Cid2",
+      "endereco": "Rua2",
+      "bairro": "Bairro2",
+      "id": 7
+    },
+    {
+      "email": "teste1@gmail.com",
+      "password": "$2a$10$NCyN9JwD1GYrccSerxKgQeOmxCzSRHqntVHEyqMtx/Ey.UU5RxIsO",
+      "nome": "Idoso Teste",
+      "perfil": "idoso",
+      "estado": "MG",
+      "cidade": "Bh",
+      "endereco": "Rua1",
+      "bairro": "Bairro1",
+      "id": 8,
+      "botaoPanico": true,
+      "configPanico": {
+        "ligarSamu": false,
+        "ligarFamilia": true,
+        "smsAtivo": true
+      }
+    },
+    {
+      "email": "teste3@gmail.com",
+      "password": "$2a$10$49GINUcqvsBvNW59y6lH1eygB2hieVl4Y2Ym7hVlv8BaL7QMvGhkG",
+      "nome": "Cuidador Teste",
+      "perfil": "cuidador",
+      "estado": "AC",
+      "cidade": "Cidade3",
+      "endereco": "Rua3",
+      "bairro": "Bairro3",
+      "id": 9
     }
   ],
   "consultas": [],

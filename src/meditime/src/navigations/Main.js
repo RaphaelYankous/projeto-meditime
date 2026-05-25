@@ -22,13 +22,15 @@ const Drawer = createDrawerNavigator();
 
 export default function Main() {
   const { user } = useUser();
-  let telaInicial = 'TelaInicialTemporaria'; // Tela padrão de segurança
+  let telaInicial = 'TelaInicialTemporaria';
 
-  if (user?.perfil === 'idoso') {
+  const perfilUsuario = user?.perfil ? String(user.perfil).toLowerCase().trim() : '';
+
+  if (perfilUsuario === 'idoso') {
     telaInicial = 'HomePageIdoso';
-  } else if (user?.perfil === 'familiar') {
+  } else if (perfilUsuario === 'familiar') {
     telaInicial = 'HomePageFamiliar';
-  } else if (user?.perfil === 'cuidador') {
+  } else if (perfilUsuario === 'cuidador') {
     telaInicial = 'HomePageCuidador';
   }
 
@@ -45,7 +47,7 @@ export default function Main() {
           headerRight: () => <HeaderAvatarButton />,
         }}
       />
-      
+
       <Drawer.Screen
         name="BuscarCuidador"
         component={BuscarCuidador}
@@ -55,7 +57,7 @@ export default function Main() {
           headerRight: () => <HeaderAvatarButton />,
         }}
       />
-      
+
       <Drawer.Screen
         name="SinaisVitais"
         component={SinaisVitaisStack}
@@ -86,10 +88,10 @@ export default function Main() {
       <Drawer.Screen
         name="MinhasConsultas"
         component={ConsultaStack}
-        options={{ 
+        options={{
           title: 'Minhas Consultas',
-          headerShown: false 
-        }}  
+          headerShown: false
+        }}
       />
       <Drawer.Screen
         name="CadastrarMedicamento"
@@ -123,13 +125,13 @@ export default function Main() {
           const context = route.params?.context;
           return context === 'onboard'
             ? {
-                headerShown: false,
-              }
+              headerShown: false,
+            }
             : {
-                title: 'Botão de Pânico',
-                header: (props) => <CustomHeader {...props} />,
-                headerRight: () => <HeaderAvatarButton />,
-              };
+              title: 'Botão de Pânico',
+              header: (props) => <CustomHeader {...props} />,
+              headerRight: () => <HeaderAvatarButton />,
+            };
         }}
       />
       <Drawer.Screen
