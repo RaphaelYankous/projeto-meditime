@@ -4,25 +4,22 @@ import { Searchbar, Avatar, Provider as PaperProvider } from 'react-native-paper
 import { useUser } from '../contexts/UserContext';
 
 export default function BuscaCuidadores({ navigation }) {
-  // Pega os dados do usuário logado via Contexto
-  const { user: usuarioLogado } = useUser(); 
+  const { user: usuarioLogado, setUser } = useUser(); 
 
   const [textoBusca, settextoBusca] = useState('');
   const [listaFiltrada, setListaFiltrada] = useState([]);
-  const [todosCuidadoresRegiao, setTodosCuidadoresRegiao] = useState([]); // Armazena os cuidadores por regiao
+  const [todosCuidadoresRegiao, setTodosCuidadoresRegiao] = useState([]);
   const [carregando, setCarregando] = useState(true);
 
-  // Efeito para fazer a chamada à API e carregar os cuidadores da mesma cidade do usuário logado
+  // Função para carregar os cuidadores da mesma cidade do usuário logado
   useEffect(() => {
     async function carregarCuidadores() {
       try {
         setCarregando(true);
-        // Faz a requisição para a API no Render
         const response = await fetch('https://meditime-api.onrender.com/users');
         const dadosUsuarios = await response.json();
 
         if (usuarioLogado) {
-          // Filtra apenas por perfil 'cuidador' e mesma CIDADE
           const filtradosPorRegiao = dadosUsuarios.filter(user => {
             const mesmoPerfil = user.perfil === 'cuidador';
             const mesmaCidade = user.cidade?.toLowerCase() === usuarioLogado.cidade?.toLowerCase();
@@ -43,18 +40,79 @@ export default function BuscaCuidadores({ navigation }) {
     carregarCuidadores();
   }, [usuarioLogado]);
 
+  // Função que faz a vinculação na API e no Contexto
+  const vincularCuidador = async (nomeCuidador) => {
+    if (!usuarioLogado) return;
+
+    try {
+      setCarregando(true);
+      
+      // Criamos o objeto apenas com o campo que queremos atualizar
+      const dadosAtualizados = {
+        cuidador: nomeCuidador
+      };
+
+      // Faz o PATCH na API utilizando o ID do usuário logado
+      const response = await fetch(`https://meditime-api.onrender.com/users/${usuarioLogado.id}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(dadosAtualizados),
+      });
+
+      if (response.ok) {
+        const usuarioServidorAtualizado = await response.json();
+        
+        // Atualiza o contexto global para que o app inteiro saiba da mudança
+        if (setUser) {
+          setUser(usuarioServidorAtualizado);
+        }
+
+        Alert.alert('Sucesso', `Você se vinculou ao cuidador ${nomeCuidador}!`);
+      } else {
+        Alert.alert('Erro', 'Não foi possível salvar o vínculo no servidor.');
+      }
+    } catch (error) {
+      console.error("Erro ao vincular cuidador:", error);
+      Alert.alert('Erro', 'Ocorreu um erro ao tentar vincular o cuidador.');
+    } finally {
+      setCarregando(false);
+    }
+  };
+
+  // Função para o botao ver, para mostrar informações do cuidador e a opção de vincular
+  const lidarComCliquePerfil = (cuidador) => {
+    Alert.alert(
+      'Opções do Cuidador',
+      `O que deseja fazer com ${cuidador.nome}?`,
+      [
+        {
+          text: 'Cancelar',
+          style: 'cancel'
+        },
+        {
+          text: 'Ver Perfil',
+          onPress: () => Alert.alert('Perfil', `Ver perfil de ${cuidador.nome}`),
+          style: 'default'
+        },
+        {
+          text: 'Vincular Cuidador',
+          onPress: () => vincularCuidador(cuidador.nome),
+          style: 'default'
+        }
+      ],
+      { cancelable: true }
+    );
+  };
+
   // Input de busca que filtra os cuidadores por nome ou cidade diretamente da api.
   const onChangeSearch = query => {
     settextoBusca(query);
     
     const dadosFiltrados = todosCuidadoresRegiao.filter(item => {
-      // Verifica se o termo digitado bate com o nome do cuidador
       const nomeValido = item.nome?.toLowerCase().includes(query.toLowerCase());
-      
-      // Verifica se o termo digitado bate com a cidade do cuidador
       const cidadeValida = item.cidade?.toLowerCase().includes(query.toLowerCase());
-
-      // Retorna o item se qualquer uma das duas condições for verdadeira
       return nomeValido || cidadeValida;
     });
 
@@ -66,13 +124,12 @@ export default function BuscaCuidadores({ navigation }) {
       <Avatar.Image size={60} source={{ uri: item.foto || 'https://via.placeholder.com/150' }} style={estilos.avatar} />
       <View style={estilos.info}>
         <Text style={estilos.nomeCuridador}>{item.nome}</Text>
-        {/* Exibe o bairro e a cidade para o usuário saber a localização exata dentro do município */}
         <Text style={estilos.cidade}>{item.bairro || 'Bairro não informado'} - {item.cidade}</Text>
         <Text style={estilos.avaliacao}>⭐ {item.avaliacao || "5.0"}</Text>
       </View>
       <TouchableOpacity 
         style={estilos.botaoPerfil}
-        onPress={() => Alert.alert('Perfil', `Ver perfil de ${item.nome}`)}
+        onPress={() => lidarComCliquePerfil(item)}
       >
         <Text style={estilos.textoBotaoPerfil}>Ver</Text>
       </TouchableOpacity>
