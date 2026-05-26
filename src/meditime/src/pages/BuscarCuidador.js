@@ -93,7 +93,7 @@ export default function BuscaCuidadores({ navigation }) {
         },
         {
           text: 'Ver Perfil',
-          onPress: () => Alert.alert('Perfil', `Ver perfil de ${cuidador.nome}`),
+          onPress: () => navigation.navigate('MeuPerfil', { usuarioId: cuidador.id }),
           style: 'default'
         },
         {

@@ -16,13 +16,14 @@ import HomePageIdoso from '../pages/HomePageIdoso';
 import AtivacaoPanico from '../pages/AtivacaoPanico';
 import HomePageFamiliar from '../pages/HomePageFamiliar';
 import HomePageCuidador from '../pages/HomePageCuidador';
+import MeuPerfil from '../pages/MeuPerfil';
 import { useUser } from '../contexts/UserContext';
 
 const Drawer = createDrawerNavigator();
 
 export default function Main() {
   const { user } = useUser();
-  let telaInicial = 'TelaInicialTemporaria';
+  let telaInicial;
 
   const perfilUsuario = user?.perfil ? String(user.perfil).toLowerCase().trim() : '';
 
@@ -147,6 +148,15 @@ export default function Main() {
         name="AtivacaoPanico"
         component={AtivacaoPanico}
         options={{ headerShown: false }}
+      />
+      <Drawer.Screen
+        name="MeuPerfil"
+        component={MeuPerfil}
+        options={{
+          title: 'Meu Perfil',
+          header: (props) => <CustomHeader {...props} />,
+          headerRight: () => <HeaderAvatarButton />,
+        }}
       />
     </Drawer.Navigator>
   );

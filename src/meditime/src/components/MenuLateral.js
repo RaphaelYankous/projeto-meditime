@@ -8,7 +8,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 export default function MenuLateral({ navigation, state }) {
   const { user, setUser, setSigned } = useUser();
   const rotaAtual = state ? state.routeNames[state.index] : '';
-  const telaInicial = user?.perfil === 'idoso' ? 'HomePageIdoso' : 'TelaInicialTemporaria';
+  const perfilFormatado = user?.perfil.charAt(0).toUpperCase() + user?.perfil.slice(1);
+  const telaInicial = `HomePage${perfilFormatado}`
 
   return (
     <View style={styles.container}>
@@ -62,6 +63,12 @@ export default function MenuLateral({ navigation, state }) {
           label="Cadastrar Medicamento"
           active={rotaAtual === 'CadastrarMedicamento'}
           onPress={() => navigation.navigate('CadastrarMedicamento')}
+        />
+        <Drawer.Item
+          icon="account-group"
+          label="Meu Perfil"
+          active={rotaAtual === 'MeuPerfil'}
+          onPress={() => navigation.navigate('MeuPerfil')}
         />
         {user?.perfil === 'idoso' && (
           <Drawer.Item

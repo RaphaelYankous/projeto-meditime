@@ -17,7 +17,7 @@ export default function RegistrarIdoso({ navigation }) {
   const [telefone, setTelefone] = useState('');
   const [endereco, setEndereco] = useState('');
   const [dataNascimento, setDataNascimento] = useState('');
-  const [assistido] = useState(true); // Um idoso SEMPRE será assistido quando cadastrado por terceiros
+  const [assistido] = useState(true);
 
   const handleCadastro = () => {
     if (
