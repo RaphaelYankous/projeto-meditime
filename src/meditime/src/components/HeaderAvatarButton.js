@@ -30,6 +30,8 @@ export default function HeaderAvatarButton({ profileImage }) {
     <Menu
       visible={visible}
       onDismiss={closeMenu}
+      contentStyle={{ backgroundColor: '#fff', borderRadius: 8 }}
+      anchorPosition="bottom"
       anchor={
         <TouchableOpacity onPress={openMenu} style={styles.avatarContainer}>
           <Image
@@ -60,7 +62,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 15, // Dá um respiro da borda direita da tela
+    marginRight: 15,
   },
   avatarImage: {
     width: '100%',

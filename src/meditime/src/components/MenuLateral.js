@@ -63,6 +63,12 @@ export default function MenuLateral({ navigation, state }) {
           active={rotaAtual === 'CadastrarMedicamento'}
           onPress={() => navigation.navigate('CadastrarMedicamento')}
         />
+        <Drawer.Item
+          icon="account-group"
+          label="Meu Perfil"
+          active={rotaAtual === 'MeuPerfil'}
+          onPress={() => navigation.navigate('MeuPerfil')}
+        />
         {user?.perfil === 'idoso' && (
           <Drawer.Item
             icon="alert-box"

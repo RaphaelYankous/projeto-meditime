@@ -22,12 +22,6 @@ export default function Login({ navigation }) {
       return;
     }
 
-    // Essa validação é necessária durante login?
-    if (senha.length < 6) {
-      Alert.alert('Senha curta', 'A senha deve ter pelo menos 6 caracteres.');
-      return;
-    }
-
     login({
       email: email,
       password: senha,
