@@ -11,8 +11,11 @@ export default function CustomHeader({ navigation, options, back }) {
     <View style={[styles.headerContainer, { paddingTop: insets.top }]}>
       <View style={styles.content}>
         <View style={styles.leftSection}>
-          {back ? (
-            <TouchableOpacity onPress={() => navigation.goBack()} style={styles.iconButton}>
+          {back || options.exibirSetaRetorno ? (
+            <TouchableOpacity
+              onPress={() => (options.onBackPress ? options.onBackPress() : navigation.goBack())}
+              style={styles.iconButton}
+            >
               <Icon source="arrow-left" size={28} color="#0369a1" />
             </TouchableOpacity>
           ) : (

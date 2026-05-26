@@ -8,7 +8,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 export default function MenuLateral({ navigation, state }) {
   const { user, setUser, setSigned } = useUser();
   const rotaAtual = state ? state.routeNames[state.index] : '';
-  const telaInicial = user?.perfil === 'idoso' ? 'HomePageIdoso' : 'TelaInicialTemporaria';
+  const perfilFormatado = user?.perfil.charAt(0).toUpperCase() + user?.perfil.slice(1);
+  const telaInicial = `HomePage${perfilFormatado}`
 
   return (
     <View style={styles.container}>

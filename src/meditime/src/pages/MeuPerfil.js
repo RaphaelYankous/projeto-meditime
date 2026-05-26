@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -20,6 +20,17 @@ export default function MeuPerfil({ navigation, route }) {
   const usuarioId = route.params?.usuarioId;
   const targetId = usuarioId || user.id;
   const visualizandoProprioPerfil = targetId === user.id;
+  const perfilFormatado = usuario?.perfil.charAt(0).toUpperCase() + usuario?.perfil.slice(1);
+
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      title: visualizandoProprioPerfil ? 'Meu Perfil' : `Perfil do ${perfilFormatado}`,
+      exibirSetaRetorno: !visualizandoProprioPerfil,
+      onBackPress: !visualizandoProprioPerfil
+        ? () => navigation.navigate('BuscarCuidador')
+        : null,
+    });
+  }, [navigation, visualizandoProprioPerfil, perfilFormatado]);
 
   useEffect(() => {
     async function carregarPerfil() {
@@ -53,8 +64,6 @@ export default function MeuPerfil({ navigation, route }) {
       </View>
     );
   }
-
-  const perfilFormatado = usuario.perfil.charAt(0).toUpperCase() + usuario.perfil.slice(1);
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
@@ -114,11 +123,12 @@ export default function MeuPerfil({ navigation, route }) {
           </View>
         </View>
       </View>
-
-      <TouchableOpacity style={styles.editButton} activeOpacity={0.8}>
-        <MaterialIcons name="edit" size={24} color="#2e9cdc" />
-        <Text style={styles.editButtonText}>Editar Perfil</Text>
-      </TouchableOpacity>
+      {visualizandoProprioPerfil && (
+        <TouchableOpacity style={styles.editButton} activeOpacity={0.8}>
+          <MaterialIcons name="edit" size={24} color="#2e9cdc" />
+          <Text style={styles.editButtonText}>Editar Perfil</Text>
+        </TouchableOpacity>
+      )}
     </ScrollView>
   );
 }

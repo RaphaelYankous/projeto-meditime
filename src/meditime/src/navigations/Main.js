@@ -23,7 +23,7 @@ const Drawer = createDrawerNavigator();
 
 export default function Main() {
   const { user } = useUser();
-  let telaInicial = 'TelaInicialTemporaria';
+  let telaInicial;
 
   const perfilUsuario = user?.perfil ? String(user.perfil).toLowerCase().trim() : '';
 
