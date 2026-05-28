@@ -13,7 +13,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { UserContext } from '../contexts/UserContext';
 
 export default function HomePageIdoso({ navigation }) {
-  const { name } = useContext(UserContext);
+  const { user } = useContext(UserContext);
   const [medicineTaken, setMedicineTaken] = useState(false);
 
   return (
@@ -21,8 +21,8 @@ export default function HomePageIdoso({ navigation }) {
 
       <ScrollView contentContainerStyle={styles.mainContent} showsVerticalScrollIndicator={false}>
         <View style={styles.welcomeSection}>
-          <Text style={styles.greetingTitle}>Bom dia,</Text>
-          <Text style={styles.greetingName}>{name || 'Sr. José'}</Text>
+          <Text style={styles.greetingTitle}>Olá,</Text>
+          <Text style={styles.greetingName}>{user?.nome}</Text>
         </View>
 
         <View style={styles.medCard}>
@@ -59,8 +59,8 @@ export default function HomePageIdoso({ navigation }) {
             style={styles.gridItem}
             onPress={() => navigation.navigate('ConfigPanico')} // ##### navegação ao inves de alerta ########
           >
-            <MaterialIcons name="emergency" size={36} color="white" />
-            <Text style={styles.panicText}>BOTÃO DE{'\n'}PÂNICO</Text>
+            <MaterialIcons name="emergency" size={36} color="#2e9cdc" />
+            <Text style={styles.gridItemText}>Configurações de Pânico</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
@@ -171,6 +171,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: 'bold',
     color: '#0f172a',
+    textAlign: 'center',
   },
   panicBtn: {
     position: 'absolute',
