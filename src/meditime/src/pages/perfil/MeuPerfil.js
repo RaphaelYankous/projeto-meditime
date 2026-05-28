@@ -9,9 +9,9 @@ import {
   Alert,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
-import { useUser } from '../contexts/UserContext';
-import API from '../services/webapi.services';
-import { BASE_URL } from '../services/urls';
+import { useUser } from '../../contexts/UserContext';
+import API from '../../services/webapi.services';
+import { BASE_URL } from '../../services/urls';
 
 export default function MeuPerfil({ navigation, route }) {
   const [usuario, setUsuario] = useState(null);
@@ -26,9 +26,7 @@ export default function MeuPerfil({ navigation, route }) {
     navigation.setOptions({
       title: visualizandoProprioPerfil ? 'Meu Perfil' : `Perfil do ${perfilFormatado}`,
       exibirSetaRetorno: !visualizandoProprioPerfil,
-      onBackPress: !visualizandoProprioPerfil
-        ? () => navigation.navigate('BuscarCuidador')
-        : null,
+      onBackPress: !visualizandoProprioPerfil ? () => navigation.navigate('BuscarCuidador') : null,
     });
   }, [navigation, visualizandoProprioPerfil, perfilFormatado]);
 
@@ -88,6 +86,10 @@ export default function MeuPerfil({ navigation, route }) {
               <Text style={styles.label}>EMAIL</Text>
               <Text style={styles.value}>{usuario?.email}</Text>
             </View>
+            <View style={styles.infoGroup}>
+              <Text style={styles.label}>TELEFONE</Text>
+              <Text style={styles.value}>{usuario?.telefone || 'Não informado'}</Text>
+            </View>
           </View>
         </View>
 
@@ -124,7 +126,11 @@ export default function MeuPerfil({ navigation, route }) {
         </View>
       </View>
       {visualizandoProprioPerfil && (
-        <TouchableOpacity style={styles.editButton} activeOpacity={0.8}>
+        <TouchableOpacity
+          onPress={() => navigation.navigate('EditarPerfil')}
+          style={styles.editButton}
+          activeOpacity={0.8}
+        >
           <MaterialIcons name="edit" size={24} color="#2e9cdc" />
           <Text style={styles.editButtonText}>Editar Perfil</Text>
         </TouchableOpacity>

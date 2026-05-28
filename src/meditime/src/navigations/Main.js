@@ -1,7 +1,6 @@
 import React from 'react';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 
-import TelaInicialTemporaria from '../pages/TelaInicialTemporaria';
 import BuscarCuidador from '../pages/BuscarCuidador';
 import AvaliarCuidador from '../pages/AvaliarCuidador';
 import MenuLateral from '../components/MenuLateral';
@@ -16,7 +15,7 @@ import HomePageIdoso from '../pages/HomePageIdoso';
 import AtivacaoPanico from '../pages/AtivacaoPanico';
 import HomePageFamiliar from '../pages/HomePageFamiliar';
 import HomePageCuidador from '../pages/HomePageCuidador';
-import MeuPerfil from '../pages/MeuPerfil';
+import PerfilStack from './PerfilStack';
 import { useUser } from '../contexts/UserContext';
 
 const Drawer = createDrawerNavigator();
@@ -40,14 +39,6 @@ export default function Main() {
       initialRouteName={telaInicial}
       drawerContent={(props) => <MenuLateral {...props} />}
     >
-      <Drawer.Screen
-        name="TelaInicialTemporaria"
-        component={TelaInicialTemporaria}
-        options={{
-          header: (props) => <CustomHeader {...props} />,
-          headerRight: () => <HeaderAvatarButton />,
-        }}
-      />
 
       <Drawer.Screen
         name="BuscarCuidador"
@@ -150,13 +141,9 @@ export default function Main() {
         options={{ headerShown: false }}
       />
       <Drawer.Screen
-        name="MeuPerfil"
-        component={MeuPerfil}
-        options={{
-          title: 'Meu Perfil',
-          header: (props) => <CustomHeader {...props} />,
-          headerRight: () => <HeaderAvatarButton />,
-        }}
+        name="PerfilStack"
+        component={PerfilStack}
+        options={{ headerShown: false }}
       />
     </Drawer.Navigator>
   );
