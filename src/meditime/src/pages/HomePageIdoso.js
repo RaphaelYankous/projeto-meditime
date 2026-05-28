@@ -59,8 +59,8 @@ export default function HomePageIdoso({ navigation }) {
             style={styles.gridItem}
             onPress={() => navigation.navigate('ConfigPanico')} // ##### navegação ao inves de alerta ########
           >
-            <MaterialIcons name="emergency" size={36} color="white" />
-            <Text style={styles.panicText}>BOTÃO DE{'\n'}PÂNICO</Text>
+            <MaterialIcons name="emergency" size={36} color="#2e9cdc" />
+            <Text style={styles.gridItemText}>Configurações de Pânico</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
@@ -171,6 +171,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: 'bold',
     color: '#0f172a',
+    textAlign: 'center',
   },
   panicBtn: {
     position: 'absolute',
