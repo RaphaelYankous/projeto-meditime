@@ -9,7 +9,7 @@ export default function MenuLateral({ navigation, state }) {
   const { user, setUser, setSigned } = useUser();
   const rotaAtual = state ? state.routeNames[state.index] : '';
   const perfilFormatado = user?.perfil.charAt(0).toUpperCase() + user?.perfil.slice(1);
-  const telaInicial = `HomePage${perfilFormatado}`
+  const telaInicial = `HomePage${perfilFormatado}`;
 
   return (
     <View style={styles.container}>
@@ -67,8 +67,8 @@ export default function MenuLateral({ navigation, state }) {
         <Drawer.Item
           icon="account-group"
           label="Meu Perfil"
-          active={rotaAtual === 'MeuPerfil'}
-          onPress={() => navigation.navigate('MeuPerfil')}
+          active={rotaAtual === 'PerfilStack'}
+          onPress={() => navigation.navigate('PerfilStack', { screen: 'MeuPerfil' })}
         />
         {user?.perfil === 'idoso' && (
           <Drawer.Item
