@@ -13,7 +13,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { UserContext } from '../contexts/UserContext';
 
 export default function HomePageIdoso({ navigation }) {
-  const { name } = useContext(UserContext);
+  const { user } = useContext(UserContext);
   const [medicineTaken, setMedicineTaken] = useState(false);
 
   return (
@@ -21,8 +21,8 @@ export default function HomePageIdoso({ navigation }) {
 
       <ScrollView contentContainerStyle={styles.mainContent} showsVerticalScrollIndicator={false}>
         <View style={styles.welcomeSection}>
-          <Text style={styles.greetingTitle}>Bom dia,</Text>
-          <Text style={styles.greetingName}>{name || 'Sr. José'}</Text>
+          <Text style={styles.greetingTitle}>Olá,</Text>
+          <Text style={styles.greetingName}>{user?.nome}</Text>
         </View>
 
         <View style={styles.medCard}>
