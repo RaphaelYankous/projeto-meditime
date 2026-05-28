@@ -1,12 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import { Alert, View, Text, StyleSheet, FlatList, TouchableOpacity, ActivityIndicator } from 'react-native';
+import {
+  Alert,
+  View,
+  Text,
+  StyleSheet,
+  FlatList,
+  TouchableOpacity,
+  ActivityIndicator,
+} from 'react-native';
 import { Searchbar, Avatar, Provider as PaperProvider } from 'react-native-paper';
-import axios from 'axios';
 import { useUser } from '../contexts/UserContext';
 import { BASE_URL } from '../services/urls';
+import API from '../services/webapi.services';
 
 export default function BuscaCuidadores({ navigation }) {
-  const { user: usuarioLogado, setUser } = useUser(); 
+  const { user: usuarioLogado, setUser } = useUser();
 
   const [textoBusca, settextoBusca] = useState('');
   const [listaFiltrada, setListaFiltrada] = useState([]);
@@ -18,19 +26,19 @@ export default function BuscaCuidadores({ navigation }) {
     async function carregarCuidadores() {
       try {
         setCarregando(true);
-        
+
         // Filtra por perfil direto na API ( 'a pedido de Pedro, testando' )
-        const response = await axios.get(`${BASE_URL}/users`, {
+        const response = await API.get(`${BASE_URL}/users`, {
           params: {
-            perfil: 'cuidador'
-          }
+            perfil: 'cuidador',
+          },
         });
-        
+
         const dadosUsuarios = response.data;
 
         if (usuarioLogado) {
           // Filtra no app só por estado, já que o perfil veio certo do banco
-          const filtradosPorRegiao = dadosUsuarios.filter(user => {
+          const filtradosPorRegiao = dadosUsuarios.filter((user) => {
             return user.estado?.toLowerCase() === usuarioLogado.estado?.toLowerCase();
           });
 
@@ -38,7 +46,7 @@ export default function BuscaCuidadores({ navigation }) {
           setListaFiltrada(filtradosPorRegiao);
         }
       } catch (error) {
-        console.error("Erro ao buscar usuários da API:", error);
+        console.error('Erro ao buscar usuários da API:', error);
         Alert.alert('Erro', 'Não foi possível carregar os cuidadores do servidor.');
       } finally {
         setCarregando(false);
@@ -54,17 +62,17 @@ export default function BuscaCuidadores({ navigation }) {
 
     try {
       setCarregando(true);
-      
+
       const dadosAtualizados = {
-        cuidador: nomeCuidador
+        cuidador: nomeCuidador,
       };
 
-      const response = await axios.patch(`${BASE_URL}/users/${usuarioLogado.id}`, dadosAtualizados);
+      const response = await API.patch(`${BASE_URL}/users/${usuarioLogado.id}`, dadosAtualizados);
 
       // Validação caso a resposta da api seja 200
       if (response.status === 200 || response.status === 204) {
         const usuarioServidorAtualizado = response.data;
-        
+
         if (setUser) {
           setUser(usuarioServidorAtualizado);
         }
@@ -74,7 +82,7 @@ export default function BuscaCuidadores({ navigation }) {
         Alert.alert('Erro', 'Não foi possível salvar o vínculo no servidor.');
       }
     } catch (error) {
-      console.error("Erro ao vincular cuidador:", error);
+      console.error('Erro ao vincular cuidador:', error);
       Alert.alert('Erro', 'Ocorreu um erro ao tentar vincular o cuidador.');
     } finally {
       setCarregando(false);
@@ -89,28 +97,28 @@ export default function BuscaCuidadores({ navigation }) {
       [
         {
           text: 'Cancelar',
-          style: 'cancel'
+          style: 'cancel',
         },
         {
           text: 'Ver Perfil',
           onPress: () => navigation.navigate('MeuPerfil', { usuarioId: cuidador.id }),
-          style: 'default'
+          style: 'default',
         },
         {
           text: 'Vincular Cuidador',
           onPress: () => vincularCuidador(cuidador.nome),
-          style: 'default'
-        }
+          style: 'default',
+        },
       ],
       { cancelable: true }
     );
   };
 
   // Filtro local da barra de pesquisa (busca por nome, cidade ou estado)
-  const onChangeSearch = query => {
+  const onChangeSearch = (query) => {
     settextoBusca(query);
-    
-    const dadosFiltrados = todosCuidadoresRegiao.filter(item => {
+
+    const dadosFiltrados = todosCuidadoresRegiao.filter((item) => {
       const nomeValido = item.nome?.toLowerCase().includes(query.toLowerCase());
       const cidadeValida = item.cidade?.toLowerCase().includes(query.toLowerCase());
       const estadoValido = item.estado?.toLowerCase().includes(query.toLowerCase());
@@ -122,16 +130,19 @@ export default function BuscaCuidadores({ navigation }) {
 
   const renderCuidador = ({ item }) => (
     <View style={estilos.card}>
-      <Avatar.Image size={60} source={{ uri: item.foto || 'https://via.placeholder.com/150' }} style={estilos.avatar} />
+      <Avatar.Image
+        size={60}
+        source={{ uri: item.foto || 'https://via.placeholder.com/150' }}
+        style={estilos.avatar}
+      />
       <View style={estilos.info}>
         <Text style={estilos.nomeCuridador}>{item.nome}</Text>
-        <Text style={estilos.cidade}>{item.bairro || 'Bairro não informado'} - {item.cidade}</Text>
-        <Text style={estilos.avaliacao}>⭐ {item.avaliacao || "5.0"}</Text>
+        <Text style={estilos.cidade}>
+          {item.bairro || 'Bairro não informado'} - {item.cidade}
+        </Text>
+        <Text style={estilos.avaliacao}>⭐ {item.avaliacao || '5.0'}</Text>
       </View>
-      <TouchableOpacity 
-        style={estilos.botaoPerfil}
-        onPress={() => lidarComCliquePerfil(item)}
-      >
+      <TouchableOpacity style={estilos.botaoPerfil} onPress={() => lidarComCliquePerfil(item)}>
         <Text style={estilos.textoBotaoPerfil}>Ver</Text>
       </TouchableOpacity>
     </View>
@@ -141,19 +152,17 @@ export default function BuscaCuidadores({ navigation }) {
     <PaperProvider>
       <View style={estilos.container}>
         <Text style={estilos.titulo}>Encontre um Cuidador</Text>
-        
+
         {usuarioLogado && (
-          <Text style={estilos.subtitulo}>
-            Cuidadores em: {usuarioLogado.estado}
-          </Text>
+          <Text style={estilos.subtitulo}>Cuidadores em: {usuarioLogado.estado}</Text>
         )}
-        
+
         <Searchbar
           placeholder="Buscar por nome, cidade ou estado"
           onChangeText={onChangeSearch}
           value={textoBusca}
           style={estilos.searchbar}
-          inputStyle={{fontSize: 16}}
+          inputStyle={{ fontSize: 16 }}
           iconColor="#33A1DD"
         />
 
@@ -162,7 +171,7 @@ export default function BuscaCuidadores({ navigation }) {
         ) : (
           <FlatList
             data={listaFiltrada}
-            keyExtractor={item => item.id.toString()}
+            keyExtractor={(item) => item.id.toString()}
             renderItem={renderCuidador}
             contentContainerStyle={estilos.lista}
             ListEmptyComponent={
@@ -257,5 +266,5 @@ const estilos = StyleSheet.create({
     marginTop: 50,
     color: '#999',
     fontSize: 16,
-  }
+  },
 });
