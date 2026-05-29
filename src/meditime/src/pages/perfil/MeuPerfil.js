@@ -12,6 +12,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { useUser } from '../../contexts/UserContext';
 import API from '../../services/webapi.services';
 import { BASE_URL } from '../../services/urls';
+import { Image } from 'react-native';
 
 export default function MeuPerfil({ navigation, route }) {
   const [usuario, setUsuario] = useState(null);
@@ -66,6 +67,15 @@ export default function MeuPerfil({ navigation, route }) {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
       <View style={styles.profileHeader}>
+        <View style={styles.avatarWrapper}>
+          {usuario?.fotoPerfil ? (
+            <Image source={{ uri: usuario?.fotoPerfil }} style={styles.avatarImage} />
+          ) : (
+            <View style={styles.avatarPlaceholder}>
+              <MaterialIcons name="person" size={80} color="#33A1DD" />
+            </View>
+          )}
+        </View>
         <Text style={styles.name}>{usuario?.nome}</Text>
         <View style={styles.badge}>
           <Text style={styles.badgeText}>{perfilFormatado}</Text>
@@ -155,6 +165,33 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 8,
+  },
+  avatarWrapper: {
+    width: 160,
+    height: 160,
+    borderRadius: 80,
+    marginBottom: 20,
+    borderWidth: 2,
+    borderColor: '#33A1DD',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 5,
+    backgroundColor: '#fff',
+  },
+  avatarImage: {
+    width: '100%',
+    height: '100%',
+    borderRadius: 80,
+  },
+  avatarPlaceholder: {
+    width: '100%',
+    height: '100%',
+    borderRadius: 80,
+    backgroundColor: '#e0f2fe',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   name: {
     fontSize: 36,

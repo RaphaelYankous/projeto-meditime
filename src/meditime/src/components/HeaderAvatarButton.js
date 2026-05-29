@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
-import { StyleSheet, Image, TouchableOpacity } from 'react-native';
+import { StyleSheet, Image, TouchableOpacity, View } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
 import { Menu } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
 import { useUser } from '../contexts/UserContext';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-export default function HeaderAvatarButton({ profileImage }) {
+export default function HeaderAvatarButton() {
   const navigation = useNavigation();
-  const { setSigned, setUser } = useUser();
+  const { user, setSigned, setUser } = useUser();
 
   const [visible, setVisible] = useState(false);
 
@@ -36,16 +37,13 @@ export default function HeaderAvatarButton({ profileImage }) {
       anchorPosition="bottom"
       anchor={
         <TouchableOpacity onPress={openMenu} style={styles.avatarContainer}>
-          <Image
-            source={
-              profileImage
-                ? { uri: profileImage }
-                : {
-                    uri: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDCWvpApNX3Igd2v9pnL-QTRxs4X8n4Ri3wtS9RdC6xVh_G0Cfv79jUXd2PXSMJ62Er0Q-NMXnadblakIABxGsxxpxJLloOyMgb0RYOFhb4t4QVNsOAB4VRavkRmY_FrEd9mYzIGOih3UM3unLp_PXvxN6jZOHW9DMF9r5-0-cQxsaLr1eEFf4nXt5Ic7DxAOqldzVVdu3GHbd6Lp__7gAouWiXeZXxA0bHPMW2btXsakfpwKPqZWHizsnqSR488-05thClT4Z80Oc0',
-                  }
-            }
-            style={styles.avatarImage}
-          />
+          {user?.fotoPerfil ? (
+            <Image source={{ uri: user?.fotoPerfil }} style={styles.avatarImage} />
+          ) : (
+            <View style={styles.avatarPlaceholder}>
+              <MaterialIcons name="person" size={28} color="#33A1DD" />
+            </View>
+          )}
         </TouchableOpacity>
       }
     >
@@ -54,21 +52,27 @@ export default function HeaderAvatarButton({ profileImage }) {
     </Menu>
   );
 }
-
 const styles = StyleSheet.create({
   avatarContainer: {
+    marginRight: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  avatarImage: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#ebeef4',
-    overflow: 'hidden',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 15,
+    borderWidth: 1,
+    borderColor: '#E1E8ED',
   },
-  avatarImage: {
-    width: '100%',
-    height: '100%',
-    resizeMode: 'cover',
+  avatarPlaceholder: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: '#e0f2fe',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#E1E8ED',
   },
 });
