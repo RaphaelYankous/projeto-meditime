@@ -18,36 +18,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import API from '../../services/webapi.services';
 import { BASE_URL } from '../../services/urls';
-
-const ESTADOS_BR = [
-  'AC',
-  'AL',
-  'AP',
-  'AM',
-  'BA',
-  'CE',
-  'DF',
-  'ES',
-  'GO',
-  'MA',
-  'MT',
-  'MS',
-  'MG',
-  'PA',
-  'PB',
-  'PR',
-  'PE',
-  'PI',
-  'RJ',
-  'RN',
-  'RS',
-  'RO',
-  'RR',
-  'SC',
-  'SP',
-  'SE',
-  'TO',
-];
+import { ESTADOS_BR } from '../../components/EstadosBr';
 
 const schemaEdicao = z.object({
   nome: z.string().min(3, 'O nome deve ter no mínimo 3 caracteres.'),

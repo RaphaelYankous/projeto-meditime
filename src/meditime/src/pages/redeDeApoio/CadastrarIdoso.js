@@ -16,36 +16,7 @@ import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { register } from '../../services/auth.services';
-
-const ESTADOS_BR = [
-  'AC',
-  'AL',
-  'AP',
-  'AM',
-  'BA',
-  'CE',
-  'DF',
-  'ES',
-  'GO',
-  'MA',
-  'MT',
-  'MS',
-  'MG',
-  'PA',
-  'PB',
-  'PR',
-  'PE',
-  'PI',
-  'RJ',
-  'RN',
-  'RS',
-  'RO',
-  'RR',
-  'SC',
-  'SP',
-  'SE',
-  'TO',
-];
+import { ESTADOS_BR } from '../../components/EstadosBr';
 
 const schemaCadastroIdoso = z
   .object({
@@ -114,8 +85,6 @@ export default function RegistrarIdoso({ navigation }) {
         }
         return;
       }
-      console.log(res);
-      console.log(res.data);
 
       if (res && res.user) {
         Alert.alert('Sucesso', `Idoso(a) ${res.user.nome} cadastrado e vinculado à sua conta.`);

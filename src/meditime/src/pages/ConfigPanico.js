@@ -41,11 +41,11 @@ export default function ConfigPanico({ navigation, route }) {
           CommonActions.reset({ index: 0, routes: [{ name: 'HomePageCuidador' }] })
         );
         return;
-      } else if (perfilUsuario === 'familiar') {
-        navigation.dispatch(
-          CommonActions.reset({ index: 0, routes: [{ name: 'HomePageFamiliar' }] })
-        );
-        return;
+      // } else if (perfilUsuario === 'familiar') {
+      //   navigation.dispatch(
+      //     CommonActions.reset({ index: 0, routes: [{ name: 'HomePageFamiliar' }] })
+      //   );
+      //   return;
       } else if (perfilUsuario === 'idoso') {
         if (
           contexto !== 'editarPerfil' &&
