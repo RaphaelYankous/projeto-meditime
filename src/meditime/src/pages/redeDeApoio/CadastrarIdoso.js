@@ -15,7 +15,9 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { useUser } from '../../contexts/UserContext';
 import { register } from '../../services/auth.services';
+import { criarRedeDeApoio } from '../../services/redeDeApoioService';
 import { ESTADOS_BR } from '../../components/EstadosBr';
 
 const schemaCadastroIdoso = z
@@ -36,6 +38,7 @@ const schemaCadastroIdoso = z
   });
 
 export default function RegistrarIdoso({ navigation }) {
+  const { user } = useUser();
   const [loading, setLoading] = useState(false);
   const [modalEstadoVisivel, setModalEstadoVisivel] = useState(false);
 
@@ -72,7 +75,7 @@ export default function RegistrarIdoso({ navigation }) {
       assistido: true,
     };
 
-    register(payload).then((res) => {
+    register(payload).then(async (res) => {
       console.log('Resposta:', res);
       if (res && res.erro) {
         Alert.alert('Erro', res.erro);
@@ -87,13 +90,27 @@ export default function RegistrarIdoso({ navigation }) {
       }
 
       if (res && res.user) {
-        Alert.alert('Sucesso', `Idoso(a) ${res.user.nome} cadastrado e vinculado à sua conta.`);
-        setLoading(false);
-        navigation.navigate('ConfigPanico', {
-          contexto: 'cadastroFamiliar',
-          idosoId: res.user.id,
-        });
-        return;
+        try {
+          await criarRedeDeApoio({
+            familiarId: user.id,
+            idosoId: res.user.id,
+            cuidadorId: null,
+          });
+
+          Alert.alert('Sucesso', `Idoso(a) ${res.user.nome} cadastrado e vinculado à sua conta.`);
+          setLoading(false);
+          return navigation.navigate('ConfigPanico', {
+            contexto: 'cadastroFamiliar',
+            idosoId: res.user.id,
+          });
+        } catch (erro) {
+          setLoading(false);
+          Alert.alert(
+            'Atenção',
+            'O cadastro foi concluído, mas houve um problema ao vincular o idoso à sua conta. Por favor, tente vincular manualmente mais tarde.'
+          );
+          return;
+        }
       }
       Alert.alert('Algo deu errado', 'Tente novamente em alguns instantes.');
       setLoading(false);
