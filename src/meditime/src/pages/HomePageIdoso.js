@@ -9,7 +9,6 @@ import {
   Alert,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
-// import CustomHeader from '../components/CustomHeader';
 import { UserContext } from '../contexts/UserContext';
 
 export default function HomePageIdoso({ navigation }) {
@@ -57,10 +56,10 @@ export default function HomePageIdoso({ navigation }) {
 
           <TouchableOpacity
             style={styles.gridItem}
-            onPress={() => navigation.navigate('ConfigPanico')} // ##### navegação ao inves de alerta ########
+            onPress={() => navigation.navigate('ConfigPanico', { contexto: 'editarPerfil' })}
           >
             <MaterialIcons name="emergency" size={36} color="#2e9cdc" />
-            <Text style={styles.gridItemText}>Configurações de Pânico</Text>
+            <Text style={styles.gridItemText}>Editar botão de Pânico</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
