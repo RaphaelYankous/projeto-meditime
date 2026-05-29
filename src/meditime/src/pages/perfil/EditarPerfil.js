@@ -18,6 +18,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import API from '../../services/webapi.services';
 import { BASE_URL } from '../../services/urls';
+import FotoPicker from '../../components/FotoPicker';
 
 const ESTADOS_BR = [
   'AC',
@@ -50,6 +51,7 @@ const ESTADOS_BR = [
 ];
 
 const schemaEdicao = z.object({
+  fotoPerfil: z.string().optional(),
   nome: z.string().min(3, 'O nome deve ter no mínimo 3 caracteres.'),
   email: z.email('Digite um e-mail válido.'),
   telefone: z.string().min(10, 'O telefone deve ter no mínimo 10 caracteres.'),
@@ -73,6 +75,7 @@ export default function EditarPerfil() {
     resolver: zodResolver(schemaEdicao),
     mode: 'onChange',
     defaultValues: {
+      fotoPerfil: user?.fotoPerfil || '',
       nome: user?.nome || '',
       email: user?.email || '',
       telefone: user?.telefone || '',
@@ -108,6 +111,17 @@ export default function EditarPerfil() {
         showsVerticalScrollIndicator={false}
       >
         <Text style={styles.titulo}>Dados Pessoais</Text>
+
+        <Controller
+          control={control}
+          name="fotoPerfil"
+          render={({ field: { onChange, value } }) => (
+            <FotoPicker
+              imagemAtual={value}
+              onImagemSelecionada={onChange}
+            />
+          )}
+        />
 
         <View style={styles.inputGroup}>
           <Text style={styles.label}>Nome Completo</Text>

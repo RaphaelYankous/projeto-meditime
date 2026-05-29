@@ -15,8 +15,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function Login({ navigation }) {
   const { setSigned, setUser } = useUser();
-  const [email, setEmail] = useState('pedro@gmail.com');
-  const [senha, setSenha] = useState('123@mudar');
+  const [email, setEmail] = useState('');
+  const [senha, setSenha] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleLogin = () => {

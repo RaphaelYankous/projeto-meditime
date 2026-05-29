@@ -14,6 +14,7 @@ import {
 import { Button, RadioButton, Provider as PaperProvider, Modal, Portal } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
 import { register } from '../services/auth.services';
+import FotoPicker from '../components/FotoPicker';
 
 const ESTADOS_BR = [
   'AC',
@@ -47,6 +48,7 @@ const ESTADOS_BR = [
 
 export default function Cadastro() {
   const [nome, setNome] = useState('');
+  const [fotoPerfil, setFotoPerfil] = useState('');
   const [email, setEmail] = useState('');
   const [telefone, setTelefone] = useState('');
   const [senha, setSenha] = useState('');
@@ -86,6 +88,7 @@ export default function Cadastro() {
     setLoading(true);
 
     register({
+      fotoPerfil: fotoPerfil,
       nome: nome,
       email: email,
       telefone: telefone,
@@ -192,6 +195,9 @@ export default function Cadastro() {
                 <Text style={estilos.radioLabel}>Familiar</Text>
               </View>
             </View>
+
+            <Text style={estilos.label}>Sua foto de perfil</Text>
+            <FotoPicker imagemAtual={fotoPerfil} onImagemSelecionada={setFotoPerfil} />
 
             <Text style={estilos.label}>Nome Completo</Text>
             <TextInput
