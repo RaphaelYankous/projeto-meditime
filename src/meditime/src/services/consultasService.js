@@ -34,3 +34,31 @@ export async function salvarConsulta(consulta) {
     return { erro: 'Não foi possível salvar a consulta.' };
   }
 }
+
+export async function atualizarConsulta(id, consulta) {
+  try {
+    const response = await API.put(`${BASE_URL}/consultas/${id}`, consulta);
+    return response.data;
+  } catch (error) {
+    if (error.response) {
+      const status = error.response.status;
+      if (status >= 500) return { erro: 'O servidor está instável. Tente novamente em alguns instantes.' };
+      if (status === 401) return { erro: 'Sessão expirada. Faça login novamente.' };
+    }
+    return { erro: 'Não foi possível atualizar a consulta.' };
+  }
+}
+
+export async function deletarConsulta(id) {
+  try {
+    await API.delete(`${BASE_URL}/consultas/${id}`);
+    return { sucesso: true };
+  } catch (error) {
+    if (error.response) {
+      const status = error.response.status;
+      if (status >= 500) return { erro: 'O servidor está instável. Tente novamente em alguns instantes.' };
+      if (status === 401) return { erro: 'Sessão expirada. Faça login novamente.' };
+    }
+    return { erro: 'Não foi possível excluir a consulta.' };
+  }
+}
