@@ -283,29 +283,10 @@ export default function NovaConsulta({ navigation }) {
           </Text>
         </TouchableOpacity>
 
-        <View style={{ height: 120 }} />
+        <View style={{ height: 100 }} />
       </ScrollView>
 
-      {/* Bottom Nav */}
-      <View style={styles.bottomNav}>
-        <TouchableOpacity style={styles.navItem} activeOpacity={0.7}>
-          <Text style={styles.navIcon}>💊</Text>
-          <Text style={styles.navLabel}>Medicação</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.navItem} activeOpacity={0.7}>
-          <Text style={styles.navIcon}>👥</Text>
-          <Text style={styles.navLabel}>Cuidados</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={[styles.navItem, styles.navItemActive]} activeOpacity={0.7}>
-          <Text style={styles.navIcon}>📅</Text>
-          <Text style={[styles.navLabel, styles.navLabelActive]}>Saúde</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.navItem} activeOpacity={0.7}>
-          <Text style={styles.navIcon}>✚</Text>
-          <Text style={styles.navLabel}>Ajuda</Text>
-        </TouchableOpacity>
-      </View>
-
+      
       {/* FAB SOS */}
       <TouchableOpacity style={styles.fabSos} activeOpacity={0.85}>
         <Text style={styles.fabSosIcon}>✚</Text>
