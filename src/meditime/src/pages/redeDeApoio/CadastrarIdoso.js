@@ -99,6 +99,7 @@ export default function RegistrarIdoso({ navigation }) {
 
           Alert.alert('Sucesso', `Idoso(a) ${res.user.nome} cadastrado e vinculado à sua conta.`);
           setLoading(false);
+          navigation.popToTop();
           return navigation.navigate('ConfigPanico', {
             contexto: 'cadastroFamiliar',
             idosoId: res.user.id,

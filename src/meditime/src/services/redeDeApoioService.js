@@ -9,3 +9,21 @@ export async function criarRedeDeApoio(params) {
     throw error;
   }
 }
+
+export async function buscarRedesPorFamiliar(familiarId) {
+  try {
+    const response = await API.get(`${BASE_URL}/redeDeApoio?familiarId=${familiarId}`);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function buscarUsuarioPorId(id) {
+  try {
+    const response = await API.get(`${BASE_URL}/users/${id}`);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}

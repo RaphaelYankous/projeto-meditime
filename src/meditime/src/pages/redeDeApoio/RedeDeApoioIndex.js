@@ -1,22 +1,56 @@
-import React from 'react';
+import React, { useState, useCallback } from 'react';
 import { View, Text, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
 import { Button } from 'react-native-paper';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useUser } from '../../contexts/UserContext';
-
-const MOCK_IDOSOS = [
-  { id: '11', nome: 'Dona Maria Silva', email: 'maria.silva@email.com', perfil: 'Idoso' },
-  { id: '12', nome: 'Seu Roberto Gomes', email: 'roberto.g@email.com', perfil: 'Idoso' },
-];
+import { buscarRedesPorFamiliar, buscarUsuarioPorId } from '../../services/redeDeApoioService';
+import { Alert } from 'react-native';
+import { ActivityIndicator } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
 
 export default function RedeDeApoioIndex({ navigation }) {
   const { user } = useUser();
+  const [idosos, setIdosos] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const carregarRedeDeApoio = useCallback(async () => {
+    try {
+      setLoading(true);
+      const redes = await buscarRedesPorFamiliar(user.id);
+
+      if (!redes || redes.length === 0) {
+        setIdosos([]);
+        return;
+      }
+
+      const promessasDeBusca = redes.map((rede) => buscarUsuarioPorId(rede.idosoId));
+      const idososEncontrados = await Promise.all(promessasDeBusca);
+
+      setIdosos(idososEncontrados);
+    } catch (error) {
+      console.error('Erro ao carregar rede:', error);
+      Alert.alert('Erro', 'Não foi possível carregar a sua rede de apoio.');
+    } finally {
+      setLoading(false);
+    }
+  }, [user.id]);
+
+  useFocusEffect(
+    useCallback(() => {
+      carregarRedeDeApoio();
+    }, [carregarRedeDeApoio])
+  );
 
   const renderItem = ({ item }) => (
     <TouchableOpacity
       style={styles.card}
       activeOpacity={0.7}
-      onPress={() => console.log(`Navegar para detalhes do idoso: ${item.id}`)}
+      onPress={() =>
+        navigation.navigate('PerfilStack', {
+          screen: 'MeuPerfil',
+          params: { usuarioId: item.id },
+        })
+      }
     >
       <View style={styles.avatarContainer}>
         <MaterialIcons name="person" size={32} color="#33A1DD" />
@@ -34,12 +68,25 @@ export default function RedeDeApoioIndex({ navigation }) {
         <Text style={styles.email} numberOfLines={1}>
           {item.email}
         </Text>
+        {!item.botaoPanico && (
+          <View style={styles.alertaBadge}>
+            <MaterialIcons name="error-outline" size={14} color="#ef4444" />
+            <Text style={styles.alertaText}>Sem Botão de Pânico</Text>
+          </View>
+        )}
       </View>
 
       <MaterialIcons name="chevron-right" size={24} color="#94A3B8" />
     </TouchableOpacity>
   );
-
+  if (loading) {
+    return (
+      <View style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
+        <ActivityIndicator size="large" color="#33A1DD" />
+        <Text style={{ marginTop: 10, color: '#64748b' }}>Carregando sua rede...</Text>
+      </View>
+    );
+  }
   return (
     <View style={styles.container}>
       <View style={styles.infoContainer}>
@@ -51,11 +98,16 @@ export default function RedeDeApoioIndex({ navigation }) {
       </View>
 
       <FlatList
-        data={MOCK_IDOSOS}
-        keyExtractor={(item) => item.id}
+        data={idosos}
+        keyExtractor={(item) => String(item.id)} // Garante que o ID seja string
         renderItem={renderItem}
         contentContainerStyle={styles.listaContainer}
         showsVerticalScrollIndicator={false}
+        ListEmptyComponent={
+          <Text style={{ textAlign: 'center', color: '#64748b', marginTop: 50, fontSize: 18 }}>
+            Você ainda não vinculou nenhum idoso à sua conta.
+          </Text>
+        }
       />
 
       {user.perfil !== 'idoso' && (
@@ -151,6 +203,24 @@ const styles = StyleSheet.create({
   email: {
     fontSize: 14,
     color: '#64748b',
+  },
+  alertaBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#fef2f2',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 6,
+    alignSelf: 'flex-start',
+    marginTop: 6,
+    borderWidth: 1,
+    borderColor: '#fee2e2',
+  },
+  alertaText: {
+    fontSize: 11,
+    fontWeight: 'bold',
+    color: '#ef4444',
+    marginLeft: 4,
   },
   botaoPaper: {
     backgroundColor: '#33A1DD',
