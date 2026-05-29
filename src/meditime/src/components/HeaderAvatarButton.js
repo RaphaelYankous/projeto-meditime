@@ -16,7 +16,9 @@ export default function HeaderAvatarButton({ profileImage }) {
 
   const handleIrParaPerfil = () => {
     closeMenu();
-    navigation.navigate('MeuPerfil');
+    navigation.navigate('PerfilStack', {
+      screen: 'MeuPerfil',
+    });
   };
 
   const handleSair = async () => {

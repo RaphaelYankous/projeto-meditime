@@ -15,11 +15,40 @@ import { Button, RadioButton, Provider as PaperProvider, Modal, Portal } from 'r
 import { useNavigation } from '@react-navigation/native';
 import { register } from '../services/auth.services';
 
-const ESTADOS_BR = ['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'];
+const ESTADOS_BR = [
+  'AC',
+  'AL',
+  'AP',
+  'AM',
+  'BA',
+  'CE',
+  'DF',
+  'ES',
+  'GO',
+  'MA',
+  'MT',
+  'MS',
+  'MG',
+  'PA',
+  'PB',
+  'PR',
+  'PE',
+  'PI',
+  'RJ',
+  'RN',
+  'RS',
+  'RO',
+  'RR',
+  'SC',
+  'SP',
+  'SE',
+  'TO',
+];
 
 export default function Cadastro() {
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
+  const [telefone, setTelefone] = useState('');
   const [senha, setSenha] = useState('');
   const [confirmarSenha, setConfirmarSenha] = useState('');
   const [perfil, setPerfil] = useState('idoso');
@@ -27,15 +56,23 @@ export default function Cadastro() {
   const [cidade, setCidade] = useState('');
   const [endereco, setEndereco] = useState('');
   const [bairro, setBairro] = useState('');
-  
+  const [loading, setLoading] = useState(false);
+
   const [modalEstadoVisivel, setModalEstadoVisivel] = useState(false);
 
   const navigation = useNavigation();
 
   const handleCriarConta = () => {
     if (
-      !nome.trim() || !email.trim() || !senha.trim() || !confirmarSenha.trim() ||
-      !estado || !cidade.trim() || !endereco.trim() || !bairro.trim()
+      !nome.trim() ||
+      !email.trim() ||
+      !telefone.trim() ||
+      !senha.trim() ||
+      !confirmarSenha.trim() ||
+      !estado ||
+      !cidade.trim() ||
+      !endereco.trim() ||
+      !bairro.trim()
     ) {
       Alert.alert('Erro', 'Preencha todos os campos, incluindo o endereço, para continuar.');
       return;
@@ -46,24 +83,29 @@ export default function Cadastro() {
       return;
     }
 
+    setLoading(true);
+
     register({
       nome: nome,
       email: email,
+      telefone: telefone,
       password: senha,
       perfil: perfil,
       estado: estado,
       cidade: cidade,
       endereco: endereco,
-      bairro: bairro
+      bairro: bairro,
     }).then((res) => {
       console.log('Resposta:', res);
       if (res && res.erro) {
         Alert.alert('Erro', res.erro);
+        setLoading(false);
         return;
       }
       if (res) {
         console.log('Conta registrada: ', res);
         Alert.alert('Sucesso', 'Sua conta foi criada com sucesso.');
+        setLoading(false);
         navigation.navigate('LandingPage');
         return;
       }
@@ -169,6 +211,16 @@ export default function Cadastro() {
               onChangeText={setEmail}
             />
 
+            <Text style={estilos.label}>Telefone</Text>
+            <TextInput
+              style={estilos.input}
+              placeholder="(XX) XXXXX-XXXX"
+              keyboardType="numeric"
+              autoCapitalize="none"
+              value={telefone}
+              onChangeText={setTelefone}
+            />
+
             <View style={estilos.linhaInput}>
               <View style={{ flex: 1, marginRight: 10 }}>
                 <Text style={estilos.label}>Estado (UF)</Text>
@@ -229,8 +281,10 @@ export default function Cadastro() {
 
             <Button
               mode="contained"
-              icon="account-check"
+              icon={loading ? undefined : 'account-check'}
               onPress={handleCriarConta}
+              disabled={loading}
+              loading={loading}
               style={estilos.botaoPaper}
               contentStyle={estilos.contentBotao}
               labelStyle={estilos.textoBotaoPaper}
@@ -314,7 +368,7 @@ const estilos = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#E1E8ED',
     marginBottom: 18,
-    height: 58, 
+    height: 58,
     justifyContent: 'center',
   },
   textoSelect: {
