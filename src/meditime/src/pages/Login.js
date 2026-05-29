@@ -1,5 +1,13 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, Image, Alert } from 'react-native';
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+  Image,
+  Alert,
+} from 'react-native';
 import { Button, Provider as PaperProvider } from 'react-native-paper';
 import { useUser } from '../contexts/UserContext';
 import { login } from '../services/auth.services';
@@ -9,6 +17,7 @@ export default function Login({ navigation }) {
   const { setSigned, setUser } = useUser();
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const handleLogin = () => {
     if (!email.trim() || !senha.trim()) {
@@ -22,6 +31,8 @@ export default function Login({ navigation }) {
       return;
     }
 
+    setLoading(true);
+
     login({
       email: email,
       password: senha,
@@ -29,6 +40,7 @@ export default function Login({ navigation }) {
       console.log('Resposta:', res);
       if (res && res.erro) {
         Alert.alert('Atenção', res.erro);
+        setLoading(false);
         return;
       }
       if (res && res.user) {
@@ -36,6 +48,7 @@ export default function Login({ navigation }) {
         await AsyncStorage.setItem('@TOKEN_KEY', res.accessToken);
         setUser(res.user);
         setSigned(true);
+        setLoading(false);
         return;
       }
 
@@ -85,8 +98,10 @@ export default function Login({ navigation }) {
 
           <Button
             mode="contained"
-            icon="login"
+            icon={loading ? undefined : 'login'}
             onPress={handleLogin}
+            disabled={loading}
+            loading={loading}
             style={estilos.botaoPaper}
             contentStyle={estilos.contentBotao}
             labelStyle={estilos.textoBotaoPaper}

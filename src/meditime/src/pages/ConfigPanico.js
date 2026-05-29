@@ -26,12 +26,12 @@ export default function ConfigPanico({ navigation, route }) {
     { id: '1', nome: 'Maria Filha', telefone: '(31) 99999-9999', cor: '#dcfce7', corTexto: '#16a34a' }
   ]);
 
-  const { contexto, idosoid } = route.params || {};
+  const { contexto, idosoId } = route.params || {};
   const { user, setUser, setSigned } = useUser();
 
   const handleConcluir = async () => {
     try {
-      const targetUserId = idosoid || user?.id;
+      const targetUserId = idosoId || user?.id;
 
       if (!targetUserId) {
         Alert.alert('Erro', 'Não foi possível identificar o usuário.');
@@ -51,7 +51,7 @@ export default function ConfigPanico({ navigation, route }) {
         Alert.alert('Sucesso!', 'Configurações do botão de pânico salvas.');
         setUser(res.data);
       } else if (contexto === 'cadastroFamiliar') {
-        Alert.alert('Sucesso!', 'Botão do idoso cadastrado com sucesso.');
+        Alert.alert('Sucesso!', 'Botão de pânico do idoso cadastrado com sucesso.');
         navigation.dispatch(
           CommonActions.reset({
             index: 0,
