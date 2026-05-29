@@ -1,27 +1,65 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { 
   View, Text, TouchableOpacity, Image, StyleSheet, 
-  SafeAreaView, ScrollView, Platform, StatusBar, Linking, Alert 
+  ScrollView, Platform, StatusBar, Linking, Alert 
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Provider as PaperProvider } from 'react-native-paper'; // Importação padrão do projeto
+import { Provider as PaperProvider } from 'react-native-paper';
+import { useFocusEffect } from '@react-navigation/native';
+import { useUser } from '../contexts/UserContext';
+import * as SMS from 'expo-sms';
 
 export default function AtivacaoPanico({ navigation }) {
   const [tempoRestante, setTempoRestante] = useState(5);
+  const { user } = useUser();
+  const smsEnviado = useRef(false); 
+  const enderecoUsuario = user?.endereco 
+    ? `${user.endereco}${user.bairro ? ` - ${user.bairro}` : ''}`
+    : 'Endereço não cadastrado';
+
+  useFocusEffect(
+    useCallback(() => {
+      setTempoRestante(5);
+      smsEnviado.current = false;
+    }, [])
+  );
+
+  const enviarSMS = useCallback(async () => {
+    if (!user?.contatos || user.contatos.length === 0) {
+      return;
+    }
+
+    const numeros = user.contatos.map(c => c.telefone.replace(/[^0-9+]/g, '')); 
+    const nome = user?.nome || 'O(a) usuário(a)';
+    const mensagem = `🚨 ALERTA DE EMERGÊNCIA: ${nome} acionou o botão de pânico e precisa de ajuda! Localização: ${enderecoUsuario}. Por favor, tente contato imediatamente!`;
+
+    try {
+      const disponivel = await SMS.isAvailableAsync();
+      
+      if (disponivel) {
+        await SMS.sendSMSAsync(numeros, mensagem);
+      } else {
+        Alert.alert('Aviso', 'Este dispositivo não suporta o envio de SMS nativo.');
+      }
+    } catch (error) {
+      console.error('Erro ao abrir o app de mensagens:', error);
+      Alert.alert('Erro', 'Não foi possível abrir o aplicativo de mensagens.');
+    }
+  }, [user, enderecoUsuario]);
 
   useEffect(() => {
     if (tempoRestante > 0) {
-      const timer = setTimeout(() => setTempoRestante(tempoRestante - 1), 1000);
+      const timer = setTimeout(() => setTempoRestante(prev => prev - 1), 1000);
       return () => clearTimeout(timer);
-    } else {
-      console.log('Alerta definitivo disparado!');
-    }
-  }, [tempoRestante]);
+    } 
 
-  const handleCancelar = () => {
-    Alert.alert("Alerta Cancelado", "O pedido de socorro foi cancelado com sucesso.");
-    navigation.goBack();
-  };
+    else if (tempoRestante === 0 && !smsEnviado.current) {
+      console.log('Alerta definitivo disparado!');
+      smsEnviado.current = true;
+      enviarSMS(); 
+    }
+  }, [tempoRestante, enviarSMS]);
 
   const handleLigarEmergencia = () => {
     Linking.openURL('tel:192');
@@ -29,37 +67,42 @@ export default function AtivacaoPanico({ navigation }) {
 
   return (
     <PaperProvider>
-      <SafeAreaView style={estilos.container}>
-        <StatusBar barStyle="dark-content" backgroundColor="#fee2e2" />
+      <SafeAreaView style={[estilos.container, tempoRestante === 0 && { backgroundColor: '#dcfce7' }]}>
+        <StatusBar 
+          barStyle="dark-content" 
+          backgroundColor={tempoRestante === 0 ? '#dcfce7' : '#fee2e2'} 
+        />
         
         <ScrollView contentContainerStyle={estilos.containerConteudo} showsVerticalScrollIndicator={false}>
           
           <View style={estilos.containerCabecalho}>
-            <View style={estilos.badgeAlerta}>
-              <MaterialIcons name="emergency" size={20} color="white" />
+            <View style={[estilos.badgeAlerta, tempoRestante === 0 && { backgroundColor: '#22c55e' }]}>
+              <MaterialIcons name={tempoRestante === 0 ? "check-circle" : "emergency"} size={20} color="white" />
               <Text style={estilos.textoBadge}>ALERTA ENVIADO</Text>
             </View>
             <Text style={estilos.tituloPrincipal}>Socorro Solicitado</Text>
           </View>
 
-          <View style={estilos.cartaoCancelamento}>
+          <View style={[estilos.cartaoCronometro, tempoRestante === 0 && { borderColor: '#22c55e' }]}>
             <Text style={estilos.textoCartao}>
-              Toque abaixo se isto foi um erro.{'\n'}O alerta será cancelado em:
+              {tempoRestante > 0 
+                ? 'O alerta será enviado aos seus contatos em:' 
+                : 'Os seus contatos foram notificados!'}
             </Text>
             
             <View style={estilos.containerCronometro}>
-              <View style={[estilos.circuloCronometro, tempoRestante === 0 && { borderColor: '#ef4444' }]}>
-                <Text style={estilos.textoCronometro}>{tempoRestante}</Text>
+              <View style={[estilos.circuloCronometro, tempoRestante === 0 && { borderColor: '#22c55e' }]}>
+                {tempoRestante > 0 ? (
+                  <Text style={estilos.textoCronometro}>{tempoRestante}</Text>
+                ) : (
+                  <MaterialIcons name="check" size={64} color="#22c55e" />
+                )}
               </View>
             </View>
-
-            <TouchableOpacity style={estilos.botaoCancelar} onPress={handleCancelar} activeOpacity={0.8}>
-              <Text style={estilos.textoBotaoCancelar}>CANCELAR AGORA</Text>
-            </TouchableOpacity>
           </View>
 
           <TouchableOpacity 
-            style={estilos.botaoLigarEmergencia} 
+            style={[estilos.botaoLigarEmergencia, tempoRestante === 0 && { backgroundColor: '#22c55e', borderColor: '#16a34a' }]} 
             onPress={handleLigarEmergencia}
             activeOpacity={0.9}
           >
@@ -84,47 +127,51 @@ export default function AtivacaoPanico({ navigation }) {
             
             <View style={estilos.containerImagemMapa}>
               <Image 
-                source={{ uri: 'https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800' }} 
+                source={{ uri: 'https://images.unsplash.com/vector-1738926577749-2a1bf7a398f8?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8bWFwYXxlbnwwfHwwfHx8MA%3D%3D' }} 
                 style={estilos.imagemMapa} 
               />
               <View style={estilos.sobreposicaoEndereco}>
-                <Text style={estilos.textoEndereco}>Rua das Azaleias, 452 - Bela Vista</Text>
+                <Text style={estilos.textoEndereco}>{enderecoUsuario}</Text>
               </View>
             </View>
           </View>
 
           <View style={estilos.secaoContatos}>
-            <Text style={estilos.tituloSecao}>Contatos Notificados</Text>
+            <Text style={[estilos.tituloSecao, tempoRestante === 0 && { color: '#166534' }]}>
+              Contatos Notificados
+            </Text>
             
-            <View style={estilos.itemContato}>
-              <View style={estilos.contatoEsquerda}>
-                <View style={estilos.avatar}>
-                  <MaterialIcons name="person" size={32} color="#33A1DD" />
+            {user?.contatos && user.contatos.length > 0 ? (
+              user.contatos.map((contato, index) => (
+                <View key={contato.id || index} style={estilos.itemContato}>
+                  <View style={estilos.contatoEsquerda}>
+                    <View style={estilos.avatar}>
+                      <Text style={estilos.textoAvatar}>
+                        {contato.nome ? contato.nome.charAt(0).toUpperCase() : '?'}
+                      </Text>
+                    </View>
+                    <View>
+                      <Text style={estilos.nomeContato}>{contato.nome}</Text>
+                      <Text style={[estilos.statusContato, tempoRestante === 0 && { color: '#16a34a', fontWeight: '500' }]}>
+                        {tempoRestante === 0 ? 'Notificação enviada!' : `Aguardando para notificar...`}
+                      </Text>
+                    </View>
+                  </View>
+                  {tempoRestante === 0 && (
+                    <MaterialIcons name="check-circle" size={32} color="#22c55e" />
+                  )}
                 </View>
-                <View>
-                  <Text style={estilos.nomeContato}>Maria Filha</Text>
-                  <Text style={estilos.statusContato}>Mensagem enviada há 1 min</Text>
-                </View>
-              </View>
-              <MaterialIcons name="check-circle" size={32} color="#22c55e" />
-            </View>
+              ))
+            ) : (
+              <Text style={estilos.textoSemContatos}>
+                Nenhum contato de emergência configurado.
+              </Text>
+            )}
 
-            <View style={estilos.itemContato}>
-              <View style={estilos.contatoEsquerda}>
-                <View style={estilos.avatar}>
-                  <MaterialIcons name="medical-services" size={32} color="#33A1DD" />
-                </View>
-                <View>
-                  <Text style={estilos.nomeContato}>João Médico</Text>
-                  <Text style={estilos.statusContato}>Notificação recebida</Text>
-                </View>
-              </View>
-              <MaterialIcons name="check-circle" size={32} color="#22c55e" />
-            </View>
           </View>
 
           <View style={estilos.rodapeInformativo}>
-            <Text style={estilos.textoRodape}>
+            <Text style={[estilos.textoRodape, tempoRestante === 0 && { color: 'rgba(21, 128, 61, 0.8)' }]}>
               Mantenha a calma e permaneça no local.{'\n'}A ajuda está a caminho.
             </Text>
           </View>
@@ -132,9 +179,13 @@ export default function AtivacaoPanico({ navigation }) {
         </ScrollView>
 
         <View style={estilos.containerAcaoFlutuante}>
-          <TouchableOpacity style={estilos.botaoChatOrientacao} activeOpacity={0.9}>
-            <MaterialIcons name="chat-bubble" size={24} color="white" />
-            <Text style={estilos.textoBotaoChat}>ABRIR CHAT DE ORIENTAÇÃO</Text>
+          <TouchableOpacity 
+            style={estilos.botaoVoltar} 
+            activeOpacity={0.9}
+            onPress={() => navigation.navigate('HomePageIdoso')}
+          >
+            <MaterialIcons name="arrow-back" size={24} color="white" />
+            <Text style={estilos.textoBotaoVoltar}>VOLTAR PARA O INÍCIO</Text>
           </TouchableOpacity>
         </View>
 
@@ -179,7 +230,7 @@ const estilos = StyleSheet.create({
     color: '#7f1d1d', 
     textAlign: 'center', 
   },
-  cartaoCancelamento: { 
+  cartaoCronometro: { 
     backgroundColor: '#ffffff', 
     borderRadius: 40, 
     padding: 32, 
@@ -201,14 +252,13 @@ const estilos = StyleSheet.create({
     justifyContent: 'center', 
     width: 128, 
     height: 128,
-    marginBottom: 20
   },
   circuloCronometro: { 
     width: 128, 
     height: 128, 
     borderRadius: 64, 
     borderWidth: 8, 
-    borderColor: '#F0F5F9', 
+    borderColor: '#ef4444', 
     alignItems: 'center', 
     justifyContent: 'center' 
   },
@@ -216,18 +266,6 @@ const estilos = StyleSheet.create({
     fontSize: 56, 
     fontWeight: '900', 
     color: '#ef4444' 
-  },
-  botaoCancelar: { 
-    width: '100%', 
-    backgroundColor: '#F0F5F9', 
-    paddingVertical: 24, 
-    borderRadius: 20, 
-    alignItems: 'center' 
-  },
-  textoBotaoCancelar: { 
-    fontSize: 20, 
-    fontWeight: 'bold', 
-    color: '#000' 
   },
   botaoLigarEmergencia: { 
     backgroundColor: '#ef4444', 
@@ -349,10 +387,15 @@ const estilos = StyleSheet.create({
     width: 56, 
     height: 56, 
     borderRadius: 28, 
-    backgroundColor: '#F0F5F9', 
+    backgroundColor: '#dbeafe', 
     alignItems: 'center', 
     justifyContent: 'center',
     marginRight: 15
+  },
+  textoAvatar: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#0284c7'
   },
   nomeContato: { 
     fontSize: 20, 
@@ -363,6 +406,13 @@ const estilos = StyleSheet.create({
     fontSize: 14, 
     color: '#666', 
     marginTop: 2 
+  },
+  textoSemContatos: {
+    textAlign: 'center',
+    color: '#ef4444',
+    fontSize: 16,
+    fontStyle: 'italic',
+    marginTop: 10
   },
   rodapeInformativo: { 
     paddingVertical: 24, 
@@ -382,17 +432,17 @@ const estilos = StyleSheet.create({
     alignItems: 'center', 
     paddingHorizontal: 24 
   },
-  botaoChatOrientacao: { 
+  botaoVoltar: { 
     width: '100%', 
     flexDirection: 'row', 
-    backgroundColor: '#000', 
+    backgroundColor: '#475569',
     paddingVertical: 20, 
     borderRadius: 32, 
     alignItems: 'center', 
     justifyContent: 'center', 
     elevation: 10 
   },
-  textoBotaoChat: { 
+  textoBotaoVoltar: { 
     color: 'white', 
     fontSize: 16, 
     fontWeight: 'bold', 
