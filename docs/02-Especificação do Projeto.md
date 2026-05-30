@@ -139,7 +139,7 @@ A oportunidade de melhoria aqui é reduzir drasticamente o tempo de comunicaçã
 
 Para garantir o acompanhamento estratégico e a evolução contínua do projeto MediTime, foram definidos indicadores de desempenho estruturados com base nas perspectivas do Balanced Scorecard (BSC): Financeira, Clientes, Processos Internos e Aprendizado e Crescimento.
 
-O objetivo principal destas métricas é mensurar não apenas a viabilidade técnica e comercial da plataforma, mas, sobretudo, o seu impacto real na qualidade de vida dos usuários. Isso inclui avaliar a eficácia do sistema na promoção da adesão aos tratamentos médicos e a agilidade da rede de apoio em situações de emergência ou omissão de doses.
+O objetivo principal destas métricas é mensurar não apenas a viabilidade técnica e comercial da plataforma, mas, sobretudo, o seu impacto real na qualidade de vida dos usuários. Isso inclui r a eficácia do sistema na promoção da adesão aos tratamentos médicos e a agilidade da rede de apoio em situações de emergência ou omissão de doses.
 
 A tabela a seguir apresenta detalhadamente os cinco indicadores estabelecidos:
 
@@ -170,7 +170,7 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 |RF-008| Permitir o registro de consultas médicas (Data, Local e Hora) | ALTA |
 |RF-009| Registrar histórico completo de ingestão | MÉDIA |
 |RF-010| Permitir a busca de cuidadores com filtros de localização e especialidade | MÉDIA | 
-|RF-011| Exibir perfil do cuidador com qualificações e avaliações   | MÉDIA |
+|RF-011| Exibir perfil do cuidador com qualificações e avaliações   | BAIXA |
 |RF-012| Emitir relatório de adesão à medicação em PDF para acompanhamento médico| MÉDIA | 
 |RF-013| Permitir inserção de comentários diários sobre o status geral do idoso   | MÉDIA |
 |RF-014| Permitir o registro de ocorrências críticas (quedas, febre, síncope) | MÉDIA |
