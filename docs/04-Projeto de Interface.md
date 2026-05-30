@@ -20,22 +20,24 @@ Diferente de esboços de baixa fidelidade, optamos por apresentar os protótipos
 Responsáveis pelo primeiro contato. Permite a distinção entre Idoso, Familiar e Cuidador, com campos amplos para facilitar a digitação.
 
 <p align="center">
-  <img width="319" alt="Tela de Cadastro e Login" src="https://github.com/user-attachments/assets/39f878e1-5b16-4266-928d-157322d0882e" />
+  <img width="416" height="897" alt="image" src="https://github.com/user-attachments/assets/3dc32deb-f58c-40fe-bccc-975ed9689db8" />
+  <img width="417" height="880" alt="image" src="https://github.com/user-attachments/assets/31f3822f-27cf-4c0a-93d3-6810921630f5" />
+  <img width="419" height="883" alt="image" src="https://github.com/user-attachments/assets/867face2-2ce7-46b5-98d7-b503e4d278b9" />
 </p>
 
 ### 2. Cadastro de Medicamentos e Alarmes (RF-002, RF-003)
 Interface para inserção de remédios com foto, dosagem e configuração de alarmes persistentes com função soneca.
 
 <p align="center">
-  <img width="406" height="709" alt="image" src="https://github.com/user-attachments/assets/6489b2bf-2de7-40fb-91d1-ce869daff430" />
-
+  <img width="418" height="878" alt="image" src="https://github.com/user-attachments/assets/f9ab8f4b-9e99-4efc-8f26-b9d7ee21a935" />
+  <img width="419" height="880" alt="image" src="https://github.com/user-attachments/assets/fa4f1d5e-3e60-4433-a296-b86b65419ca9" />
 </p>
 
 ### 3. Dashboard Principal e Confirmação (RF-003, RF-004)
 Centraliza os indicadores de saúde e a timeline do dia, permitindo a confirmação rápida da ingestão da dose.
 
 <p align="center">
-  <img width="333" alt="Dashboard Principal" src="https://github.com/user-attachments/assets/558d920c-df74-4963-93fb-9dbfccfed44f" />
+  <img width="419" height="879" alt="image" src="https://github.com/user-attachments/assets/963d2e3f-905e-44c6-bf3d-485420af4bf7" />
 </p>
 
 ### 4. Rede de Apoio e Notificações (RF-005, RF-008)
@@ -49,14 +51,15 @@ Tela de gestão de familiares vinculados e interface de alertas automáticos par
 Recurso visual de alto contraste para chamadas de emergência e registro de ocorrências críticas (quedas/mal-estar).
 
 <p align="center">
-  <img width="406" height="677" alt="image" src="https://github.com/user-attachments/assets/27dd40ed-416d-4050-bf5b-54e563ae0db1" />
+  <img width="418" height="894" alt="image" src="https://github.com/user-attachments/assets/83ea5d9c-ce56-4d42-acd1-449a80d017c6" />
 </p>
 
 ### 6. Histórico de Sinais Vitais e Diário (RF-007, RF-012)
 Monitoramento de pressão arterial, glicemia e espaço para comentários diários sobre o status do idoso.
 
 <p align="center">
-  <img width="437" height="676" alt="image" src="https://github.com/user-attachments/assets/3c0f31d4-c4ff-4157-be31-2903319fa59a" />
+  <img width="412" height="893" alt="image" src="https://github.com/user-attachments/assets/a259e4ba-dec4-4dcf-9525-035b215b7b78" />
+  <img width="418" height="876" alt="image" src="https://github.com/user-attachments/assets/ee345758-3d56-4a92-a10e-55585cc47fbc" />
 </p>
 
 ### 7. Marketplace de Cuidadores e Mapa (RF-009, RF-010, RF-017)
@@ -77,7 +80,7 @@ Interface dedicada à gestão quantitativa com avisos automáticos de baixo esto
 Apresentação de dados analíticos para exportação em PDF e calendário de consultas agendadas.
 
 <p align="center">
-  <img width="330" alt="Relatórios e Agenda" src="https://github.com/user-attachments/assets/9c506a17-5903-42e2-8644-7fc44cfd44ce" />
+  <img width="414" height="890" alt="image" src="https://github.com/user-attachments/assets/e19ca85c-cf99-4b87-962b-1e713db7da4f" />
 </p>
 
 ### 10. Assinaturas e Modelo de Negócio (RF-016)
