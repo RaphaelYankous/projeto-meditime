@@ -17,6 +17,8 @@ import HomePageFamiliar from '../pages/HomePageFamiliar';
 import HomePageCuidador from '../pages/HomePageCuidador';
 import PerfilStack from './PerfilStack';
 import { useUser } from '../contexts/UserContext';
+import AvisoConsulta from '../pages/AvisoConsulta';
+import ConfirmacaoMedicamento from '../pages/ConfirmacaoMedicamento';
 
 const Drawer = createDrawerNavigator();
 
@@ -88,6 +90,20 @@ export default function Main() {
       <Drawer.Screen
         name="CadastrarMedicamento"
         component={CadastrarMedicamento}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Drawer.Screen
+        name="AvisoConsulta"
+        component={AvisoConsulta}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Drawer.Screen
+        name="ConfirmacaoMedicamento"
+        component={ConfirmacaoMedicamento}
         options={{
           headerShown: false,
         }}

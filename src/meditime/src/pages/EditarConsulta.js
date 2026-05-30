@@ -12,6 +12,7 @@ import {
 } from "react-native";
 import { useUser } from "../contexts/UserContext";
 import { atualizarConsulta } from "../services/consultasService";
+import { agendarNotificacaoAlarme, cancelarNotificacaoPorConsulta } from "../services/notificacoes.service";
 
 // ── Formatadores (mesmos do NovaConsulta) ─────────────────
 function formatarData(texto) {
@@ -63,6 +64,12 @@ function validarHorario(horario, data) {
     }
   }
   return { valido: true };
+}
+
+function montarDataHoraConsulta(dataTexto, horarioTexto) {
+  const [dia, mes, ano] = dataTexto.split("/").map(Number);
+  const [horas, minutos] = horarioTexto.split(":").map(Number);
+  return new Date(ano, mes - 1, dia, horas, minutos, 0, 0);
 }
 // ─────────────────────────────────────────────────────────
 
@@ -121,12 +128,14 @@ export default function EditarConsulta({ navigation, route }) {
     const consultaAtualizada = {
       userId: user.id,
       medico,
-      especialidade: consulta.especialidade || "",
+      especialidade: consulta.especialidade || '',
       data,
       horario,
       local: localizacao,
       tipo: consulta.tipo || "presencial",
     };
+
+    await cancelarNotificacaoPorConsulta(consulta.id);
 
     const resultado = await atualizarConsulta(consulta.id, consultaAtualizada);
     setSalvando(false);
@@ -134,6 +143,25 @@ export default function EditarConsulta({ navigation, route }) {
     if (resultado.erro) {
       Alert.alert("Erro", resultado.erro);
       return;
+    }
+
+    const agendamento = await agendarNotificacaoAlarme({
+      titulo: "Lembrete de consulta",
+      corpo: `${medico} - ${data} às ${horario}`,
+      dataHora: montarDataHoraConsulta(data, horario),
+      tipo: "consulta",
+      tela: "AvisoConsulta",
+      parametros: {
+        consultaId: consulta.id,
+        consulta: {
+          ...consulta,
+          ...consultaAtualizada,
+        },
+      },
+    });
+
+    if (agendamento?.erro) {
+      Alert.alert("Aviso", "Consulta atualizada, mas não foi possível reagendar o lembrete.");
     }
 
     navigation.goBack(); // volta para MinhasConsultas, que recarrega pelo listener focus

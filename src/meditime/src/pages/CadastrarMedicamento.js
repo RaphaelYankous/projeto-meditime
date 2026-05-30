@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Alert,
   Image,
@@ -17,13 +17,75 @@ import {
   SafeAreaView,
   useSafeAreaInsets,
 } from "react-native-safe-area-context";
+import { salvarMedicamento, atualizarMedicamento, getMedicamentos } from '../services/medicamentosService';
+import { agendarNotificacaoAlarme } from '../services/notificacoes.service';
+import { useUser } from '../contexts/UserContext';
 
-export default function NewMedicationScreen({ navigation }) {
+function formatarHorario(texto) {
+  const numeros = texto.replace(/\D/g, '').slice(0, 4);
+  if (numeros.length <= 2) return numeros;
+  return `${numeros.slice(0, 2)}:${numeros.slice(2)}`;
+}
+
+function validarHorario(horario) {
+  if (horario.length !== 5) return { valido: false, erro: 'Horário incompleto.' };
+  const [horas, minutos] = horario.split(':').map(Number);
+  if (horas > 23) return { valido: false, erro: 'Hora inválida (máximo 23h).' };
+  if (minutos > 59) return { valido: false, erro: 'Minutos inválidos (máximo 59).' };
+  return { valido: true };
+}
+
+function montarDataHoraHoje(horarioTexto) {
+  const [horas, minutos] = horarioTexto.split(':').map(Number);
+  const agora = new Date();
+  const data = new Date(
+    agora.getFullYear(),
+    agora.getMonth(),
+    agora.getDate(),
+    horas,
+    minutos,
+    0,
+    0
+  );
+
+  if (data.getTime() <= Date.now()) {
+    data.setDate(data.getDate() + 1);
+  }
+
+  return data;
+}
+
+export default function NewMedicationScreen({ navigation, route }) {
   const [imageUri, setImageUri] = useState(null);
   const [medicineName, setMedicineName] = useState("");
   const [dosage, setDosage] = useState("");
   const [frequency, setFrequency] = useState("De 8 em 8 horas");
-  const [startDate, setStartDate] = useState("");
+  const [horario, setHorario] = useState("");
+  const { user } = useUser();
+
+  const { medicamentoId } = route?.params || {};
+
+  useEffect(() => {
+    if (!medicamentoId) return;
+    const userId = user?.id || user?.userId || user?.usuarioId;
+    getMedicamentos(userId).then((data) => {
+      if (data && !data.erro) {
+        const med = data.find((m) => String(m.id) === String(medicamentoId));
+        if (med) {
+          setImageUri(med.foto || null);
+          setMedicineName(med.nome || '');
+          setDosage(med.dosagem || '');
+          setFrequency(med.frequencia || 'De 8 em 8 horas');
+          if (med.inicio_tratamento || med.horario) {
+            const d = new Date(med.inicio_tratamento || med.horario);
+            if (!Number.isNaN(d.getTime())) {
+              setHorario(`${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`);
+            }
+          }
+        }
+      }
+    });
+  }, [medicamentoId, user]);
 
   const insets = useSafeAreaInsets();
   const bottomSpace = Math.max(insets.bottom, 16);
@@ -64,13 +126,106 @@ export default function NewMedicationScreen({ navigation }) {
     setFrequency(options[nextIndex]);
   }
 
+  function handleChangeHorario(texto) {
+    const formatado = formatarHorario(texto);
+    setHorario(formatado);
+  }
+
   function handleSave() {
-    if (!medicineName || !dosage || !startDate) {
+    if (!medicineName || !dosage || !horario) {
       Alert.alert("Atenção", "Preencha todos os campos obrigatórios.");
       return;
     }
 
-    Alert.alert("Sucesso", "Medicamento salvo com sucesso!");
+    const validacaoHorario = validarHorario(horario);
+    if (!validacaoHorario.valido) {
+      Alert.alert('Horário inválido', validacaoHorario.erro);
+      return;
+    }
+
+    const inicio = montarDataHoraHoje(horario);
+    const medicamento = {
+      userId: user?.id || user?.userId || user?.usuarioId,
+      nome: medicineName,
+      dosagem: dosage,
+      frequencia: frequency,
+      inicio_tratamento: inicio,
+      horario,
+      foto: imageUri,
+    };
+    const finalize = (medObj) => {
+      const medId = medObj && (medObj.id || medObj._id) ? (medObj.id || medObj._id) : medObj;
+      // Decidir tipo de repetição com base na frequência
+      let intervalHours = null;
+      let repetirDiariamente = false;
+
+      if (frequency.includes('8')) intervalHours = 8;
+      else if (frequency.includes('12')) intervalHours = 12;
+      else if (frequency.includes('6')) intervalHours = 6;
+      else if (frequency.toLowerCase().includes('uma vez') || frequency.toLowerCase().includes('uma vez ao dia')) {
+        repetirDiariamente = true;
+      }
+
+      const parametrosAgendamento = { medicamentoId: medId };
+      if (intervalHours) parametrosAgendamento.intervalHours = intervalHours;
+      // usar o objeto retornado pelo backend quando disponível
+      parametrosAgendamento.medicamento = medObj && typeof medObj === 'object' ? {
+        id: medObj.id || medObj._id || medId,
+        userId: medObj.userId || medObj.usuarioId || (user?.id || user?.userId || user?.usuarioId),
+        nome: medObj.nome || medicineName,
+        dosagem: medObj.dosagem || medObj.dose || dosage,
+        frequencia: medObj.frequencia || frequency,
+        inicio_tratamento: medObj.inicio_tratamento || (inicio && inicio.toISOString()),
+        horario: medObj.horario || horario,
+        foto: medObj.foto || imageUri,
+      } : {
+        id: medId,
+        userId: user?.id || user?.userId || user?.usuarioId,
+        nome: medicineName,
+        dosagem: dosage,
+        frequencia: frequency,
+        inicio_tratamento: inicio.toISOString(),
+        horario,
+        foto: imageUri,
+      };
+
+      agendarNotificacaoAlarme({
+        titulo: `Hora do remédio: ${medicineName}`,
+        corpo: `${dosage} mg — Toque para confirmar.`,
+        dataHora: inicio,
+        tipo: 'medicamento',
+        tela: 'ConfirmacaoMedicamento',
+        parametros: parametrosAgendamento,
+        repetirDiariamente,
+      }).then((ag) => {
+        if (ag && ag.erro) {
+          Alert.alert('Aviso', 'Medicamento salvo, mas não foi possível agendar a notificação.');
+        } else {
+          Alert.alert('Sucesso', 'Medicamento salvo e notificação agendada.');
+          navigation.goBack();
+        }
+      });
+    };
+
+    if (medicamentoId) {
+      atualizarMedicamento(medicamentoId, medicamento).then((res) => {
+        if (res && res.erro) {
+          Alert.alert('Erro', res.erro);
+          return;
+        }
+        // res deve conter o objeto atualizado
+        finalize(res || medicamentoId);
+      });
+    } else {
+      salvarMedicamento(medicamento).then((res) => {
+        if (res && res.erro) {
+          Alert.alert('Erro', res.erro);
+          return;
+        }
+        // usar o objeto retornado pelo backend quando possível
+        finalize(res || (res && res.id ? res.id : Date.now()));
+      });
+    }
   }
 
   return (
@@ -180,19 +335,20 @@ export default function NewMedicationScreen({ navigation }) {
           </View>
 
           <View style={styles.inputGroup}>
-            <Text style={styles.label}>Início do Tratamento</Text>
+            <Text style={styles.label}>Horário</Text>
 
             <View style={styles.inputWithSuffix}>
               <TextInput
-                value={startDate}
-                onChangeText={setStartDate}
-                placeholder="mm/dd/yyyy"
-                placeholderTextColor="#020617"
+                value={horario}
+                onChangeText={handleChangeHorario}
+                placeholder="HH:MM"
+                placeholderTextColor="#94a3b8"
                 keyboardType="numbers-and-punctuation"
                 style={styles.inputFlex}
+                maxLength={5}
               />
 
-              <MaterialIcons name="calendar-today" size={24} color="#475569" />
+              <MaterialIcons name="schedule" size={24} color="#475569" />
             </View>
           </View>
         </View>
