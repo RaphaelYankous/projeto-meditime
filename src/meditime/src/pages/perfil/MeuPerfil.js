@@ -18,6 +18,8 @@ export default function MeuPerfil({ navigation, route }) {
   const [usuario, setUsuario] = useState(null);
   const [loading, setLoading] = useState(false);
   const { user } = useUser();
+  const origemStack = route.params?.origemStack;
+  const origemScreen = route.params?.origemScreen;
   const usuarioId = route.params?.usuarioId;
   const targetId = usuarioId || user.id;
   const visualizandoProprioPerfil = targetId === user.id;
@@ -27,9 +29,18 @@ export default function MeuPerfil({ navigation, route }) {
     navigation.setOptions({
       title: visualizandoProprioPerfil ? 'Meu Perfil' : `Perfil do ${perfilFormatado}`,
       exibirSetaRetorno: !visualizandoProprioPerfil,
-      onBackPress: !visualizandoProprioPerfil ? () => navigation.navigate('BuscarCuidador') : null,
+
+      onBackPress: !visualizandoProprioPerfil
+        ? () => {
+            if (origemStack && origemScreen) {
+              navigation.navigate(origemStack, { screen: origemScreen });
+            } else {
+              navigation.navigate('BuscarCuidador');
+            }
+          }
+        : null,
     });
-  }, [navigation, visualizandoProprioPerfil, perfilFormatado]);
+  }, [navigation, visualizandoProprioPerfil, perfilFormatado, origemStack, origemScreen]);
 
   useEffect(() => {
     async function carregarPerfil() {

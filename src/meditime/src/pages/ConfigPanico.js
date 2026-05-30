@@ -29,7 +29,7 @@ export default function ConfigPanico({ navigation, route }) {
   const [nomeContato, setNomeContato] = useState('');
   const [telefoneContato, setTelefoneContato] = useState('');
   const [contatoEditandoIndex, setContatoEditandoIndex] = useState(null);
-  const { contexto, idosoid } = route.params || {};
+  const { contexto, idosoId } = route.params || {};
   const { user, setUser, setSigned } = useUser();
 
   useEffect(() => {
@@ -39,11 +39,6 @@ export default function ConfigPanico({ navigation, route }) {
       if (perfilUsuario === 'cuidador') {
         navigation.dispatch(
           CommonActions.reset({ index: 0, routes: [{ name: 'HomePageCuidador' }] })
-        );
-        return;
-      } else if (perfilUsuario === 'familiar') {
-        navigation.dispatch(
-          CommonActions.reset({ index: 0, routes: [{ name: 'HomePageFamiliar' }] })
         );
         return;
       } else if (perfilUsuario === 'idoso') {
@@ -59,16 +54,16 @@ export default function ConfigPanico({ navigation, route }) {
         }
       }
 
-      if (!idosoid && user.contatos) {
+      if (!idosoId && user.contatos) {
         setContatos(user.contatos);
       }
-      if (!idosoid && user.configPanico) {
+      if (!idosoId && user.configPanico) {
         setLigarSamu(user.configPanico.ligarSamu ?? true);
         setLigarFamilia(user.configPanico.ligarFamilia ?? true);
         setSmsAtivo(user.configPanico.smsAtivo ?? true);
       }
     }
-  }, [user, navigation, contexto, idosoid]);
+  }, [user, navigation, contexto, idosoId]);
 
   const abrirModalAdicionar = () => {
     setNomeContato('');
@@ -140,7 +135,7 @@ export default function ConfigPanico({ navigation, route }) {
   const handleConcluir = async () => {
     let sucesso = false;
     try {
-      const targetUserId = idosoid || user?.id;
+      const targetUserId = idosoId || user?.id;
 
       if (!targetUserId) {
         Alert.alert('Erro', 'Não foi possível identificar o usuário.');
@@ -158,7 +153,7 @@ export default function ConfigPanico({ navigation, route }) {
 
       await API.patch(`${BASE_URL}/users/${targetUserId}`, dadosAtualizados);
 
-      if (!idosoid) {
+      if (!idosoId) {
         setUser({ ...user, ...dadosAtualizados });
       }
       sucesso = true;
@@ -173,7 +168,7 @@ export default function ConfigPanico({ navigation, route }) {
         Alert.alert('Sucesso!', 'Configurações do botão de pânico salvas.');
         navigation.dispatch(CommonActions.reset({ index: 0, routes: [{ name: 'HomePageIdoso' }] }));
       } else if (contexto === 'cadastroFamiliar') {
-        Alert.alert('Sucesso!', 'Botão do idoso cadastrado com sucesso.');
+        Alert.alert('Sucesso!', 'Botão de pânico do idoso cadastrado com sucesso.');
         navigation.dispatch(
           CommonActions.reset({
             index: 0,

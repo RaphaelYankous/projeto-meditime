@@ -18,37 +18,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import API from '../../services/webapi.services';
 import { BASE_URL } from '../../services/urls';
+import { ESTADOS_BR } from '../../components/EstadosBr';
 import FotoPicker from '../../components/FotoPicker';
-
-const ESTADOS_BR = [
-  'AC',
-  'AL',
-  'AP',
-  'AM',
-  'BA',
-  'CE',
-  'DF',
-  'ES',
-  'GO',
-  'MA',
-  'MT',
-  'MS',
-  'MG',
-  'PA',
-  'PB',
-  'PR',
-  'PE',
-  'PI',
-  'RJ',
-  'RN',
-  'RS',
-  'RO',
-  'RR',
-  'SC',
-  'SP',
-  'SE',
-  'TO',
-];
 
 const schemaEdicao = z.object({
   fotoPerfil: z.string().optional(),

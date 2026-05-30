@@ -101,7 +101,11 @@ export default function BuscaCuidadores({ navigation }) {
         },
         {
           text: 'Ver Perfil',
-          onPress: () => navigation.navigate('MeuPerfil', { usuarioId: cuidador.id }),
+          onPress: () =>
+            navigation.navigate('PerfilStack', {
+              screen: 'MeuPerfil',
+              params: { usuarioId: cuidador.id },
+            }),
           style: 'default',
         },
         {

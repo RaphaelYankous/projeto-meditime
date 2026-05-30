@@ -1,6 +1,7 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import RedeDeApoioIndex from '../pages/redeDeApoio/RedeDeApoioIndex';
+import RedeDeApoioIdoso from '../pages/redeDeApoio/RedeDeApoioIdoso';
 import CadastrarIdoso from '../pages/redeDeApoio/CadastrarIdoso';
 import VincularIdoso from '../pages/redeDeApoio/VincularIdoso';
 import { useUser } from '../contexts/UserContext';
@@ -14,7 +15,7 @@ export default function RedeDeApoioStack() {
   const { user } = useUser();
   return (
     <Stack.Navigator
-      initialRouteName="RedeDeApoioIndex"
+      initialRouteName={user?.perfil === 'idoso' ? "RedeDeApoioIdoso" : "RedeDeApoioIndex"}
       screenOptions={{
         header: (props) => <CustomHeader {...props} />,
       }}
@@ -35,6 +36,14 @@ export default function RedeDeApoioStack() {
               <HeaderAvatarButton />
             ),
         })}
+      />
+      <Stack.Screen
+        name="RedeDeApoioIdoso"
+        component={RedeDeApoioIdoso}
+        options={{
+          title: 'Minha Rede',
+          headerRight: () => <HeaderAvatarButton />,
+        }}
       />
       <Stack.Screen
         name="VincularIdoso"
