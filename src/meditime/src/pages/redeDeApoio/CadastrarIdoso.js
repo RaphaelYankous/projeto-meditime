@@ -19,9 +19,11 @@ import { useUser } from '../../contexts/UserContext';
 import { register } from '../../services/auth.services';
 import { criarRedeDeApoio } from '../../services/redeDeApoioService';
 import { ESTADOS_BR } from '../../components/EstadosBr';
+import FotoPicker from '../../components/FotoPicker';
 
 const schemaCadastroIdoso = z
   .object({
+    fotoPerfil: z.string().optional(),
     nome: z.string().min(3, 'O nome deve ter no mínimo 3 caracteres.'),
     email: z.email('Digite um e-mail válido.'),
     telefone: z.string().min(10, 'Informe um telefone válido.'),
@@ -51,6 +53,7 @@ export default function RegistrarIdoso({ navigation }) {
     resolver: zodResolver(schemaCadastroIdoso),
     mode: 'onBlur',
     defaultValues: {
+      fotoPerfil: '',
       nome: 'Meu Idodo',
       email: 'meuidoso@gmail.com',
       telefone: '2199901284',
@@ -76,7 +79,6 @@ export default function RegistrarIdoso({ navigation }) {
     };
 
     register(payload).then(async (res) => {
-      console.log('Resposta:', res);
       if (res && res.erro) {
         Alert.alert('Erro', res.erro);
         setLoading(false);
@@ -129,6 +131,14 @@ export default function RegistrarIdoso({ navigation }) {
       >
         <View style={styles.containerFormulario}>
           <Text style={styles.titulo}>Vincule um idoso à sua rede</Text>
+
+          <Controller
+            control={control}
+            name="fotoPerfil"
+            render={({ field: { onChange, value } }) => (
+              <FotoPicker imagemAtual={value} onImagemSelecionada={onChange} />
+            )}
+          />
 
           <View style={styles.inputGroup}>
             <Text style={styles.label}>Nome Completo</Text>

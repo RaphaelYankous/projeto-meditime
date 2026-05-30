@@ -70,7 +70,6 @@ export default function Cadastro() {
       endereco: endereco,
       bairro: bairro,
     }).then((res) => {
-      console.log('Resposta:', res);
       if (res && res.erro) {
         Alert.alert('Erro', res.erro);
         setLoading(false);

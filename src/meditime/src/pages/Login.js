@@ -37,7 +37,6 @@ export default function Login({ navigation }) {
       email: email,
       password: senha,
     }).then(async (res) => {
-      console.log('Resposta:', res);
       if (res && res.erro) {
         Alert.alert('Atenção', res.erro);
         setLoading(false);

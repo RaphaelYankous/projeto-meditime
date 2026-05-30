@@ -7,6 +7,7 @@ import { buscarRedesPorFamiliar, buscarUsuarioPorId } from '../../services/redeD
 import { Alert } from 'react-native';
 import { ActivityIndicator } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
+import { Image } from 'react-native';
 
 export default function RedeDeApoioIndex({ navigation }) {
   const { user } = useUser();
@@ -52,9 +53,13 @@ export default function RedeDeApoioIndex({ navigation }) {
         })
       }
     >
-      <View style={styles.avatarContainer}>
-        <MaterialIcons name="person" size={32} color="#33A1DD" />
-      </View>
+      {item.fotoPerfil ? (
+        <Image source={{ uri: item.fotoPerfil }} style={styles.avatarContainer} />
+      ) : (
+        <View style={styles.avatarContainer}>
+          <MaterialIcons name="person" size={32} color="#33A1DD" />
+        </View>
+      )}
 
       <View style={styles.cardInfo}>
         <View style={styles.cardHeader}>
@@ -99,7 +104,7 @@ export default function RedeDeApoioIndex({ navigation }) {
 
       <FlatList
         data={idosos}
-        keyExtractor={(item) => String(item.id)} // Garante que o ID seja string
+        keyExtractor={(item) => String(item.id)}
         renderItem={renderItem}
         contentContainerStyle={styles.listaContainer}
         showsVerticalScrollIndicator={false}
