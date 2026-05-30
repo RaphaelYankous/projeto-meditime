@@ -2,6 +2,7 @@ import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import MinhasConsultas from '../pages/MinhasConsultas';
 import NovaConsulta from '../pages/NovaConsulta';
+import EditarConsulta from '../pages/EditarConsulta';
 import CustomHeader from '../components/CustomHeader';
 import HeaderRightButton from '../components/HeaderRightButton';
 
@@ -31,6 +32,11 @@ export default function ConsultaStack() {
         options={{
           title: 'Nova Consulta',
         }}
+      />
+        <Stack.Screen
+        name="EditarConsulta"
+        component={EditarConsulta}
+        options={{ title: 'Editar Consulta' }}
       />
     </Stack.Navigator>
   );
