@@ -8,9 +8,16 @@ export async function register(params) {
   } catch (error) {
     if (error.response) {
       const status = error.response.status;
+      const data = error.response.data;
+
       if (status >= 500 && status < 600) {
         return { erro: 'O servidor está instável. Tente novamente em alguns instantes.' };
       } else if (status === 400) {
+        const mensagemErro = JSON.stringify(data);
+
+        if (mensagemErro.includes('Email already exists')) {
+          return { erro: 'Este e-mail já está cadastrado.' };
+        }
         return { erro: 'Verifique os dados e tente novamente.' };
       }
     }

@@ -10,33 +10,74 @@ import {
   Alert,
 } from 'react-native';
 import { Button, PaperProvider } from 'react-native-paper';
-import { usuarios } from '../../services/cadastros';
+import API from '../../services/webapi.services';
+import { BASE_URL } from '../../services/urls';
+import { useUser } from '../../contexts/UserContext';
 
-export default function RegistrarIdoso({ navigation }) {
+export default function VincularIdoso({ navigation }) {
   const [email, setEmail] = useState('');
+  const [loading, setLoading] = useState(false);
+  const { user } = useUser();
 
-  const handleVincular = () => {
+  async function buscarIdosoPorEmail(email) {
+    const response = await API.get(`${BASE_URL}/users`, {
+      params: { email: email.trim().toLowerCase(), perfil: 'idoso' },
+    });
+
+    if (!response.data || response.data.length === 0) {
+      throw new Error('Não encontramos nenhum idoso cadastrado com esse e-mail.');
+    }
+    return response.data[0];
+  }
+
+  async function buscarRedeDoIdoso(idosoId) {
+    const response = await API.get(`${BASE_URL}/redeDeApoio`, {
+      params: { idosoId },
+    });
+
+    return response.data && response.data.length > 0 ? response.data[0] : null;
+  }
+
+  async function processarVinculo(idosoId, familiarId, redeAtual) {
+    if (redeAtual) {
+      if (redeAtual.familiarId === familiarId) {
+        throw new Error('Você já está vinculado a este idoso.');
+      }
+      if (redeAtual.familiarId) {
+        throw new Error('Este idoso já possui um familiar responsável vinculado a ele.');
+      }
+
+      await API.patch(`${BASE_URL}/redeDeApoio/${redeAtual.id}`, { familiarId });
+    } else {
+      await API.post(`${BASE_URL}/redeDeApoio`, {
+        familiarId,
+        idosoId,
+        cuidadorId: null,
+      });
+    }
+  }
+  const handleVincular = async () => {
     if (!email.trim()) {
-      Alert.alert(
-        'Ops! Algo deu errado.',
-        'Informe o e-mail do Idoso que deseja vincular a sua conta.'
-      );
+      Alert.alert('Atenção', 'Informe o e-mail do Idoso que deseja vincular a sua conta.');
       return;
     }
 
-    const idosoEncontrado = usuarios.find(
-      (user) => user.email.toLowerCase() === email.toLowerCase() && user.perfil === 'idoso'
-    );
+    try {
+      setLoading(true);
 
-    if (idosoEncontrado) {
-      console.log('Idoso encontrado com sucesso:', idosoEncontrado);
+      const idoso = await buscarIdosoPorEmail(email);
+      const redeAtual = await buscarRedeDoIdoso(idoso.id);
 
-      Alert.alert('Sucesso!', `O idoso de e-mail ${email} foi vinculado à sua rede de apoio.`);
-      navigation.navigate('RedeDeApoioIndex');
-      return;
+      await processarVinculo(idoso.id, user.id, redeAtual);
+
+      Alert.alert('Sucesso!', `O idoso ${idoso.nome} foi vinculado à sua rede de apoio.`);
+      navigation.goBack();
+    } catch (error) {
+      const mensagemErro = error.message || 'Não foi possível realizar o vínculo. Tente novamente.';
+      Alert.alert('Erro', mensagemErro);
+    } finally {
+      setLoading(false);
     }
-
-    Alert.alert('Ops! Algo deu errado.', 'Não encontramos um idoso com esse e-mail.');
   };
 
   return (
@@ -70,6 +111,8 @@ export default function RegistrarIdoso({ navigation }) {
               mode="contained"
               onPress={handleVincular}
               style={styles.botaoPaper}
+              disabled={loading}
+              loading={loading}
               contentStyle={styles.contentBotao}
               labelStyle={styles.textoBotaoPaper}
             >
