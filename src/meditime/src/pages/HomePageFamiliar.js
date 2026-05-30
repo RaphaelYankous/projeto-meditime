@@ -11,7 +11,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { useUser } from '../contexts/UserContext';
 
 export default function HomePageFamiliar({ navigation }) {
-  const { name } = useUser();
+  const { user } = useUser();
 
   const status = {
     mensagem: 'Sr. José está bem',
@@ -26,16 +26,16 @@ export default function HomePageFamiliar({ navigation }) {
       titulo: 'Remédio Losartana tomado',
       horario: 'Hoje às 08:00',
       icone: 'check',
-      corFundo: '#dcfce7', // tertiary-container
-      corTexto: '#14532d', // on-tertiary-container
+      corFundo: '#dcfce7', 
+      corTexto: '#14532d', 
     },
     {
       id: 2,
       titulo: 'Pressão arterial medida: 120/80',
       horario: 'Hoje às 07:30',
       icone: 'monitor-heart',
-      corFundo: '#f1f5f9', // surface-variant
-      corTexto: '#475569', // secondary
+      corFundo: '#f1f5f9', 
+      corTexto: '#475569', 
     },
   ];
 
@@ -49,13 +49,11 @@ export default function HomePageFamiliar({ navigation }) {
 
       <ScrollView contentContainerStyle={styles.mainContent} showsVerticalScrollIndicator={false}>
         
-        {/* Saudação (Opcional, mas amigável) */}
         <View style={styles.welcomeSection}>
-          <Text style={styles.greetingTitle}>Olá, {name || 'Familiar'}</Text>
+          <Text style={styles.greetingTitle}>Olá, {user?.nome || 'Familiar'}</Text>
           <Text style={styles.greetingSubtitle}>Acompanhamento em tempo real</Text>
         </View>
 
-        {/* 2. Status Header (Vitality Card) */}
         <View style={styles.vitalityCard}>
           <View style={styles.vitalityIconWrapper}>
             <MaterialIcons name="check-circle" size={40} color="#ffffff" />
@@ -69,9 +67,7 @@ export default function HomePageFamiliar({ navigation }) {
           </View>
         </View>
 
-        {/* 3. Quick Stats (Grid) */}
         <View style={styles.statsGrid}>
-          {/* Card 1: Doses */}
           <View style={styles.statCard}>
             <View style={[styles.statIconBox, { backgroundColor: '#cae6ff' }]}>
               <MaterialIcons name="medication" size={32} color="#2e9cdc" />
@@ -80,7 +76,6 @@ export default function HomePageFamiliar({ navigation }) {
             <Text style={styles.statLabel}>Doses de Hoje</Text>
           </View>
           
-          {/* Card 2: Próxima Dose */}
           <View style={styles.statCard}>
             <View style={[styles.statIconBox, { backgroundColor: '#f1f5f9' }]}>
               <MaterialIcons name="hourglass-bottom" size={32} color="#475569" />
@@ -90,7 +85,6 @@ export default function HomePageFamiliar({ navigation }) {
           </View>
         </View>
 
-        {/* 4. Activity Feed */}
         <View style={styles.feedSection}>
           <Text style={styles.sectionTitle}>Atividade Recente</Text>
           <View style={styles.feedList}>
@@ -108,7 +102,6 @@ export default function HomePageFamiliar({ navigation }) {
           </View>
         </View>
 
-        {/* 5. Caregiver Section */}
         <View style={styles.caregiverCard}>
           <View style={styles.caregiverInfo}>
             <View style={styles.caregiverAvatar}>
@@ -128,9 +121,7 @@ export default function HomePageFamiliar({ navigation }) {
             </TouchableOpacity>
           </View>
         </View>
-
-      </ScrollView>
-      
+      </ScrollView>  
     </SafeAreaView>
   );
 }
@@ -142,7 +133,7 @@ const styles = StyleSheet.create({
   },
   mainContent: {
     padding: 24,
-    paddingBottom: 120, // Espaço extra para o botão flutuante não sobrepor o último card
+    paddingBottom: 120,
     gap: 24,
   },
   welcomeSection: {
@@ -158,13 +149,11 @@ const styles = StyleSheet.create({
     color: '#475569',
     marginTop: 4,
   },
-
-  // 1. Vitality Card
   vitalityCard: {
     backgroundColor: '#ffffff',
     borderRadius: 16,
     borderWidth: 3,
-    borderColor: '#22c55e', // tertiary do seu tailwind
+    borderColor: '#22c55e', 
     padding: 24,
     flexDirection: 'row',
     alignItems: 'center',
@@ -199,8 +188,6 @@ const styles = StyleSheet.create({
     color: '#475569',
     fontWeight: '500',
   },
-
-  // 2. Stats Grid
   statsGrid: {
     flexDirection: 'row',
     gap: 16,
@@ -234,8 +221,6 @@ const styles = StyleSheet.create({
     color: '#475569',
     marginTop: 4,
   },
-
-  // 3. Activity Feed
   feedSection: {
     gap: 16,
   },
@@ -277,14 +262,12 @@ const styles = StyleSheet.create({
     color: '#475569',
     marginTop: 4,
   },
-
-  // 4. Caregiver Section
   caregiverCard: {
     backgroundColor: '#ffffff',
     borderRadius: 16,
     padding: 20,
     borderLeftWidth: 4,
-    borderLeftColor: '#2e9cdc', // primary
+    borderLeftColor: '#2e9cdc', 
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -335,16 +318,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-
-  // 5. Botão SOS Flutuante
   panicBtn: {
     position: 'absolute',
-    bottom: 32, // Distância do fundo
-    right: 24,  // Distância da direita
+    bottom: 32, 
+    right: 24,  
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: '#ef4444', // error do tailwind
+    backgroundColor: '#ef4444', 
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 4,
