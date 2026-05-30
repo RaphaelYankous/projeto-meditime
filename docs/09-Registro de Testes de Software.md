@@ -1,18 +1,107 @@
 # Registro de Testes de Software
 
-<span style="color:red">Pré-requisitos: <a href="3-Projeto de Interface.md"> Projeto de Interface</a></span>, <a href="8-Plano de Testes de Software.md"> Plano de Testes de Software</a>
+| **Caso de Teste** 	| **CT01 – Verificar o funcionamento do cadastro de perfil** 	|
+|:---	|:---	|
+|	Requisito Associado 	| RF-001 - Permitir o cadastro de perfis (Idoso, Familiar e Cuidador) |
+| Objetivo do Teste | Verificar se uma conta é criada no sistema após o preenchimento e envio do formulário. |
 
-Para cada caso de teste definido no Plano de Testes de Software, realize o registro das evidências dos testes feitos na aplicação pela equipe, que comprovem que o critério de êxito foi alcançado (ou não!!!). Para isso, utilize uma ferramenta de captura de tela que mostre cada um dos casos de teste definidos (obs.: cada caso de teste deverá possuir um vídeo do tipo _screencast_ para caracterizar uma evidência do referido caso).
+#### Registro de evidência
+https://github.com/user-attachments/assets/3435e3ef-3b18-44e0-847a-2bbaf70b2e7d
 
-| **Caso de Teste** 	| **CT01 – Cadastrar perfil** 	|
-|:---:	|:---:	|
-|	Requisito Associado 	| RF-00X - A aplicação deve apresentar, na página principal, a funcionalidade de cadastro de usuários para que esses consigam criar e gerenciar seu perfil. |
-|Registro de evidência | www.teste.com.br/drive/ct-01 |
+***
 
-| **Caso de Teste** 	| **CT02 – Realizar login** 	|
-|:---:	|:---:	|
-|	Requisito Associado 	| RF-00Y - A aplicação deve permitir que um usuário previamente cadastrado faça login |
-|Registro de evidência | www.teste.com.br/drive/ct-02 |
+| **Caso de Teste** 	| **CT02 – Verificar fluxo de login e logout** 	|
+|:---	|:---	|
+|	Requisito Associado 	| RF-002 - A aplicação deve permitir que um usuário previamente cadastrado faça login |
+| Objetivo do Teste | Verificar se o sistema valida credenciais e bloqueia acessos não autorizados. |
+
+#### Registro de evidência
+
+https://github.com/user-attachments/assets/a3d3ef2a-7f94-4897-83e0-5395ea260df2
+
+***
+
+| **Caso de Teste** 	| **CT03 – Redirecionamento para botão de pânico** 	|
+|:---	|:---	|
+|	Requisito Associado 	| RF-006 - Disponibilizar botão de pânico configurável para emergências |
+| Objetivo do Teste | Verificar se o sistema redireciona o usuário idoso para a tela de botão de pânico caso ele ainda não esteja configurado. |
+
+#### Registro de evidência
+
+
+***
+
+| **Caso de Teste** 	| **CT04 – Cadastro de Idoso por usuário Familiar** 	|
+|:---	|:---	|
+|	Requisito Associado 	| RF-006 - Disponibilizar botão de pânico configurável para emergências |
+| Objetivo do Teste | Verificar se o sistema valida credenciais e bloqueia acessos não autorizados. |
+
+#### Registro de evidência
+
+***
+
+| **Caso de Teste** 	| **CT05 – Disparo de Alarme** 	|
+|:---	|:---	|
+|	Requisito Associado 	| <ul><li>RF-003	- Emitir alarmes persistentes com interface sonora e função soneca</li><li>RF-004 - Permitir a confirmação simples da ingestão do medicamento pelo idoso</li><li>RF-005 - Notificar automaticamente o familiar em caso de omissão de doses</li><li>RF-008 - Registrar histórico completo de ingestão</li><li>RF-014 - Notificar o usuário sobre o baixo estoque de medicamentos (Gestão de Insumos)</li></ul> |
+| Objetivo do Teste | Verificar se o sistema dispara alarmes de acordo com os medicamentos do idoso. |
+
+#### Registro de evidência
+
+***
+
+| **Caso de Teste** 	| **CT06 – Cadastro de Medicamento** 	|
+|:---	|:---	|
+|	Requisito Associado 	| RF-002	- Permitir o cadastro de medicamentos com nome, dosagem, horário e foto |
+| Objetivo do Teste | Verificar se o sistema permite o cadastro de medicamentos para usuários idosos. |
+
+#### Registro de evidência 
+
+***
+
+| **Caso de Teste** 	| **CT07 – Sinais Vitais** 	|
+|:---	|:---	|
+|	Requisito Associado 	| RF-007	- Registrar histórico completo de sinais vitais (pressão/glicemia) |
+| Objetivo do Teste | Verificar se o sistema permite o cadastro de sinais vitais para usuários idosos. |
+
+#### Registro de evidência 
+
+***
+
+| **Caso de Teste** 	| **CT08 – Cadastro de Consulta** 	|
+|:---	|:---	|
+|	Requisito Associado 	| RF-015	- Permitir o registro de consultas médicas (Data, Local e Hora) |
+| Objetivo do Teste | Verificar se o sistema permite o cadastro de consultas para usuários idosos. |
+
+#### Registro de evidência 
+
+***
+
+| **Caso de Teste** 	| **CT09 – Buscar Cuidadores** 	|
+|:---	|:---	|
+|	Requisito Associado 	| <ul><li>RF-009 - Permitir a busca de cuidadores com filtros de localização e especialidade</li><li>RF-010 - Exibir perfil do cuidador com qualificações e avaliações</li><li>RF-017 - Exibir mapa interativo com localização de cuidadores próximos</li></ul> |
+| Objetivo do Teste | Verificar se a busca por cuidadores respeita os filtros aplicados e retorna os dados corretos. |
+
+#### Registro de evidência 
+
+***
+
+| **Caso de Teste** 	| **CT10 – Relatório do perfil idoso** 	|
+|:---	|:---	|
+|	Requisito Associado 	| RF-011 - Emitir relatório de adesão à medicação em PDF para acompanhamento médico |
+| Objetivo do Teste | Verificar se o sistema permite o cadastro de sinais vitais para usuários idosos. |
+
+#### Registro de evidência 
+
+***
+
+| **Caso de Teste** 	| **CT11 – Avaliação do Cuidador** 	|
+|:---	|:---	|
+|	Requisito Associado 	| RF-018 - Permitir que o usuario avalie o cuidador |
+| Objetivo do Teste |	Verificar se o sistema permite a avaliação do cuidador. |
+
+#### Registro de evidência 
+
+***
 
 ## Relatório de testes de software
 
