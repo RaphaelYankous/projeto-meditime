@@ -28,6 +28,7 @@ https://github.com/user-attachments/assets/a3d3ef2a-7f94-4897-83e0-5395ea260df2
 
 #### Registro de evidência
 
+https://github.com/user-attachments/assets/98dd3184-f027-4bb5-bf99-01d499e486e3
 
 ***
 
@@ -37,6 +38,8 @@ https://github.com/user-attachments/assets/a3d3ef2a-7f94-4897-83e0-5395ea260df2
 | Objetivo do Teste | Verificar se o sistema valida credenciais e bloqueia acessos não autorizados. |
 
 #### Registro de evidência
+
+https://github.com/user-attachments/assets/f4e963f3-3a26-4518-b31a-4bacdfc7f62b
 
 ***
 
@@ -54,7 +57,9 @@ https://github.com/user-attachments/assets/a3d3ef2a-7f94-4897-83e0-5395ea260df2
 |	Requisito Associado 	| RF-002	- Permitir o cadastro de medicamentos com nome, dosagem, horário e foto |
 | Objetivo do Teste | Verificar se o sistema permite o cadastro de medicamentos para usuários idosos. |
 
-#### Registro de evidência 
+#### Registro de evidência
+
+https://github.com/user-attachments/assets/4d436fa0-8004-46cb-bc53-d0c8545133c2
 
 ***
 
@@ -63,7 +68,7 @@ https://github.com/user-attachments/assets/a3d3ef2a-7f94-4897-83e0-5395ea260df2
 |	Requisito Associado 	| RF-007	- Registrar histórico completo de sinais vitais (pressão/glicemia) |
 | Objetivo do Teste | Verificar se o sistema permite o cadastro de sinais vitais para usuários idosos. |
 
-#### Registro de evidência 
+#### Registro de evidência
 
 ***
 
@@ -72,7 +77,9 @@ https://github.com/user-attachments/assets/a3d3ef2a-7f94-4897-83e0-5395ea260df2
 |	Requisito Associado 	| RF-015	- Permitir o registro de consultas médicas (Data, Local e Hora) |
 | Objetivo do Teste | Verificar se o sistema permite o cadastro de consultas para usuários idosos. |
 
-#### Registro de evidência 
+#### Registro de evidência
+
+https://github.com/user-attachments/assets/7f3ccd18-52a5-4885-88b3-ebd86c042851
 
 ***
 
@@ -83,6 +90,8 @@ https://github.com/user-attachments/assets/a3d3ef2a-7f94-4897-83e0-5395ea260df2
 
 #### Registro de evidência 
 
+https://github.com/user-attachments/assets/05508f88-3692-4429-befe-4047b038716c
+
 ***
 
 | **Caso de Teste** 	| **CT10 – Relatório do perfil idoso** 	|
@@ -90,7 +99,7 @@ https://github.com/user-attachments/assets/a3d3ef2a-7f94-4897-83e0-5395ea260df2
 |	Requisito Associado 	| RF-011 - Emitir relatório de adesão à medicação em PDF para acompanhamento médico |
 | Objetivo do Teste | Verificar se o sistema permite o cadastro de sinais vitais para usuários idosos. |
 
-#### Registro de evidência 
+#### Registro de evidência
 
 ***
 
@@ -99,7 +108,7 @@ https://github.com/user-attachments/assets/a3d3ef2a-7f94-4897-83e0-5395ea260df2
 |	Requisito Associado 	| RF-018 - Permitir que o usuario avalie o cuidador |
 | Objetivo do Teste |	Verificar se o sistema permite a avaliação do cuidador. |
 
-#### Registro de evidência 
+#### Registro de evidência
 
 ***
 
