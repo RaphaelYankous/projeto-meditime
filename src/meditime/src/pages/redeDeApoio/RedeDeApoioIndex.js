@@ -49,7 +49,11 @@ export default function RedeDeApoioIndex({ navigation }) {
       onPress={() =>
         navigation.navigate('PerfilStack', {
           screen: 'MeuPerfil',
-          params: { usuarioId: item.id },
+          params: {
+            usuarioId: item.id,
+            origemStack: 'RedeDeApoio',
+            origemScreen: 'RedeDeApoioIndex',
+          },
         })
       }
     >
