@@ -1,11 +1,9 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Alert,
   Image,
-  Platform,
   Pressable,
   ScrollView,
-  StatusBar,
   StyleSheet,
   Text,
   TextInput,
@@ -13,20 +11,47 @@ import {
 } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
-import {
-  SafeAreaView,
-  useSafeAreaInsets,
-} from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-export default function NewMedicationScreen({ navigation }) {
+const BASE_URL = "https://meditime-api.onrender.com";
+
+const FREQUENCY_OPTIONS = [
+  "De 8 em 8 horas",
+  "De 12 em 12 horas",
+  "Uma vez ao dia",
+  "A cada 6 horas",
+  "Personalizado",
+];
+
+export default function CadastrarMedicamento() {
   const [imageUri, setImageUri] = useState(null);
   const [medicineName, setMedicineName] = useState("");
   const [dosage, setDosage] = useState("");
   const [frequency, setFrequency] = useState("De 8 em 8 horas");
+  const [isCustomFrequency, setIsCustomFrequency] = useState(false);
+  const [customFrequencyValue, setCustomFrequencyValue] = useState("");
+  const [showFrequencyOptions, setShowFrequencyOptions] = useState(false);
   const [startDate, setStartDate] = useState("");
+  const [medicamentos, setMedicamentos] = useState([]);
+  const [editingId, setEditingId] = useState(null);
 
   const insets = useSafeAreaInsets();
   const bottomSpace = Math.max(insets.bottom, 16);
+
+  useEffect(() => {
+    carregarMedicamentos();
+  }, []);
+
+  async function carregarMedicamentos() {
+    try {
+      const response = await fetch(`${BASE_URL}/medicamentos`);
+      const data = await response.json();
+
+      setMedicamentos(data);
+    } catch (error) {
+      Alert.alert("Erro", "Não foi possível carregar os medicamentos.");
+    }
+  }
 
   async function handleTakePhoto() {
     const permission = await ImagePicker.requestCameraPermissionsAsync();
@@ -51,62 +76,207 @@ export default function NewMedicationScreen({ navigation }) {
   }
 
   function handleChangeFrequency() {
-    const options = [
-      "De 8 em 8 horas",
-      "De 12 em 12 horas",
-      "Uma vez ao dia",
-      "A cada 6 horas",
-    ];
-
-    const currentIndex = options.indexOf(frequency);
-    const nextIndex = (currentIndex + 1) % options.length;
-
-    setFrequency(options[nextIndex]);
+    setShowFrequencyOptions(!showFrequencyOptions);
   }
 
-  function handleSave() {
+  function handleSelectFrequency(option) {
+    if (option === "Personalizado") {
+      setIsCustomFrequency(true);
+      setFrequency("Personalizado");
+      setCustomFrequencyValue("");
+    } else {
+      setIsCustomFrequency(false);
+      setFrequency(option);
+      setCustomFrequencyValue("");
+    }
+
+    setShowFrequencyOptions(false);
+  }
+
+  function handleChangeCustomFrequency(text) {
+  const onlyNumbers = text.replace(/\D/g, "").slice(0, 2);
+
+  if (!onlyNumbers) {
+    setCustomFrequencyValue("");
+    return;
+  }
+
+  const numberValue = Number(onlyNumbers);
+
+  if (numberValue > 24) {
+    setCustomFrequencyValue("24");
+    return;
+  }
+
+  setCustomFrequencyValue(onlyNumbers);
+}
+
+  function handleChangeStartDate(text) {
+    const onlyNumbers = text.replace(/\D/g, "").slice(0, 8);
+
+    let formattedDate = onlyNumbers;
+
+    if (onlyNumbers.length > 4) {
+      formattedDate = `${onlyNumbers.slice(0, 2)}/${onlyNumbers.slice(
+        2,
+        4
+      )}/${onlyNumbers.slice(4)}`;
+    } else if (onlyNumbers.length > 2) {
+      formattedDate = `${onlyNumbers.slice(0, 2)}/${onlyNumbers.slice(2)}`;
+    }
+
+    setStartDate(formattedDate);
+  }
+
+  function limparFormulario() {
+    setImageUri(null);
+    setMedicineName("");
+    setDosage("");
+    setFrequency("De 8 em 8 horas");
+    setIsCustomFrequency(false);
+    setCustomFrequencyValue("");
+    setShowFrequencyOptions(false);
+    setStartDate("");
+    setEditingId(null);
+  }
+
+  async function handleSave() {
     if (!medicineName || !dosage || !startDate) {
       Alert.alert("Atenção", "Preencha todos os campos obrigatórios.");
       return;
     }
 
-    Alert.alert("Sucesso", "Medicamento salvo com sucesso!");
+   const customFrequencyNumber = Number(customFrequencyValue);
+
+if (isCustomFrequency && !customFrequencyValue) {
+  Alert.alert("Atenção", "Informe o intervalo personalizado.");
+  return;
+}
+
+if (
+  isCustomFrequency &&
+  (customFrequencyNumber <= 0 || customFrequencyNumber > 24)
+) {
+  Alert.alert("Atenção", "O intervalo deve ser entre 1 e 24 horas.");
+  return;
+}
+
+    const finalFrequency = isCustomFrequency
+      ? `A cada ${customFrequencyValue} horas`
+      : frequency;
+
+    const medicamento = {
+      nome: medicineName,
+      dosagem: dosage,
+      frequencia: finalFrequency,
+      inicioTratamento: startDate,
+      fotoUri: imageUri,
+      emTratamento: true,
+    };
+
+    try {
+      if (editingId) {
+        await fetch(`${BASE_URL}/medicamentos/${editingId}`, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(medicamento),
+        });
+
+        Alert.alert("Sucesso", "Medicamento atualizado com sucesso!");
+      } else {
+        await fetch(`${BASE_URL}/medicamentos`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(medicamento),
+        });
+
+        Alert.alert("Sucesso", "Medicamento salvo com sucesso!");
+      }
+
+      limparFormulario();
+      carregarMedicamentos();
+    } catch (error) {
+      Alert.alert("Erro", "Não foi possível salvar o medicamento.");
+    }
+  }
+
+  function handleEdit(medicamento) {
+    const presetOptions = FREQUENCY_OPTIONS.filter(
+      (option) => option !== "Personalizado"
+    );
+
+    const isPresetFrequency = presetOptions.includes(medicamento.frequencia);
+
+    setEditingId(medicamento.id);
+    setMedicineName(medicamento.nome);
+    setDosage(medicamento.dosagem);
+    setStartDate(medicamento.inicioTratamento);
+    setImageUri(medicamento.fotoUri || null);
+
+    if (isPresetFrequency) {
+      setFrequency(medicamento.frequencia);
+      setIsCustomFrequency(false);
+      setCustomFrequencyValue("");
+    } else {
+      const customValue = String(medicamento.frequencia || "").replace(
+        /\D/g,
+        ""
+      );
+
+      setFrequency("Personalizado");
+      setIsCustomFrequency(true);
+      setCustomFrequencyValue(customValue);
+    }
+  }
+
+  function handleDelete(id) {
+    Alert.alert(
+      "Excluir medicamento",
+      "Tem certeza que deseja excluir este medicamento?",
+      [
+        {
+          text: "Cancelar",
+          style: "cancel",
+        },
+        {
+          text: "Excluir",
+          style: "destructive",
+          onPress: async () => {
+            try {
+              await fetch(`${BASE_URL}/medicamentos/${id}`, {
+                method: "DELETE",
+              });
+
+              carregarMedicamentos();
+              Alert.alert("Sucesso", "Medicamento excluído com sucesso!");
+            } catch (error) {
+              Alert.alert("Erro", "Não foi possível excluir o medicamento.");
+            }
+          },
+        },
+      ]
+    );
   }
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={["top"]}>
-      <StatusBar barStyle="dark-content" backgroundColor="#ffffff" />
-
-      <View style={styles.topBar}>
-        <View style={styles.topBarLeft}>
-          <Pressable
-           style={styles.backButton}
-           onPress={() => navigation.openDrawer()}
->
-  <Ionicons name="menu" size={32} color="#0284c7" />
-</Pressable>
-
-          <Text style={styles.logoText}>MediTime</Text>
-        </View>
-
-        <Image
-          source={{
-            uri: "https://lh3.googleusercontent.com/aida-public/AB6AXuAXIaraEQOkeUhLozsr1um8Fa3ksTCTWqj3a9wdQEeWUlBLVwNJ14F7DWzsTJXo44-FHKJXXSq2coy2ffmANpZIiY766uhQ-LnK6QXAqppoF9V9RL-pTW7Ys2p5fsSiV66Y6iBk-1-S-xTOqKitsNSslwm169of-wjrckfMX4k4uNtjJAhkJCiMoLMg51gcuZXoS83-l3P4sUo1NZecB3509W-ikcEViKAwVGYHUy-Keqs6JaL71o7UjgavTrHRDl1IxO1l_gH31nBY",
-          }}
-          style={styles.profileImage}
-        />
-      </View>
-
+    <View style={styles.container}>
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={[
           styles.scrollContent,
-          { paddingBottom: 190 + bottomSpace },
+          { paddingBottom: 40 + bottomSpace },
         ]}
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.header}>
-          <Text style={styles.title}>Novo Medicamento</Text>
+          <Text style={styles.title}>
+            {editingId ? "Editar Medicamento" : "Novo Medicamento"}
+          </Text>
+
           <Text style={styles.subtitle}>
             Preencha os dados abaixo com atenção para sua segurança.
           </Text>
@@ -125,12 +295,14 @@ export default function NewMedicationScreen({ navigation }) {
               <>
                 <View style={styles.cameraCircle}>
                   <Ionicons name="camera" size={42} color="#2e9cdc" />
+
                   <View style={styles.plusIcon}>
                     <Ionicons name="add" size={18} color="#2e9cdc" />
                   </View>
                 </View>
 
                 <Text style={styles.photoTitle}>Tirar foto da caixa</Text>
+
                 <Text style={styles.photoDescription}>
                   Isso ajuda você a não confundir os remédios
                 </Text>
@@ -142,6 +314,7 @@ export default function NewMedicationScreen({ navigation }) {
         <View style={styles.card}>
           <View style={styles.inputGroup}>
             <Text style={styles.label}>Nome do Remédio</Text>
+
             <TextInput
               value={medicineName}
               onChangeText={setMedicineName}
@@ -175,8 +348,63 @@ export default function NewMedicationScreen({ navigation }) {
 
             <Pressable style={styles.selectInput} onPress={handleChangeFrequency}>
               <Text style={styles.selectText}>{frequency}</Text>
-              <Ionicons name="chevron-down" size={26} color="#475569" />
+
+              <Ionicons
+                name={showFrequencyOptions ? "chevron-up" : "chevron-down"}
+                size={26}
+                color="#475569"
+              />
             </Pressable>
+
+            {showFrequencyOptions && (
+              <View style={styles.frequencyOptions}>
+                {FREQUENCY_OPTIONS.map((option) => (
+                  <Pressable
+                    key={option}
+                    style={[
+                      styles.frequencyOption,
+                      frequency === option && styles.frequencyOptionSelected,
+                    ]}
+                    onPress={() => handleSelectFrequency(option)}
+                  >
+                    <Text
+                      style={[
+                        styles.frequencyOptionText,
+                        frequency === option &&
+                          styles.frequencyOptionTextSelected,
+                      ]}
+                    >
+                      {option}
+                    </Text>
+
+                    {frequency === option && (
+                      <Ionicons name="checkmark" size={22} color="#2e9cdc" />
+                    )}
+                  </Pressable>
+                ))}
+              </View>
+            )}
+
+            {isCustomFrequency && (
+              <View style={styles.customFrequencyBox}>
+                <Text style={styles.customFrequencyLabel}>
+                  Informe o intervalo em horas
+                </Text>
+
+                <View style={styles.inputWithSuffix}>
+                  <TextInput
+                    value={customFrequencyValue}
+                    onChangeText={handleChangeCustomFrequency}
+                    placeholder="Ex: 5"
+                    placeholderTextColor="#94a3b8"
+                    keyboardType="numeric"
+                    style={styles.inputFlex}
+                  />
+
+                  <Text style={styles.suffix}>horas</Text>
+                </View>
+              </View>
+            )}
           </View>
 
           <View style={styles.inputGroup}>
@@ -185,10 +413,11 @@ export default function NewMedicationScreen({ navigation }) {
             <View style={styles.inputWithSuffix}>
               <TextInput
                 value={startDate}
-                onChangeText={setStartDate}
-                placeholder="mm/dd/yyyy"
-                placeholderTextColor="#020617"
-                keyboardType="numbers-and-punctuation"
+                onChangeText={handleChangeStartDate}
+                placeholder="dd/mm/aaaa"
+                placeholderTextColor="#94a3b8"
+                keyboardType="numeric"
+                maxLength={10}
                 style={styles.inputFlex}
               />
 
@@ -199,91 +428,75 @@ export default function NewMedicationScreen({ navigation }) {
 
         <Pressable style={styles.saveButton} onPress={handleSave}>
           <Ionicons name="checkmark-circle" size={34} color="#ffffff" />
-          <Text style={styles.saveButtonText}>SALVAR</Text>
+
+          <Text style={styles.saveButtonText}>
+            {editingId ? "ATUALIZAR" : "SALVAR"}
+          </Text>
         </Pressable>
+
+        {editingId && (
+          <Pressable style={styles.cancelButton} onPress={limparFormulario}>
+            <Text style={styles.cancelButtonText}>Cancelar edição</Text>
+          </Pressable>
+        )}
+
+        <View style={styles.listHeader}>
+          <Text style={styles.listTitle}>Medicamentos cadastrados</Text>
+        </View>
+
+        {medicamentos.length === 0 ? (
+          <Text style={styles.emptyText}>Nenhum medicamento cadastrado.</Text>
+        ) : (
+          medicamentos.map((medicamento) => (
+            <View key={medicamento.id} style={styles.medicineItem}>
+              {medicamento.fotoUri ? (
+                <Image
+                  source={{ uri: medicamento.fotoUri }}
+                  style={styles.medicineImage}
+                />
+              ) : (
+                <View style={styles.medicineImagePlaceholder}>
+                  <Ionicons name="medkit" size={28} color="#2e9cdc" />
+                </View>
+              )}
+
+              <View style={styles.medicineInfo}>
+                <Text style={styles.medicineName}>{medicamento.nome}</Text>
+
+                <Text style={styles.medicineText}>
+                  Dosagem: {medicamento.dosagem} mg
+                </Text>
+
+                <Text style={styles.medicineText}>
+                  Frequência: {medicamento.frequencia}
+                </Text>
+
+                <Text style={styles.medicineText}>
+                  Início: {medicamento.inicioTratamento}
+                </Text>
+              </View>
+
+              <View style={styles.actions}>
+                <Pressable onPress={() => handleEdit(medicamento)}>
+                  <Ionicons name="create-outline" size={28} color="#2563eb" />
+                </Pressable>
+
+                <Pressable onPress={() => handleDelete(medicamento.id)}>
+                  <Ionicons name="trash-outline" size={28} color="#dc2626" />
+                </Pressable>
+              </View>
+            </View>
+          ))
+        )}
       </ScrollView>
-
-      <View
-        style={[
-          styles.bottomNav,
-          {
-            height: 86 + bottomSpace,
-            paddingBottom: bottomSpace,
-          },
-        ]}
-      >
-        <Pressable style={styles.navItem}>
-          <MaterialIcons name="event-note" size={28} color="#475569" />
-          <Text style={styles.navText}>Agenda</Text>
-        </Pressable>
-
-        <Pressable style={styles.navItemActive}>
-          <MaterialIcons name="medical-services" size={28} color="#075985" />
-          <Text style={styles.navTextActive}>Medicamentos</Text>
-        </Pressable>
-
-        <Pressable style={styles.navItem}>
-          <MaterialIcons name="groups" size={28} color="#475569" />
-          <Text style={styles.navText}>Cuidados</Text>
-        </Pressable>
-
-        <Pressable style={styles.navItem}>
-          <MaterialIcons name="notifications-active" size={28} color="#475569" />
-          <Text style={styles.navText}>Alertas</Text>
-        </Pressable>
-      </View>
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
+  container: {
     flex: 1,
     backgroundColor: "#f6f7f8",
-  },
-
-  topBar: {
-    backgroundColor: "#ffffff",
-    paddingTop:
-      Platform.OS === "android" ? (StatusBar.currentHeight || 24) + 10 : 16,
-    paddingBottom: 16,
-    paddingHorizontal: 22,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    shadowColor: "#000",
-    shadowOpacity: 0.08,
-    shadowRadius: 4,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 3,
-  },
-
-  topBarLeft: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-    flex: 1,
-  },
-
-  backButton: {
-    padding: 4,
-  },
-
-  logoText: {
-    fontSize: 30,
-    lineHeight: 38,
-    fontWeight: "900",
-    color: "#0369a1",
-    letterSpacing: -1,
-  },
-
-  profileImage: {
-    width: 46,
-    height: 46,
-    borderRadius: 23,
-    borderWidth: 2,
-    borderColor: "#2e9cdc",
-    marginLeft: 12,
   },
 
   scroll: {
@@ -454,6 +667,51 @@ const styles = StyleSheet.create({
     color: "#020617",
   },
 
+  frequencyOptions: {
+    backgroundColor: "#ffffff",
+    borderRadius: 18,
+    marginTop: 10,
+    borderWidth: 1,
+    borderColor: "#e2e8f0",
+    overflow: "hidden",
+  },
+
+  frequencyOption: {
+    minHeight: 58,
+    paddingHorizontal: 20,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    borderBottomWidth: 1,
+    borderBottomColor: "#e2e8f0",
+  },
+
+  frequencyOptionSelected: {
+    backgroundColor: "rgba(46, 156, 220, 0.12)",
+  },
+
+  frequencyOptionText: {
+    fontSize: 17,
+    fontWeight: "700",
+    color: "#334155",
+  },
+
+  frequencyOptionTextSelected: {
+    color: "#2e9cdc",
+    fontWeight: "900",
+  },
+
+  customFrequencyBox: {
+    marginTop: 18,
+  },
+
+  customFrequencyLabel: {
+    fontSize: 15,
+    fontWeight: "800",
+    color: "#334155",
+    marginBottom: 12,
+  },
+
   saveButton: {
     height: 112,
     borderRadius: 34,
@@ -476,55 +734,91 @@ const styles = StyleSheet.create({
     color: "#ffffff",
   },
 
-  bottomNav: {
-    position: "absolute",
-    left: 0,
-    right: 0,
-    bottom: 0,
+  cancelButton: {
+    height: 58,
+    borderRadius: 18,
+    borderWidth: 2,
+    borderColor: "#94a3b8",
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 16,
+    marginBottom: 24,
+  },
+
+  cancelButtonText: {
+    fontSize: 17,
+    fontWeight: "900",
+    color: "#475569",
+  },
+
+  listHeader: {
+    marginTop: 34,
+    marginBottom: 18,
+  },
+
+  listTitle: {
+    fontSize: 20,
+    fontWeight: "900",
+    color: "#020617",
+  },
+
+  emptyText: {
+    fontSize: 16,
+    color: "#64748b",
+    marginBottom: 30,
+  },
+
+  medicineItem: {
     backgroundColor: "#ffffff",
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    paddingHorizontal: 10,
-    paddingTop: 12,
+    borderRadius: 22,
+    padding: 16,
+    marginBottom: 16,
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-around",
     shadowColor: "#000",
-    shadowOpacity: 0.16,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: -4 },
-    elevation: 12,
+    shadowOpacity: 0.08,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 4,
   },
 
-  navItem: {
-    width: 78,
-    alignItems: "center",
-    justifyContent: "center",
-    paddingVertical: 8,
-  },
-
-  navItemActive: {
-    width: 122,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#e0f2fe",
+  medicineImage: {
+    width: 62,
+    height: 62,
     borderRadius: 16,
-    paddingVertical: 12,
+    marginRight: 14,
   },
 
-  navText: {
-    fontSize: 12,
-    fontWeight: "700",
+  medicineImagePlaceholder: {
+    width: 62,
+    height: 62,
+    borderRadius: 16,
+    marginRight: 14,
+    backgroundColor: "rgba(46, 156, 220, 0.15)",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  medicineInfo: {
+    flex: 1,
+  },
+
+  medicineName: {
+    fontSize: 17,
+    fontWeight: "900",
+    color: "#020617",
+    marginBottom: 4,
+  },
+
+  medicineText: {
+    fontSize: 13,
     color: "#475569",
-    marginTop: 4,
-    textAlign: "center",
+    marginBottom: 2,
   },
 
-  navTextActive: {
-    fontSize: 12,
-    fontWeight: "800",
-    color: "#075985",
-    marginTop: 4,
-    textAlign: "center",
+  actions: {
+    gap: 14,
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
