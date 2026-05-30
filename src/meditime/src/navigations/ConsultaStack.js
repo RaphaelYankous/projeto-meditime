@@ -11,13 +11,13 @@ const Stack = createNativeStackNavigator();
 export default function ConsultaStack() {
   return (
     <Stack.Navigator
-      initialRouteName="MinhasConsultas"
+      initialRouteName="MinhasConsultasList"
       screenOptions={{
         header: (props) => <CustomHeader {...props} />,
       }}
     >
       <Stack.Screen
-        name="MinhasConsultas"
+        name="MinhasConsultasList"
         component={MinhasConsultas}
         options={({ navigation }) => ({
           title: 'Minhas Consultas',

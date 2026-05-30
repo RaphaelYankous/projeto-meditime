@@ -13,6 +13,7 @@ import {
 } from "react-native";
 import { useUser } from "../contexts/UserContext";
 import { salvarConsulta } from "../services/consultasService";
+import { agendarNotificacaoAlarme } from "../services/notificacoes.service";
 
 // ── Formatadores ──────────────────────────────────────────
 function formatarData(texto) {
@@ -94,6 +95,12 @@ export default function NovaConsulta({ navigation }) {
   const [erroData, setErroData] = useState(null);
   const [erroHorario, setErroHorario] = useState(null);
 
+  function montarDataHoraConsulta(dataTexto, horarioTexto) {
+    const [dia, mes, ano] = dataTexto.split("/").map(Number);
+    const [horas, minutos] = horarioTexto.split(":").map(Number);
+    return new Date(ano, mes - 1, dia, horas, minutos, 0, 0);
+  }
+
   function handleChangeData(texto) {
     const formatada = formatarData(texto);
     setData(formatada);
@@ -142,7 +149,7 @@ export default function NovaConsulta({ navigation }) {
     const novaConsulta = {
       userId: user.id,
       medico,
-      especialidade: "",
+      especialidade: '',
       data,        // salva como DD/MM/AAAA
       horario,     // salva como HH:MM
       local: localizacao,
@@ -155,6 +162,33 @@ export default function NovaConsulta({ navigation }) {
     if (resultado.erro) {
       Alert.alert("Erro", resultado.erro);
       return;
+    }
+
+    const dataHoraConsulta = montarDataHoraConsulta(data, horario);
+    const consultaId = resultado?.id || resultado?.consulta?.id || resultado?.data?.id || null;
+
+    const agendamento = await agendarNotificacaoAlarme({
+      titulo: "Lembrete de consulta",
+      corpo: `${medico} - ${data} às ${horario}`,
+      dataHora: dataHoraConsulta,
+      tipo: "consulta",
+      tela: "AvisoConsulta",
+      parametros: {
+        consultaId,
+        consulta: {
+          id: consultaId,
+          medico,
+          especialidade: '',
+          data,
+          horario,
+          local: localizacao,
+          tipo: "presencial",
+        },
+      },
+    });
+
+    if (agendamento?.erro) {
+      Alert.alert("Aviso", "Consulta salva, mas não foi possível agendar o lembrete.");
     }
 
     navigation.goBack();

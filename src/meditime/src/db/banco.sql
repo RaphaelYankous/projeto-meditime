@@ -166,6 +166,7 @@ CREATE TABLE medicamento (
     idoso_id            VARCHAR(36)  NOT NULL,
     nome                VARCHAR(100) NOT NULL,
     dosagem             VARCHAR(50)  NOT NULL,
+    notification_id     VARCHAR(255) NULL,
     foto_url            VARCHAR(255),
     quantidade_estoque  INT          NOT NULL DEFAULT 0,
     em_tratamento       BOOLEAN      NOT NULL DEFAULT TRUE,
@@ -298,6 +299,7 @@ CREATE TABLE consulta (
     especialidade  VARCHAR(100),
     data_hora      DATETIME     NOT NULL,
     status         ENUM('agendada','realizada','cancelada') NOT NULL DEFAULT 'agendada',
+    notification_id VARCHAR(255) NULL,
     criado_em      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     PRIMARY KEY (id),
