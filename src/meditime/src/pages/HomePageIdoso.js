@@ -48,10 +48,10 @@ export default function HomePageIdoso({ navigation }) {
         <View style={styles.gridActions}>
           <TouchableOpacity
             style={styles.gridItem}
-            onPress={() => navigation.navigate('Consultas')}
+            onPress={() => navigation.navigate('MinhasConsultas')}
           >
             <MaterialIcons name="calendar-month" size={36} color="#2e9cdc" />
-            <Text style={styles.gridItemText}>Consultas</Text>
+            <Text style={styles.gridItemText}>Minhas Consultas</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
