@@ -110,6 +110,8 @@ https://github.com/user-attachments/assets/05508f88-3692-4429-befe-4047b038716c
 
 #### Registro de evidência
 
+https://github.com/user-attachments/assets/686a6852-f75c-441f-8182-606e19272f35
+
 ***
 
 ## Relatório de testes de software
@@ -124,3 +126,59 @@ Por fim, apresente e/ou proponha as melhorias a partir dos testes realizados, de
 
 > **Links Úteis**:
 > - [Ferramentas de Test para Java Script](https://geekflare.com/javascript-unit-testing/)
+
+Ainda que grande parte das funcionalidades estejam implementadas, questões como padronização do design, fluidez entre as telas e tratamento de erros deixam a desejar.
+
+A seguir, detalhamos os resultados obtidos para cada cenário, assim como pontos de melhoria.
+
+| **CT-01** 	| **Verificar o funcionamento do cadastro de perfil** 	|
+| :---	| :---	|
+| Observação | A aplicação permite que usuários de todos os perfis sejam criados com sucesso. |
+| Pontos de melhoria 	| Rever validação dos campos, talvez adicionando mensagens específicas para cada atributo, o que melhoraria bastante a experiência do usuário. Também é válido notar um bug visual no radio button para selecionar o perfil em plataforma iOS.	|
+| Requisito atendido 	| **Sim**	|
+| 	| 	|
+| **CT-02**	| **Verificar fluxo de login e logout** 	|
+| Observação |  Todos os perfiis conseguem realizer login com sucesso.  |
+| Requisito atendido 	| **Sim**	|
+| 	| 	|
+| **CT-03**	| **Redirecionamento para botão de pânico** 	|
+| Observação | A funcionalidade foi totalmente contemplada pela aplicação. Ao realizer login como usuário idoso, a aplicação verifica se o mesmo já possui um botão de pânico configurado e bloqueia o acesso do usuário ao restante das telas caso a resposta seja negativa. É possível também atualizar o botão de pânico após cadastrá-lo. O fluxo também funciona para idoso cadastrados por familiares |
+| Requisito atendido 	| **Sim**	|
+| 	| 	|
+| **CT-04**	| **Cadastro de Idoso por usuário Familiar** 	|
+| Observação |  A aplicação permite que um idoso seja cadastrado por um familiar, gerando um registro de rede de apoio conectando os dois usuários. |
+| Pontos de melhoria | É necessário rever o botão de vincular idoso já cadastrado. A funcionalidade não está tendo o comportamento esperado, e acaba quebrando o app. |
+| Requisito atendido 	| **Sim**	|
+| 	| 	|
+| **CT-05**	| **Disparo de Alarme** 	|
+| Observação |  Funcionalidade ainda não implementada. |
+| Requisito atendido 	| **Não**	|
+| 	| 	|
+| **CT-06**	| **Cadastro de Medicamento** 	|
+| Observação | A aplicação contempla o fluxo de crud para a entidade medicamentos.  |
+| Pontos de melhoria 	| Há um bug onde os medicamentos listados não são filtrados pelo id do usuário que está logado. Além disso, talvez manter a listagem e o cadastro de medicamentos na mesma tela não seja a opção mais intuitiva para os usuários. |
+| Requisito atendido 	| **Sim**	|
+| 	| 	|
+| **CT-07**	| **Sinais Vitais** 	|
+| Observação | A aplicação possui tela para listagem e cadastro dos sinais vitais, mas a parte back-end da funcionalidade ainda não foi implementada. |
+| Requisito atendido 	| **Parcialmente**	|
+| 	| 	|
+| **CT-08**	| **Cadastro de Consulta** 	|
+| Observação | A aplicação contempla o fluxo de crud para a entidade conculstas. |
+| Pontos de melhoria 	| Rever questões sobre validações dos campos de formulário. Hoje, é possível cadastrar uma consulta sem passar o local de atendiimento, causando um bug visual na listagem, por exemplo. |
+| Requisito atendido 	| **Sim**	|
+| 	| 	|
+| **CT-09**	| **Buscar Cuidadores** 	|
+| Observação | A aplicação contempla essa funcionalidade quase em sua totalidade. A lista aplica um filtro automático por estado e permite que o usuário adicione mais filtros (como nome, cidade, etc).|
+| Pontos de melhoria 	| A lista ainda não exibe a foto de perfil dos cuidadores. Também é necessário rever a questão do botão de vínculo, talvez mover essa opção para a tela de perfil do cuidador.|
+| Requisito atendido 	| **Sim**	|
+| 	| 	|
+| **CT-10**	| **Relatório do perfil idoso** 	|
+| Observação |  Funcionalidade ainda não implementada. |
+| Requisito atendido 	| **Não**	|
+| 	| 	|
+| **CT-11**	| **Avaliação do Cuidador** 	|
+| Observação | A aplicação possui tela para avaliação do cuidador vinculado ao idoso, mas ainda está em um estado de esboço. |
+| Pontos de melhoria | Finalizar a aplicação de layout da tela, bem como refatorar a lógica para de fato realizar o que é proposto |
+| Requisito atendido 	| **Parcialmente**	|
+| 	| 	|
