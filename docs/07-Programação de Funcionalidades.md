@@ -9,7 +9,8 @@ Este documento descreve as funcionalidades implementadas, os artefatos de códig
 ### 1.1 Tela de Cadastro / Criar Conta (RF-001)
 Esta tela permite o registro de novos usuários na plataforma, permitindo a escolha entre os perfis: Idoso, Familiar e Cuidador.
 <div align="center">
-  <img width="371" height="816" alt="image" src="https://github.com/user-attachments/assets/cf0e3097-eb89-4587-8a26-8d8d1f052619" />
+  <img width="417" height="884" alt="image" src="https://github.com/user-attachments/assets/e85c1b85-5109-4375-b52f-d11596d0bf8e" />
+  <img width="414" height="875" alt="image" src="https://github.com/user-attachments/assets/a40453e5-ba3b-4444-ac7f-3c3c0ca21476" />
 </div>
 
 * **Instruções de acesso:** Clique em "Criar agora" na tela de login e preencha os dados.
@@ -17,9 +18,9 @@ Esta tela permite o registro de novos usuários na plataforma, permitindo a esco
 ### 1.2 Cadastro de Medicamentos com Foto e Horário (RF-002)
 Interface para inserção de medicamentos detalhando nome, dosagem, horários e captura de imagem do frasco.
 <div align="center">
-  <img src="https://github.com/user-attachments/assets/904b8ef8-490a-40c7-aac1-38b9e3c885aa" width="200" /> &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://github.com/user-attachments/assets/0a6cd540-bd9f-4652-942c-80375dbd0403" width="200" /> &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://github.com/user-attachments/assets/467bbdce-ad2d-4825-bb6f-6821399916c7" width="200" />
+  <img width="416" height="872" alt="image" src="https://github.com/user-attachments/assets/59a508da-ed09-498e-a8f2-79b2dc55f32b" />
+  <img width="416" height="875" alt="image" src="https://github.com/user-attachments/assets/e321c0e9-fb20-4911-8373-198f53434e09" />
+  <img width="416" height="874" alt="image" src="https://github.com/user-attachments/assets/c4f4d789-bc88-4b04-a6e7-fc1c23d846ae" />
 </div>
 
 
@@ -32,7 +33,7 @@ Sistema de alertas sonoros com interface dedicada que exige interação para sil
 ### 1.4 Dashboard e Confirmação de Ingestão (RF-004)
 Painel central onde o idoso visualiza os próximos remédios e realiza a confirmação simplificada da ingestão.
 <p align="center">
-  <img width="367" height="809" alt="image" src="https://github.com/user-attachments/assets/38de339c-06ad-4913-bfc8-ffc16712e8bd" />
+  <img width="415" height="882" alt="image" src="https://github.com/user-attachments/assets/84c10b20-eef5-4d26-be40-f880c7bae3a7" />
 </p>
 
 ### 1.5 Notificação de Omissão para Rede de Apoio (RF-005, RF-008)
@@ -44,19 +45,25 @@ Sistema automático que notifica familiares vinculados caso uma dose não seja c
 ### 1.6 Botão de Pânico e Ocorrências Críticas (RF-006, RF-013)
 Interface de emergência configurável e registro de eventos críticos como quedas ou mal-estar súbito.
 <p align="center">
-  <img width="372" height="815" alt="image" src="https://github.com/user-attachments/assets/bb0daab9-0f85-450e-8f4a-be4b6e9f7dca" />
+  <img width="416" height="872" alt="image" src="https://github.com/user-attachments/assets/94442330-30b7-4d7d-a005-800ae2ae04a0" />
+  <img width="420" height="885" alt="image" src="https://github.com/user-attachments/assets/bfe7599d-b3b2-4c7a-9a05-063542fdecaf" />
+  
 </p>
 
 ### 1.7 Histórico de Saúde e Sinais Vitais (RF-007, RF-012)
 Registro completo de ingestão e monitoramento de sinais como pressão e glicemia, além de comentários diários.
 <div align="center">
-  <img  src="https://github.com/user-attachments/assets/21ebfe82-aba7-4a76-b203-e6a9a305fcae" width="200" /> &nbsp;&nbsp;&nbsp;&nbsp;
+  <img width="412" height="875" alt="image" src="https://github.com/user-attachments/assets/cd6aab81-4dbf-41b8-8981-dc19b065c0c5" />
+  <img width="420" height="877" alt="image" src="https://github.com/user-attachments/assets/8e9ca906-7e30-40a6-8c38-07bfc5cd0890" />
+
 </div>
 
 ### 1.8 Busca e Perfil de Cuidadores (RF-009, RF-010, RF-017)
 Marketplace com mapa interativo para localização de cuidadores próximos, exibindo qualificações e filtros.
 <div align="center">
-<img width="368" height="812" alt="image" src="https://github.com/user-attachments/assets/9c517ebf-2336-47de-b2e3-7370208638f8" />
+<img width="417" height="887" alt="image" src="https://github.com/user-attachments/assets/19a2811c-dbea-47d6-a9e2-8b21883efce2" />
+<img width="414" height="877" alt="image" src="https://github.com/user-attachments/assets/7e408fa3-eea4-48db-96cb-ce2289cc77c4" />
+<img width="416" height="879" alt="image" src="https://github.com/user-attachments/assets/40d599ea-ec72-4a1f-811e-4f62e9dfbee7" />
 </div>
 
 ### 1.9 Controle de Estoque e Insumos (RF-014)
