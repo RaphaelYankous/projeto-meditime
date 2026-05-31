@@ -34,9 +34,23 @@ export default function CadastrarMedicamento() {
   const [startDate, setStartDate] = useState("");
   const [medicamentos, setMedicamentos] = useState([]);
   const [editingId, setEditingId] = useState(null);
-
+  const [horarioDose, setHorarioDose] = useState("");
   const insets = useSafeAreaInsets();
   const bottomSpace = Math.max(insets.bottom, 16);
+  const formatarHorario = (texto) => {
+    let apenasNumeros = texto.replace(/\D/g, '');
+
+    if (apenasNumeros.length > 4) {
+      apenasNumeros = apenasNumeros.slice(0, 4);
+    }
+
+    if (apenasNumeros.length > 2) {
+      apenasNumeros = apenasNumeros.replace(/(\d{2})(\d)/, '$1:$2');
+    }
+
+    setHorarioDose(apenasNumeros);
+  };
+
 
   useEffect(() => {
     carregarMedicamentos();
@@ -94,22 +108,22 @@ export default function CadastrarMedicamento() {
   }
 
   function handleChangeCustomFrequency(text) {
-  const onlyNumbers = text.replace(/\D/g, "").slice(0, 2);
+    const onlyNumbers = text.replace(/\D/g, "").slice(0, 2);
 
-  if (!onlyNumbers) {
-    setCustomFrequencyValue("");
-    return;
+    if (!onlyNumbers) {
+      setCustomFrequencyValue("");
+      return;
+    }
+
+    const numberValue = Number(onlyNumbers);
+
+    if (numberValue > 24) {
+      setCustomFrequencyValue("24");
+      return;
+    }
+
+    setCustomFrequencyValue(onlyNumbers);
   }
-
-  const numberValue = Number(onlyNumbers);
-
-  if (numberValue > 24) {
-    setCustomFrequencyValue("24");
-    return;
-  }
-
-  setCustomFrequencyValue(onlyNumbers);
-}
 
   function handleChangeStartDate(text) {
     const onlyNumbers = text.replace(/\D/g, "").slice(0, 8);
@@ -146,20 +160,20 @@ export default function CadastrarMedicamento() {
       return;
     }
 
-   const customFrequencyNumber = Number(customFrequencyValue);
+    const customFrequencyNumber = Number(customFrequencyValue);
 
-if (isCustomFrequency && !customFrequencyValue) {
-  Alert.alert("Atenção", "Informe o intervalo personalizado.");
-  return;
-}
+    if (isCustomFrequency && !customFrequencyValue) {
+      Alert.alert("Atenção", "Informe o intervalo personalizado.");
+      return;
+    }
 
-if (
-  isCustomFrequency &&
-  (customFrequencyNumber <= 0 || customFrequencyNumber > 24)
-) {
-  Alert.alert("Atenção", "O intervalo deve ser entre 1 e 24 horas.");
-  return;
-}
+    if (
+      isCustomFrequency &&
+      (customFrequencyNumber <= 0 || customFrequencyNumber > 24)
+    ) {
+      Alert.alert("Atenção", "O intervalo deve ser entre 1 e 24 horas.");
+      return;
+    }
 
     const finalFrequency = isCustomFrequency
       ? `A cada ${customFrequencyValue} horas`
@@ -170,6 +184,7 @@ if (
       dosagem: dosage,
       frequencia: finalFrequency,
       inicioTratamento: startDate,
+      horario: horarioDose,
       fotoUri: imageUri,
       emTratamento: true,
     };
@@ -371,7 +386,7 @@ if (
                       style={[
                         styles.frequencyOptionText,
                         frequency === option &&
-                          styles.frequencyOptionTextSelected,
+                        styles.frequencyOptionTextSelected,
                       ]}
                     >
                       {option}
@@ -423,6 +438,18 @@ if (
 
               <MaterialIcons name="calendar-today" size={24} color="#475569" />
             </View>
+
+            <View style={styles.inputContainer}>
+              <TextInput
+                style={styles.input}
+                placeholder="Ex: 08:00"
+                value={horarioDose}
+                onChangeText={formatarHorario}
+                keyboardType="numeric"
+                maxLength={5}
+              />
+            </View>
+
           </View>
         </View>
 
