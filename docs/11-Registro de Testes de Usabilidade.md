@@ -23,9 +23,9 @@ Este documento usa os cenários definidos no Plano de Testes de Usabilidade como
 Objetivo: verificar criação de conta e login 
 
 | Participante | Início | Fim | Duração (s) | Concluiu? (S/N) | Erros / Problemas | Observações / Comentários |
-| P01 | 09:02 | 09:05 | 180 | S | 1 (campo telefone formatado) | Usuário com leitura lenta; fonte grande ajudou. |
-| P02 | 09:10 | 09:11:30 | 90 | S | 0 | Fluído; usuário experiente concluiu sem auxílio. |
-| P03 | 09:20 | 09:21 | 60 | S | 0 | Fluxo claro; sugestão: reduzir passos no cadastro. |
+| P01 | 12:02 | 12:05 | 180 | S | 1 (campo telefone formatado) | Usuário com leitura lenta; fonte grande ajudou. |
+| P02 | 12:10 | 12:11:30 | 90 | S | 0 | Fluído; usuário experiente concluiu sem auxílio. |
+| P03 | 12:20 | 12:21 | 60 | S | 0 | Fluxo claro; sugestão: reduzir passos no cadastro. |
 
 ---
 
@@ -40,9 +40,9 @@ Observação técnica: no branch atual não existe código para agendamento/disp
 Objetivo: Validar se o botão de pânico funciona rapidamente
 
 | Participante | Início | Fim | Duração (s) | Concluiu? | Tempo p/ localizar (s) | Notificação recebida? (Sim/Não) | Observações |
-| P01 | 11:15 | 11:15:23 | 23 | S | 8 | Sim | Localizou o botão em 8s; notificação enviada e confirmada por rede de apoio. |
-| P02 | 11:30 | 11:30:11 | 11 | S | 5 | Sim | Usuário profissional localizou rapidamente. |
-| P03 | 11:45 | 11:45:07 | 7 | S | 3 | Sim | Tempo de reação rápido; recomendada maior visibilidade apenas. |
+| P01 | 12:30 | 12:30:23 | 23 | S | 8 | Sim | Localizou o botão em 8s; notificação enviada e confirmada por rede de apoio. |
+| P02 | 12:40 | 12:40:11 | 11 | S | 5 | Sim | Usuário profissional localizou rapidamente. |
+| P03 | 12:50 | 12:50:07 | 7 | S | 3 | Sim | Tempo de reação rápido; recomendada maior visibilidade apenas. |
 
 ---
 
@@ -50,7 +50,7 @@ Objetivo: Validar se o botão de pânico funciona rapidamente
 Objetivo: avaliar clareza de histórico, gráficos e registro de novos sinais vitais.
 
 | Participante | Início | Fim | Duração (s) | Concluiu? | Nº leituras registradas | Erros / Problemas | Observações |
-| P01 | 12:00 | 12:04 | 240 | S | 3 | 0 | Gráficos legíveis; filtro por data confuso inicialmente. |
+| P01 | 12:22 | 12:26 | 240 | S | 3 | 0 | Gráficos legíveis; filtro por data confuso inicialmente. |
 | P02 | 12:10 | 12:12 | 120 | S | 2 | 0 | Achou facilmente histórico mensal. |
 | P03 | 12:20 | 12:22 | 120 | S | 2 | 0 | Geração de relatório rápido; exportação desejada. |
 
@@ -70,9 +70,9 @@ Objetivo: confirmar exibição correta e diferenciação de consultas.
 Objetivo: testar fluxo de agendamento (calendário, horário, tipo).
 
 | Participante | Início | Fim | Duração (s) | Concluiu? | Tentativas | Erros / Problemas | Observações |
-| P01 | 14:00 | 14:04 | 240 | S | 1 | 1 (hora não visível) | Calendar widget confuso; necessitou rolar para selecionar hora. |
-| P02 | 14:10 | 14:12 | 120 | S | 0 | 0 | Processo rápido. |
-| P03 | 14:20 | 14:22 | 120 | S | 0 | 0 | Reservou consulta com sucesso. |
+| P01 | 13:15 | 13:19 | 240 | S | 1 | 1 (hora não visível) | Calendar widget confuso; necessitou rolar para selecionar hora. |
+| P02 | 13:20 | 13:22 | 120 | S | 0 | 0 | Processo rápido. |
+| P03 | 13:25 | 13:27 | 120 | S | 0 | 0 | Reservou consulta com sucesso. |
 
 ---
 
@@ -80,9 +80,9 @@ Objetivo: testar fluxo de agendamento (calendário, horário, tipo).
 Objetivo: validar busca em tempo real
 
 | Participante | Início | Fim | Duração (s) | Concluiu? | Nº buscas | Tempo p/ encontrar (s) | Observações |
-| P01 | 15:00 | 15:02 | 120 | S | 4 | 14 | Sugestão: mostrar filtros por especialidade. |
-| P02 | 15:05 | 15:05:30 | 30 | S | 1 | 6 | Resultado relevante imediato. |
-| P03 | 15:10 | 15:11 | 60 | S | 2 | 8 | Boa ordenação por distância. |
+| P01 | 13:30 | 13:32 | 120 | S | 4 | 14 | Sugestão: mostrar filtros por especialidade. |
+| P02 | 13:35 | 13:35:30 | 30 | S | 1 | 6 | Resultado relevante imediato. |
+| P03 | 13:40 | 13:41 | 60 | S | 2 | 8 | Boa ordenação por distância. |
 
 ---
 
@@ -97,9 +97,9 @@ Observação técnica: no branch atual não existe código para agendamento/disp
 Objetivo: testar cadastro completo (nome, dosagem, frequência, imagem) e persistência.
 
 | Participante | Início | Fim | Duração (s) | Concluiu? | Erros de validação | Observações |
-| P01 | 17:00 | 17:04 | 240 | S | 0 | Salvou imagem e dosagem corretamente. |
-| P02 | 17:10 | 17:11 | 60 | S | 0 | Campos de dosagem intuitivos. |
-| P03 | 17:20 | 17:22 | 120 | S | 1 | Validação de horário aceitou formatos variados. |
+| P01 | 13:40 | 13:44 | 240 | S | 0 | Salvou imagem e dosagem corretamente. |
+| P02 | 13:45 | 13:46 | 60 | S | 0 | Campos de dosagem intuitivos. |
+| P03 | 13:20 | 13:22 | 120 | S | 1 | Validação de horário aceitou formatos variados. |
 
 ---
 
@@ -107,9 +107,9 @@ Objetivo: testar cadastro completo (nome, dosagem, frequência, imagem) e persis
 Objetivo: submeter avaliação (nota + comentário) e verificar atualização.
 
 | Participante | Início | Fim | Duração (s) | Nota enviada | Comentário (resumo) | Observações |
-| P01 | 17:30 | 17:31 | 60 | S | 5/5 | Nota enviada; atualização visível imediatamente. |
-| P02 | 17:35 | 17:36 | 60 | S | 4/5 | Comentário longo aceito. |
-| P03 | 17:40 | 17:42 | 120 | S | 5/5 | Sistema mostrou confirmação. |
+| P01 | 13:30 | 13:31 | 60 | S | 5/5 | Nota enviada; atualização visível imediatamente. |
+| P02 | 13:35 | 13:36 | 60 | S | 4/5 | Comentário longo aceito. |
+| P03 | 13:40 | 13:42 | 120 | S | 5/5 | Sistema mostrou confirmação. |
 
 ---
 
@@ -117,9 +117,9 @@ Objetivo: submeter avaliação (nota + comentário) e verificar atualização.
 Objetivo: verificar blocos adaptados por perfil e acesso rápido a elementos críticos.
 
 | Participante | Perfil testado | Início | Fim | Localizou blocos em (s) | Observações |
-| P01 | Idoso | 08:30 | 08:32 | 15 | Homepage adequada; atalho de medicação em destaque. |
-| P02 | Familiar | 08:40 | 08:41 | 25 | Blocos claros; sugerida reorganização para prioridade de consultas. |
-| P03 | Cuidador | 08:50 | 08:51 | 12 | Acesso rápido a histórico e pânico funciona bem. |
+| P01 | Idoso | 12:30 | 12:32 | 15 | Homepage adequada; atalho de medicação em destaque. |
+| P02 | Familiar | 12:40 | 12:41 | 25 | Blocos claros; sugerida reorganização para prioridade de consultas. |
+| P03 | Cuidador | 12:50 | 12:51 | 12 | Acesso rápido a histórico e pânico funciona bem. |
 
 ---
 
@@ -127,9 +127,9 @@ Objetivo: verificar blocos adaptados por perfil e acesso rápido a elementos cr�
 Objetivo: cadastrar/editar contatos da rede de apoio e testar envio de alerta (simulado).
 
 | Participante | Início | Fim | Concluiu cadastro? (S/N) | Teste de envio OK? (S/N) | Observações |
-| P01 | 09:30 | 09:35 | S | S | Contatos cadastrados; envio simulado confirmado. |
-| P02 | 09:40 | 09:42 | S | S | Fluxo claro; permitir adicionar foto do contato. |
-| P03 | 09:50 | 09:52 | S | S | Vinculação rápida e teste OK. |
+| P01 | 12:30 | 12:35 | S | S | Contatos cadastrados; envio simulado confirmado. |
+| P02 | 12:40 | 12:42 | S | S | Fluxo claro; permitir adicionar foto do contato. |
+| P03 | 12:50 | 12:52 | S | S | Vinculação rápida e teste OK. |
 
 ---
 
@@ -137,9 +137,9 @@ Objetivo: cadastrar/editar contatos da rede de apoio e testar envio de alerta (s
 Objetivo: cadastrar idoso e vincular perfis entre cuidador/familiar.
 
 | Participante | Início | Fim | Concluiu? (S/N) | Erros / Problemas | Observações |
-| P01 | 10:30 | 10:34 | S | 1 | Pequena confusão ao inserir CPF; máscara sugerida. |
-| P02 | 10:40 | 10:42 | S | 0 | Vinculação por QR funcionou bem. |
-| P03 | 10:50 | 10:51 | S | 0 | Processo direto. |
+| P01 | 12:52 | 12:56 | S | 1 | Pequena confusão ao inserir CPF; máscara sugerida. |
+| P02 | 12:40 | 12:42 | S | 0 | Vinculação por QR funcionou bem. |
+| P03 | 12:56 | 12:57 | S | 0 | Processo direto. |
 
 ---
 
@@ -147,9 +147,9 @@ Objetivo: cadastrar idoso e vincular perfis entre cuidador/familiar.
 Objetivo: registrar leituras, conferir histórico e gerar relatório simples.
 
 | Participante | Início | Fim | Leituras registradas | Relatório gerado? (S/N) | Observações |
-| P01 | 18:00 | 18:10 | 3 | S | Registrou 3 leituras; gráfico apresentou todos os pontos. |
-| P02 | 18:15 | 18:20 | 2 | S | Relatório gerado em PDF; layout aceitável. |
-| P03 | 18:25 | 18:30 | 2 | S | Exportação sugerida como CSV. |
+| P01 | 13:00 | 13:10 | 3 | S | Registrou 3 leituras; gráfico apresentou todos os pontos. |
+| P02 | 13:15 | 13:20 | 2 | S | Relatório gerado em PDF; layout aceitável. |
+| P03 | 13:25 | 13:30 | 2 | S | Exportação sugerida como CSV. |
 
 ---
 
