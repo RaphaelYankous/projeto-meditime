@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react';
+import React, { useState, useContext, useCallback, useEffect } from 'react';
 import {
   View,
   Text,
@@ -7,43 +7,186 @@ import {
   SafeAreaView,
   ScrollView,
   Alert,
-} from 'react-native';
+} 
+from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
+import { useFocusEffect } from '@react-navigation/native';
 import { UserContext } from '../contexts/UserContext';
+import API from '../services/webapi.services';
+import { BASE_URL } from '../services/urls';
 
 export default function HomePageIdoso({ navigation }) {
   const { user } = useContext(UserContext);
   const [medicineTaken, setMedicineTaken] = useState(false);
+  const [proximoMedicamento, setProximoMedicamento] = useState(null);
+  const [listaCompleta, setListaCompleta] = useState([]);
+  const [alertados, setAlertados] = useState([]);
+
+const obterMedicamentoMaisProximo = (lista) => {
+    if (!lista || lista.length === 0) return null;
+
+    const listaComTimestamps = lista.map(med => {
+      let timestampDose;
+      if (med.proximoTimestamp) {
+        timestampDose = med.proximoTimestamp;
+      } else {
+        const horaBase = med.horario || "00:00";
+        const [h, m] = horaBase.split(':').map(Number);
+        const dataBase = new Date();
+        dataBase.setHours(h, m, 0, 0);
+        timestampDose = dataBase.getTime();
+      }
+      return { ...med, timestampReal: timestampDose };
+    });
+
+    listaComTimestamps.sort((a, b) => a.timestampReal - b.timestampReal);
+
+    return listaComTimestamps[0];
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      const fetchProximoMedicamento = async () => {
+        try {
+          const response = await API.get(`${BASE_URL}/medicamentos?userId=${user.id}`);
+          const medicamentos = response.data;
+
+          setListaCompleta(medicamentos);
+          
+          if (medicamentos && medicamentos.length > 0) {
+            setProximoMedicamento(obterMedicamentoMaisProximo(medicamentos));
+          } else {
+            setProximoMedicamento(null);
+          }
+        } catch (error) {
+          console.error("Erro ao buscar medicamentos:", error);
+        }
+      };
+
+      if (user && user.id) {
+        fetchProximoMedicamento();
+      }
+    }, [user])
+  );
+
+useEffect(() => {
+    const relogioInterno = setInterval(() => {
+      if (listaCompleta.length > 0 && proximoMedicamento) {
+        
+        const agora = new Date().getTime();
+        
+        if (agora > proximoMedicamento.timestampReal && !alertados.includes(proximoMedicamento.id)) {
+          
+          setAlertados(prev => [...prev, proximoMedicamento.id]);
+          Alert.alert("Atenção!", `O horário do seu remédio (${proximoMedicamento.nome}) já passou!`);
+        }
+      }
+    }, 10000);
+
+    return () => clearInterval(relogioInterno);
+    
+  }, [listaCompleta, proximoMedicamento, alertados]);
+
+const handleConcluirRemedio = async () => {
+    if (!proximoMedicamento) return;
+    setMedicineTaken(true);
+    
+    const textoFrequencia = proximoMedicamento.frequencia || "";
+    const numerosExtraidos = textoFrequencia.match(/\d+/);
+    const intervaloHoras = numerosExtraidos ? parseInt(numerosExtraidos[0], 10) : 24;
+    
+    const dataFutura = new Date();
+    dataFutura.setHours(dataFutura.getHours() + intervaloHoras);
+    
+    const novoHorario = `${String(dataFutura.getHours()).padStart(2, '0')}:${String(dataFutura.getMinutes()).padStart(2, '0')}`;
+    const novoTimestamp = dataFutura.getTime();
+    const dataHoje = new Date().toLocaleDateString('pt-BR');
+
+    try {
+      await API.patch(`${BASE_URL}/medicamentos/${proximoMedicamento.id}`, {
+        proximoHorario: novoHorario,
+        proximoTimestamp: novoTimestamp,
+        ultimaDoseTomada: dataHoje
+      });
+
+      const listaAtualizada = listaCompleta.map(med => 
+        med.id === proximoMedicamento.id 
+          ? { ...med, proximoHorario: novoHorario, proximoTimestamp: novoTimestamp, ultimaDoseTomada: dataHoje } 
+          : med
+      );
+      setListaCompleta(listaAtualizada);
+      setProximoMedicamento(obterMedicamentoMaisProximo(listaAtualizada));
+      setMedicineTaken(false);
+
+    } catch (error) {
+      console.error("Erro ao atualizar horário:", error);
+      setMedicineTaken(false);
+    }
+  };
+
+  const verificaSeTodosForamTomados = () => {
+    if (!proximoMedicamento || listaCompleta.length === 0) return false;
+    
+    const fimDeHoje = new Date();
+    fimDeHoje.setHours(23, 59, 59, 999);
+
+    return proximoMedicamento.timestampReal > fimDeHoje.getTime();
+  };
+
+  const todosTomados = verificaSeTodosForamTomados();
 
   return (
     <SafeAreaView style={styles.container}>
-
       <ScrollView contentContainerStyle={styles.mainContent} showsVerticalScrollIndicator={false}>
         <View style={styles.welcomeSection}>
           <Text style={styles.greetingTitle}>Olá,</Text>
           <Text style={styles.greetingName}>{user?.nome}</Text>
         </View>
 
-        <View style={styles.medCard}>
-          <Text style={styles.medSubtitle}>PRÓXIMO REMÉDIO</Text>
-          <Text style={styles.medTitle}>Losartana 50mg</Text>
-
-          <View style={styles.medTimeWrapper}>
-            <MaterialIcons name="alarm" size={30} color="#475569" />
-            <Text style={styles.medTimeText}>Horário: 08:00</Text>
+        {todosTomados ? (
+          
+          <View style={[styles.medCard, { borderColor: '#22c55e', backgroundColor: '#ecfdf5' }]}>
+            <MaterialIcons name="verified" size={64} color="#22c55e" />
+            <Text style={[styles.medTitle, { color: '#065f46', fontSize: 32 }]}>
+              Tudo certo!
+            </Text>
+            <Text style={[styles.medTimeText, { textAlign: 'center', fontSize: 20 }]}>
+              Você já tomou todos os remédios de hoje.{'\n\n'}
+              O próximo é só amanhã às {proximoMedicamento.proximoHorario || proximoMedicamento.horario}.
+            </Text>
           </View>
-        </View>
 
-        <TouchableOpacity
-          style={[styles.actionBtn, medicineTaken && { backgroundColor: '#16a34a' }]}
-          onPress={() => setMedicineTaken(!medicineTaken)}
-          activeOpacity={0.8}
-        >
-          <MaterialIcons name="check-circle" size={48} color="white" />
-          <Text style={styles.actionBtnText}>
-            {medicineTaken ? 'Remédio Tomado' : 'Tomei meu remédio'}
-          </Text>
-        </TouchableOpacity>
+        ) : (
+
+          <>
+            <View style={styles.medCard}>
+              <Text style={styles.medSubtitle}>PRÓXIMO REMÉDIO</Text>
+              
+              <Text style={styles.medTitle}>
+                {proximoMedicamento ? proximoMedicamento.nome : 'Sem remédios'}
+              </Text>
+
+              <View style={styles.medTimeWrapper}>
+                <MaterialIcons name="alarm" size={30} color="#475569" />
+                <Text style={styles.medTimeText}>
+                  Horário: {proximoMedicamento ? (proximoMedicamento.proximoHorario || proximoMedicamento.horario) : '--:--'}
+                </Text>
+              </View>
+            </View>
+
+            <TouchableOpacity
+              style={[styles.actionBtn, medicineTaken && { backgroundColor: '#16a34a' }]}
+              onPress={handleConcluirRemedio}
+              activeOpacity={0.8}
+              disabled={medicineTaken}
+            >
+              <MaterialIcons name="check-circle" size={48} color="white" />
+              <Text style={styles.actionBtnText}>
+                {medicineTaken ? 'Remédio Tomado' : 'Tomei meu remédio'}
+              </Text>
+            </TouchableOpacity>
+          </>
+        )}
 
         <View style={styles.gridActions}>
           <TouchableOpacity
