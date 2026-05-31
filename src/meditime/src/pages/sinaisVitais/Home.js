@@ -25,7 +25,7 @@ export default function MedTimeHome() {
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View style={styles.greetingSection}>
           <Text style={styles.greetingSubtitle}>Olá,</Text>
-          <Text style={styles.greetingTitle}>Sr. José 👋</Text>
+          <Text style={styles.greetingTitle}>Sr. Jose 👋</Text>
         </View>
 
         <ActionButton 

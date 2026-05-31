@@ -29,6 +29,7 @@ export default function SinaisVitaisStack() {
         component={SinaisVitais}
         options={{ title: 'Registrar Medições' }}
       />
+      
       <Stack.Screen
         name="RelatoriosSinais"
         component={SinaisVitaisRelatorio}
