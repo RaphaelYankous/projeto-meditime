@@ -6,16 +6,22 @@ import Routes from './src/navigations/Routes';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { PaperProvider } from 'react-native-paper';
 
+import { StatusBar } from 'react-native';
+import { SinaisProvider } from './src/navigations/SinaisContext';
+
+
 export default function App() {
   return (
     <UserProvider>
-      <SafeAreaProvider>
-        <PaperProvider>
-          <NavigationContainer>
-            <Routes />
-          </NavigationContainer>
-        </PaperProvider>
-      </SafeAreaProvider>
+      <SinaisProvider>
+        <SafeAreaProvider>
+          <PaperProvider>
+            <NavigationContainer>
+              <Routes />
+            </NavigationContainer>
+          </PaperProvider>
+        </SafeAreaProvider>
+      </SinaisProvider>
     </UserProvider>
   );
 }
