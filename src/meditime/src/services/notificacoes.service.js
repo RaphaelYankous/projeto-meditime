@@ -47,7 +47,7 @@ async function obterNotificationIdPorChave(storageKey, itemId) {
   }
 }
 
-export function configurarNotificacoes() {
+export async function configurarNotificacoes() {
   if (!notificacoesConfiguradas) {
     Notifications.setNotificationHandler({
       handleNotification: async () => ({
@@ -63,13 +63,17 @@ export function configurarNotificacoes() {
   }
 
   if (Platform.OS === 'android') {
-    Notifications.setNotificationChannelAsync(CHANNEL_ID, {
-      name: 'Alarmes MediTime',
-      importance: Notifications.AndroidImportance.MAX,
-      vibrationPattern: [0, 300, 250, 300],
-      lightColor: '#00C0EA',
-      sound: 'default',
-    });
+    try {
+      await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
+        name: 'Alarmes MediTime',
+        importance: Notifications.AndroidImportance.MAX,
+        vibrationPattern: [0, 300, 250, 300],
+        lightColor: '#00C0EA',
+        sound: 'default',
+      });
+    } catch (e) {
+      console.warn('Falha ao criar canal de notificações Android:', e);
+    }
   }
 }
 
