@@ -5,34 +5,34 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import MedTimeHome from '../pages/sinaisVitais/Home';
 import SinaisVitais from '../pages/sinaisVitais/Sinais-Vitais';
 import SinaisVitaisRelatorio from '../pages/sinaisVitais/Relatorio-Sinais-Vitais';
+import CustomHeader from '../components/CustomHeader';
+import HeaderAvatarButton from '../components/HeaderAvatarButton';
 
 const Stack = createNativeStackNavigator();
 
 export default function SinaisVitaisStack() {
   return (
-    <Stack.Navigator 
-      initialRouteName="HomeSinais" 
+    <Stack.Navigator
+      initialRouteName="HomeSinais"
       screenOptions={{
-        // Desativamos temporariamente os headers customizados para não quebrar o app
-        headerStyle: { backgroundColor: '#006880' },
-        headerTintColor: '#ffffff',
-        headerTitleStyle: { fontWeight: 'bold' },
+        header: (props) => <CustomHeader {...props} />,
+        headerRight: () => <HeaderAvatarButton />, // <-- Componente adicionado aqui
       }}
     >
-      <Stack.Screen 
-        name="HomeSinais" 
-        component={MedTimeHome} 
-        options={{ title: 'MedTime' }} 
+      <Stack.Screen
+        name="HomeSinais"
+        component={MedTimeHome}
+        options={{ title: 'MedTime' }}
       />
-      <Stack.Screen 
-        name="RegistrarSinais" 
-        component={SinaisVitais} 
-        options={{ title: 'Registrar Medições' }} 
+      <Stack.Screen
+        name="RegistrarSinais"
+        component={SinaisVitais}
+        options={{ title: 'Registrar Medições' }}
       />
-      <Stack.Screen 
-        name="RelatoriosSinais" 
-        component={SinaisVitaisRelatorio} 
-        options={{ title: 'Seu Histórico' }} 
+      <Stack.Screen
+        name="RelatoriosSinais"
+        component={SinaisVitaisRelatorio}
+        options={{ title: 'Seu Histórico' }}
       />
     </Stack.Navigator>
   );

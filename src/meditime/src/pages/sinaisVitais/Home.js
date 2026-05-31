@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View, SafeAreaView, ScrollView, TouchableOpacity, StatusBar } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
+
 const ActionButton = ({ title, subtitle, emoji, iconBg, onPress }) => (
   <TouchableOpacity style={styles.actionButton} onPress={onPress} activeOpacity={0.7}>
     <View style={[styles.actionIconContainer, { backgroundColor: iconBg }]}>
