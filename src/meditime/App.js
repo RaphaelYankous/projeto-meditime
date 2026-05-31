@@ -1,11 +1,13 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 import { NavigationContainer, createNavigationContainerRef } from '@react-navigation/native';
 import * as Notifications from 'expo-notifications';
+import { StatusBar } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { PaperProvider } from 'react-native-paper';
 
 import UserProvider from './src/contexts/UserContext';
 import Routes from './src/navigations/Routes';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { PaperProvider } from 'react-native-paper';
+import { SinaisProvider } from './src/navigations/SinaisContext';
 import {
   abrirTelaDaNotificacao,
   configurarNotificacoes,
@@ -29,7 +31,9 @@ export default function App() {
   useEffect(() => {
     configurarNotificacoes();
 
-    const subscription = Notifications.addNotificationResponseReceivedListener(processarNotificacao);
+    const subscription = Notifications.addNotificationResponseReceivedListener(
+      processarNotificacao,
+    );
 
     Notifications.getLastNotificationResponseAsync().then((response) => {
       if (response) {
@@ -42,21 +46,24 @@ export default function App() {
 
   return (
     <UserProvider>
-      <SafeAreaProvider>
-        <PaperProvider>
-          <NavigationContainer
-            ref={navigationRef}
-            onReady={() => {
-              if (notificacaoPendenteRef.current) {
-                abrirTelaDaNotificacao(notificacaoPendenteRef.current, navigationRef);
-                notificacaoPendenteRef.current = null;
-              }
-            }}
-          >
-            <Routes />
-          </NavigationContainer>
-        </PaperProvider>
-      </SafeAreaProvider>
+      <SinaisProvider>
+        <SafeAreaProvider>
+          <PaperProvider>
+            <NavigationContainer
+              ref={navigationRef}
+              onReady={() => {
+                if (notificacaoPendenteRef.current) {
+                  abrirTelaDaNotificacao(notificacaoPendenteRef.current, navigationRef);
+                  notificacaoPendenteRef.current = null;
+                }
+              }}
+            >
+              <StatusBar barStyle="dark-content" />
+              <Routes />
+            </NavigationContainer>
+          </PaperProvider>
+        </SafeAreaProvider>
+      </SinaisProvider>
     </UserProvider>
   );
 }

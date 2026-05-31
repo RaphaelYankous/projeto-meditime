@@ -87,13 +87,15 @@ export default function Main() {
           headerShown: false
         }}
       />
-      <Drawer.Screen
-        name="CadastrarMedicamento"
-        component={CadastrarMedicamento}
-        options={{
-          headerShown: false,
-        }}
-      />
+     <Drawer.Screen
+  name="CadastrarMedicamento"
+  component={CadastrarMedicamento}
+  options={{
+    title: 'Medicamentos',
+    header: (props) => <CustomHeader {...props} />,
+    headerRight: () => <HeaderAvatarButton />,
+  }}
+/>
       <Drawer.Screen
         name="AvisoConsulta"
         component={AvisoConsulta}

@@ -14,37 +14,8 @@ import {
 import { Button, RadioButton, Provider as PaperProvider, Modal, Portal } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
 import { register } from '../services/auth.services';
+import { ESTADOS_BR } from '../components/EstadosBr';
 import FotoPicker from '../components/FotoPicker';
-
-const ESTADOS_BR = [
-  'AC',
-  'AL',
-  'AP',
-  'AM',
-  'BA',
-  'CE',
-  'DF',
-  'ES',
-  'GO',
-  'MA',
-  'MT',
-  'MS',
-  'MG',
-  'PA',
-  'PB',
-  'PR',
-  'PE',
-  'PI',
-  'RJ',
-  'RN',
-  'RS',
-  'RO',
-  'RR',
-  'SC',
-  'SP',
-  'SE',
-  'TO',
-];
 
 export default function Cadastro() {
   const [nome, setNome] = useState('');
@@ -99,7 +70,6 @@ export default function Cadastro() {
       endereco: endereco,
       bairro: bairro,
     }).then((res) => {
-      console.log('Resposta:', res);
       if (res && res.erro) {
         Alert.alert('Erro', res.erro);
         setLoading(false);
