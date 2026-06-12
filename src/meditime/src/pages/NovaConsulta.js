@@ -167,28 +167,32 @@ export default function NovaConsulta({ navigation }) {
     const dataHoraConsulta = montarDataHoraConsulta(data, horario);
     const consultaId = resultado?.id || resultado?.consulta?.id || resultado?.data?.id || null;
 
-    const agendamento = await agendarNotificacaoAlarme({
-      titulo: "Lembrete de consulta",
-      corpo: `${medico} - ${data} às ${horario}`,
-      dataHora: dataHoraConsulta,
-      tipo: "consulta",
-      tela: "AvisoConsulta",
-      parametros: {
-        consultaId,
-        consulta: {
-          id: consultaId,
-          medico,
-          especialidade: '',
-          data,
-          horario,
-          local: localizacao,
-          tipo: "presencial",
+    try {
+      const agendamento = await agendarNotificacaoAlarme({
+        titulo: "Lembrete de consulta",
+        corpo: `${medico} - ${data} às ${horario}`,
+        dataHora: dataHoraConsulta,
+        tipo: "consulta",
+        tela: "AvisoConsulta",
+        parametros: {
+          consultaId,
+          consulta: {
+            id: consultaId,
+            medico,
+            especialidade: '',
+            data,
+            horario,
+            local: localizacao,
+            tipo: "presencial",
+          },
         },
-      },
-    });
+      });
 
-    if (agendamento?.erro) {
-      Alert.alert("Aviso", "Consulta salva, mas não foi possível agendar o lembrete.");
+      if (agendamento?.erro) {
+        Alert.alert("Aviso", `Consulta salva, mas não foi possível agendar o lembrete: ${agendamento.erro}`);
+      }
+    } catch (e) {
+      Alert.alert("Aviso", `Consulta salva, mas falha ao agendar lembrete: ${e?.message || e}`);
     }
 
     navigation.goBack();

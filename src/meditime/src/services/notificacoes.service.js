@@ -80,12 +80,11 @@ export async function configurarNotificacoes() {
 export async function solicitarPermissaoNotificacao() {
   const permissaoAtual = await Notifications.getPermissionsAsync();
 
-  if (permissaoAtual.granted) {
-    return true;
-  }
+  const grantedNow = Boolean(permissaoAtual.granted) || String(permissaoAtual.status || '').toLowerCase() === 'granted';
+  if (grantedNow) return true;
 
   const solicitacao = await Notifications.requestPermissionsAsync();
-  return solicitacao.granted;
+  return Boolean(solicitacao.granted) || String(solicitacao.status || '').toLowerCase() === 'granted';
 }
 
 export async function agendarNotificacaoAlarme({
@@ -169,7 +168,13 @@ export async function agendarNotificacaoAlarme({
     console.warn('Agendamento: erro ao serializar payload para log', e);
   }
 
-  const notificationId = await Notifications.scheduleNotificationAsync({ content, trigger });
+  let notificationId;
+  try {
+    notificationId = await Notifications.scheduleNotificationAsync({ content, trigger });
+  } catch (err) {
+    console.warn('Falha ao agendar notificacao:', err?.message || err);
+    return { erro: 'Falha ao agendar notificação local.' };
+  }
 
   // Persistir association entre medicamento e notificationId se fornecido
   try {
