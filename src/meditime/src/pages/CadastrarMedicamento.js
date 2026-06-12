@@ -199,11 +199,13 @@ export default function NewMedicationScreen({ navigation, route }) {
         repetirDiariamente,
       }).then((ag) => {
         if (ag && ag.erro) {
-          Alert.alert('Aviso', 'Medicamento salvo, mas não foi possível agendar a notificação.');
+          Alert.alert('Aviso', `Medicamento salvo, mas não foi possível agendar a notificação: ${ag.erro}`);
         } else {
           Alert.alert('Sucesso', 'Medicamento salvo e notificação agendada.');
           navigation.goBack();
         }
+      }).catch((e) => {
+        Alert.alert('Aviso', `Medicamento salvo, mas falha ao agendar notificação: ${e?.message || e}`);
       });
     };
 

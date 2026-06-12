@@ -145,23 +145,27 @@ export default function EditarConsulta({ navigation, route }) {
       return;
     }
 
-    const agendamento = await agendarNotificacaoAlarme({
-      titulo: "Lembrete de consulta",
-      corpo: `${medico} - ${data} às ${horario}`,
-      dataHora: montarDataHoraConsulta(data, horario),
-      tipo: "consulta",
-      tela: "AvisoConsulta",
-      parametros: {
-        consultaId: consulta.id,
-        consulta: {
-          ...consulta,
-          ...consultaAtualizada,
+    try {
+      const agendamento = await agendarNotificacaoAlarme({
+        titulo: "Lembrete de consulta",
+        corpo: `${medico} - ${data} às ${horario}`,
+        dataHora: montarDataHoraConsulta(data, horario),
+        tipo: "consulta",
+        tela: "AvisoConsulta",
+        parametros: {
+          consultaId: consulta.id,
+          consulta: {
+            ...consulta,
+            ...consultaAtualizada,
+          },
         },
-      },
-    });
+      });
 
-    if (agendamento?.erro) {
-      Alert.alert("Aviso", "Consulta atualizada, mas não foi possível reagendar o lembrete.");
+      if (agendamento?.erro) {
+        Alert.alert("Aviso", `Consulta atualizada, mas não foi possível reagendar o lembrete: ${agendamento.erro}`);
+      }
+    } catch (e) {
+      Alert.alert("Aviso", `Consulta atualizada, mas falha ao reagendar lembrete: ${e?.message || e}`);
     }
 
     navigation.goBack(); // volta para MinhasConsultas, que recarrega pelo listener focus
