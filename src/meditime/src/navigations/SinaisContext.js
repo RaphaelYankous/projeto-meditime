@@ -3,24 +3,24 @@ import axios from 'axios';
 
 const SinaisContext = createContext();
 
-// Conexão do Axios configurada com o IP oficial do seu computador
+
 const api = axios.create({
-  baseURL: 'http://192.168.18.8:3000', 
+  baseURL: 'https://backend-sinais-vitais.onrender.com', 
 });
 
-// ID simulado do usuário ativo (Ex: Idoso Teste - ID 8)
+
 const USUARIO_LOGADO_ID = 8;
 
 export function SinaisProvider({ children }) {
   const [historico, setHistorico] = useState([]);
 
-  // LER (GET): Busca os dados do db.json baseados no usuário logado
+
   const carregarRegistros = async () => {
     try {
       const response = await api.get(`/sinaisVitais?userId=${USUARIO_LOGADO_ID}`);
       setHistorico(response.data);
     } catch (error) {
-      console.error("Erro ao buscar dados do db.json:", error.message);
+      console.error("Erro ao buscar dados do Render:", error.message);
     }
   };
 
@@ -28,7 +28,7 @@ export function SinaisProvider({ children }) {
     carregarRegistros();
   }, []);
 
-  // CRIAR/EDITAR (POST/PUT): Envia os novos dados ou atualizações para o banco
+
   const salvarRegistro = async (registro) => {
     try {
       const dadosParaEnviar = {
@@ -42,28 +42,28 @@ export function SinaisProvider({ children }) {
       };
 
       if (registro.id) {
-        // Se tem ID, atualiza o item existente via PUT
+      
         await api.put(`/sinaisVitais/${registro.id}`, dadosParaEnviar);
       } else {
-        // Se não tem ID, cria um novo registro via POST
+      
         await api.post('/sinaisVitais', dadosParaEnviar);
       }
 
-      // Recarrega a lista para atualizar as telas do app
+      
       await carregarRegistros();
     } catch (error) {
-      console.error("Erro ao salvar no db.json:", error.message);
+      console.error("Erro ao salvar no Render:", error.message);
     }
   };
 
-  // EXCLUIR (DELETE): Remove o item do arquivo db.json
+  
   const excluirRegistro = async (id) => {
     try {
       await api.delete(`/sinaisVitais/${id}`);
-      // Remove do estado local instantaneamente para atualizar a tela sem travar
+      
       setHistorico(prev => prev.filter(item => String(item.id).trim() !== String(id).trim()));
     } catch (error) {
-      console.error("Erro ao excluir do db.json:", error.message);
+      console.error("Erro ao excluir do Render:", error.message);
     }
   };
 
