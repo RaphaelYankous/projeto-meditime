@@ -3,7 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 
 import MedTimeHome from '../pages/sinaisVitais/Home';
-import SinaisVitais from '../pages/sinaisVitais/sinais-vitais';
+import SinaisVitais from '../pages/sinaisVitais/Sinais-Vitais';
 import SinaisVitaisRelatorio from '../pages/sinaisVitais/Relatorio-Sinais-Vitais';
 import CustomHeader from '../components/CustomHeader';
 import HeaderAvatarButton from '../components/HeaderAvatarButton';
