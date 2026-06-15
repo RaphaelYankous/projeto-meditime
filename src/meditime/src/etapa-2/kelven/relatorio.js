@@ -1,6 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, FlatList, StatusBar } from "react-native";
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { View, Text, StyleSheet, FlatList, SafeAreaView, StatusBar } from "react-native";
 
 const medicamentos = [
   { id: "1", medicamento: "Dipirona", dose: "1 grama", horario: "08:00" },
