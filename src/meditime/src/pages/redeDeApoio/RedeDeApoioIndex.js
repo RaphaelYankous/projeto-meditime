@@ -1,13 +1,12 @@
 import React, { useState, useCallback } from 'react';
-import { View, Text, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, FlatList, TouchableOpacity, Alert, ActivityIndicator, Image } from 'react-native';
 import { Button } from 'react-native-paper';
 import { MaterialIcons } from '@expo/vector-icons';
-import { useUser } from '../../contexts/UserContext';
-import { buscarRedesPorFamiliar, buscarUsuarioPorId } from '../../services/redeDeApoioService';
-import { Alert } from 'react-native';
-import { ActivityIndicator } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-import { Image } from 'react-native';
+import { useUser } from '../../contexts/UserContext';
+import { buscarUsuarioPorId } from '../../services/redeDeApoioService';
+import API from '../../services/webapi.services';
+import { BASE_URL } from '../../services/urls';
 
 export default function RedeDeApoioIndex({ navigation }) {
   const { user } = useUser();
@@ -17,7 +16,16 @@ export default function RedeDeApoioIndex({ navigation }) {
   const carregarRedeDeApoio = useCallback(async () => {
     try {
       setLoading(true);
-      const redes = await buscarRedesPorFamiliar(user.id);
+
+      let queryParams = '';
+      if (user.perfil === 'familiar') {
+        queryParams = `familiarId=${user.id}`;
+      } else if (user.perfil === 'cuidador') {
+        queryParams = `cuidadorId=${user.id}`;
+      }
+
+      const response = await API.get(`${BASE_URL}/redeDeApoio?${queryParams}`);
+      const redes = response.data;
 
       if (!redes || redes.length === 0) {
         setIdosos([]);
@@ -34,7 +42,7 @@ export default function RedeDeApoioIndex({ navigation }) {
     } finally {
       setLoading(false);
     }
-  }, [user.id]);
+  }, [user.id, user.perfil]);
 
   useFocusEffect(
     useCallback(() => {
@@ -88,6 +96,7 @@ export default function RedeDeApoioIndex({ navigation }) {
       <MaterialIcons name="chevron-right" size={24} color="#94A3B8" />
     </TouchableOpacity>
   );
+
   if (loading) {
     return (
       <View style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
@@ -96,6 +105,7 @@ export default function RedeDeApoioIndex({ navigation }) {
       </View>
     );
   }
+
   return (
     <View style={styles.container}>
       <View style={styles.infoContainer}>
@@ -114,7 +124,7 @@ export default function RedeDeApoioIndex({ navigation }) {
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={
           <Text style={{ textAlign: 'center', color: '#64748b', marginTop: 50, fontSize: 18 }}>
-            Você ainda não vinculou nenhum idoso à sua conta.
+            Você ainda não vinculou nenhum paciente à sua conta.
           </Text>
         }
       />
