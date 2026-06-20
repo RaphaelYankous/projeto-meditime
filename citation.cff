@@ -1,29 +1,33 @@
-message: Please cite this software using these metadata.
-title:
+cff-version: 1.2.0
+message: "Please cite this software using these metadata."
+title: "MediTime"
 authors:
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - name-suffix: Professor
-    affiliation: PUC Minas
-    family-names: 
-    given-names: 
-  - name-suffix: Professor
-    affiliation: PUC Minas
-    family-names: 
-    given-names: 
+  - family-names: "Silva"
+    given-names: "João Pedro Lopes da"
+  - family-names: "Nascimento"
+    given-names: "Julio de Oliveira"
+  - family-names: "Silva"
+    given-names: "Kelven Rodrigues da"
+  - family-names: "Silva"
+    given-names: "Leticia Beatriz da"
+  - family-names: "Silva"
+    given-names: "Pedro Ivo Dias Ferreira da"
+  - family-names: "Clemente"
+    given-names: "Raphael Yankous Machado"
+  - family-names: "Nunes"
+    given-names: "Vinícius Claret"
+  - name-suffix: "Professor"
+    affiliation: "PUC Minas"
+    family-names: "Machado"
+    given-names: "Will Ricardo dos Santos"
 keywords:
-  - 
-  - 
-repository-code: 
+  - "React Native"
+  - "Controle de Medicamentos"
+  - "Idosos"
+  - "Cuidadores"
+  - "Agendamento de Consultas"
+  - "Cadastro de Medicamento"
+  - "Registro de Sinais Vitais"
+repository-code: "https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t1-meditime.git"
 version: 1.0.0
 date-released: 2023-10-31
