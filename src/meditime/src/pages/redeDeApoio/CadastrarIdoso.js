@@ -25,7 +25,7 @@ const schemaCadastroIdoso = z
   .object({
     fotoPerfil: z.string().optional(),
     nome: z.string().min(3, 'O nome deve ter no mínimo 3 caracteres.'),
-    email: z.email('Digite um e-mail válido.'),
+    email: z.string().email('Digite um e-mail válido.'),
     telefone: z.string().min(10, 'Informe um telefone válido.'),
     cidade: z.string().min(2, 'Informe a cidade.'),
     endereco: z.string().min(5, 'Informe o endereço completo.'),
@@ -94,9 +94,9 @@ export default function RegistrarIdoso({ navigation }) {
       if (res && res.user) {
         try {
           await criarRedeDeApoio({
-            familiarId: user.id,
+            familiarId: user.perfil === 'familiar' ? user.id : null,
             idosoId: res.user.id,
-            cuidadorId: null,
+            cuidadorId: user.perfil === 'cuidador' ? user.id : null,
           });
 
           Alert.alert('Sucesso', `Idoso(a) ${res.user.nome} cadastrado e vinculado à sua conta.`);
@@ -152,7 +152,7 @@ export default function RegistrarIdoso({ navigation }) {
                   onChangeText={onChange}
                   value={value}
                   placeholder="Digite o nome"
-                  autoCapitalize="character"
+                  autoCapitalize="words"
                 />
               )}
             />
